@@ -5,6 +5,8 @@
 
 **▶ ブラウザで開く：https://sshibanu.github.io/shiono-hyakkaen-teishu/**
 
+**▶ 副読本『亭主の語り』を深く読む：https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/**（原稿は vault の `600_出力/記事・デック/亭主の語り_教本/`。`python3 ../亭主の語り_教本/build.py kyohon/index.html` で組み直す）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |
