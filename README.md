@@ -18,17 +18,18 @@
 chapters/        各章の原稿（Markdown）。ここを編集する
 template.html    ページの見た目と動き
 build.py         chapters/*.md → index.html を組み立てる（Python 3 標準ライブラリのみ）
-index.html       組み立て済みのページ（ローカル確認用）
-.github/workflows/pages.yml   main に push すると GitHub Pages へ自動デプロイ
+index.html       組み立て済みのページ。GitHub Pages はこのファイルをそのまま配信する
+.nojekyll        Pages に Jekyll 変換をさせないための空ファイル
 ```
 
 ## 更新のしかた
 
 1. `chapters/` の Markdown を編集する（Obsidian からそのまま編集できます）
-2. 手元で確認する場合は `python3 build.py` を実行し、`index.html` をブラウザで開く
-3. コミットして `main` に push すると、GitHub Actions が組み立てて Pages に公開する
+2. `python3 build.py` を実行して `index.html` を組み立て直す（ブラウザで開いて確認できる）
+3. コミットして `main` に push すると、数分で GitHub Pages に反映される
 
 ```bash
+python3 build.py
 git add -A
 git commit -m "第三章の語りを更新"
 git push
