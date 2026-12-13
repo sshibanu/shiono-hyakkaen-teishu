@@ -7,6 +7,8 @@
 
 **▶ 副読本『亭主の語り』を深く読む：https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/**（原稿は vault の `600_出力/記事・デック/亭主の語り_教本/`。`python3 ../亭主の語り_教本/build.py kyohon/index.html` で組み直す）
 
+**▶ 別冊『茶華の語り』：https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/**（深い読み物は chaka/yomu/。原稿は vault の `600_出力/記事・デック/茶華の語り/`。そこで `python3 build.py` を実行すると、このリポジトリの chaka/ に組み直される。分類＝茶・華・庭・思想・宗教・美意識・人物・地理・風土 ごとにも読める）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |
