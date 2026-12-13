@@ -20,6 +20,7 @@ template.html    ページの見た目と動き
 build.py         chapters/*.md → index.html を組み立てる（Python 3 標準ライブラリのみ）
 index.html       組み立て済みのページ。GitHub Pages はこのファイルをそのまま配信する
 .nojekyll        Pages に Jekyll 変換をさせないための空ファイル
+icons/, manifest.webmanifest   ホーム画面アイコン（make_icons.py で描き直せる。Pillow が必要）
 ```
 
 ## 更新のしかた
