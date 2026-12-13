@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>『亭主の語り』を深く読む ── 塩野百花園の教本</title>
 <meta name="claude:search" content="浅間山南麓の庭『塩野百花園』のサイト『亭主の語り』を深く理解するための副読本。六人の架空の案内役（火山地質学者、土壌学者、郷土史家、庭の設計史家、植物学者、生態観測の研究者）が章ごとに仕組みと歴史と思想を解説し、図解と字幕つきの動く図解、用語集、確かめの問いを添えた、森の緑と銅色の教本サイト。">
-<meta name="theme-color" content="#1f3a2c">
+<meta name="theme-color" content="#3a2a1f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,19 +14,19 @@
 --bg:light-dark(#f3efe5,#0f1a14);--paper:light-dark(#fbf8f1,#16241c);--ink:light-dark(#1d2a22,#e8e4d8);--mute:light-dark(#5b6a60,#9fb0a4);
 --forest:#1f3a2c;--forest2:#2c5040;--moss:light-dark(#dfe6d6,#22352a);--copper:light-dark(#a35a2a,#d98c55);--line:light-dark(#d8d1c0,#2c3d33);
 --leaf:light-dark(#6f9a4e,#8fbf6a);--soil:light-dark(#4a3426,#8a6a52);--ash:light-dark(#9a978f,#7d7a73);--water:light-dark(#4f7fa6,#7fb0d6);
---sky:light-dark(#dce9f0,#1d3140);--sun:light-dark(#c99a3c,#e2b862)}
+--sky:light-dark(#dce9f0,#1d3140);--sun:light-dark(#c99a3c,#e2b862);--book:#3a2a1f}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
 h1,h2,h3,h4,.m{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;letter-spacing:.02em}
 a{color:inherit}
 .w{max-width:760px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
-nav.top{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:5;background:var(--forest);color:#efe9da;box-shadow:0 1px 0 #0003}
+nav.top{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:5;background:var(--book);color:#efe9da;box-shadow:0 1px 0 #0003}
 .chips{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:6px 10px}
 .chips::-webkit-scrollbar{display:none}
 .chips a{flex:none;text-decoration:none;font-size:14px;line-height:1;padding:11px 12px;border-radius:999px;color:#d9d2bf;white-space:nowrap}
 .chips a b{font-family:"Shippori Mincho",serif;color:#e7a874;margin-right:4px}
-.hero{background:var(--forest);color:#efe9da;padding:44px 0 36px}
+.hero{background:var(--book);color:#efe9da;padding:44px 0 36px}
 .hero .k{color:#e7a874;font-family:"Shippori Mincho",serif;font-size:15px}
 .hero h1{font-size:clamp(30px,7.5vw,46px);line-height:1.2;margin:6px 0 14px}
 .hero p{margin:0 0 10px;color:#cfd6c7;max-width:36em}
@@ -39,8 +39,16 @@ nav.top{position:sticky;top:0;padding-top:env(safe-area-inset-top,0px);z-index:5
 .spine h3{margin:0;font-size:20px;line-height:1.4}
 .how{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:20px 0}
 .how h4{margin:0 0 6px}
-.chead{background:var(--forest);color:#efe9da;padding:40px 0 30px}
-.chips a[aria-current]{background:#efe9da;color:var(--forest)}
+.chead{background:var(--book);color:#efe9da;padding:40px 0 30px}
+.chips a[aria-current]{background:#efe9da;color:var(--book)}
+.chips{border-top:2px solid #efe9da}
+.mode{display:flex;gap:4px;padding:8px 12px 0;max-width:520px}
+.mode a{flex:1;text-align:center;text-decoration:none;font-family:"Shippori Mincho",serif;font-size:15px;line-height:1.2;padding:11px 8px;border-radius:10px 10px 0 0;color:#cfd6c7;background:#ffffff14}
+.mode a small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;opacity:.8;margin-top:2px}
+.mode a[aria-current]{background:#efe9da;color:var(--book);font-weight:700}
+.mode a.ka:not([aria-current]){color:#c6dcc0}
+.pager a.st{grid-column:1/-1;background:var(--paper);border:1px solid var(--forest2)}
+.pager a.st small{color:var(--leaf)}
 .chips a[aria-current] b{color:#a35a2a}
 .ch{display:none}.ch.on{display:block}#home.off{display:none}
 .pager{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:40px 0 10px}
@@ -134,7 +142,7 @@ window.ANIM=(function(){
 </script>
 </head>
 <body id="top">
-<nav class="top"><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
+<nav class="top"><div class="mode"><a class="ka" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>来訪者に語る手帳</small></a><a href="#home" aria-current="page">深く読む<small>案内役と学ぶ教本</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
 <div id="home">
 <header class="hero"><div class="w">
 <div class="k">塩野百花園 ── 亭主の語り 副読本</div>
@@ -4555,11 +4563,14 @@ ${halos}
   const chips=[...document.querySelectorAll('nav.top .chips a')];
   const arts=[...document.querySelectorAll('article.ch')];
   const home=document.getElementById('home');
+  const BASE='https://sshibanu.github.io/shiono-hyakkaen-teishu/';
+  const SITE={ch0:['prologue','序 亭主の語り'],ch1:['ch1-origin','一 大地の来歴（節1〜3）'],ch2:['ch1-origin','一 大地の来歴（節4〜7）'],ch3:['ch2-people','二 人の来歴'],ch4:['ch3-garden','三 庭の誕生'],ch5:['ch4-learning','四 植物と学び'],ch6:['ch5-future','五 これから']};
   const label=a=>{const h=a.querySelector('.chead');return {n:h.querySelector('.n').textContent,t:h.querySelector('h2').textContent}};
   arts.forEach((a,i)=>{
     const p=a.querySelector('.pager');if(!p)return;let h='';
     if(i>0){const l=label(arts[i-1]);h+=`<a class="pv" href="#${arts[i-1].id}"><small>← ${l.n}</small><b>${l.t}</b></a>`}
     if(i<arts.length-1){const l=label(arts[i+1]);h+=`<a class="nx" href="#${arts[i+1].id}"><small>${l.n} →</small><b>${l.t}</b></a>`}
+    const st=SITE[a.id];if(st)h=`<a class="st" href="${BASE}#${st[0]}"><small>『亭主の語り』で読む</small><b>${st[1]} →</b></a>`+h;
     h+='<a class="hm" href="#home">ホーム（章の一覧）へ</a>';p.innerHTML=h;
   });
   function route(){

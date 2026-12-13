@@ -36,6 +36,17 @@ nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#efe9da;paddi
 .chips a[aria-current]{background:#efe9da;color:var(--forest)}
 .chips a[aria-current] b{color:#a35a2a}
 .chips a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #e7a874;outline-offset:2px}
+.mode{display:flex;gap:4px;padding:8px max(12px,env(safe-area-inset-left,0px)) 0;max-width:520px}
+.mode a{flex:1;text-align:center;text-decoration:none;font-family:"Shippori Mincho",serif;font-size:15px;line-height:1.2;padding:11px 8px;border-radius:10px 10px 0 0;color:#cfd6c7;background:#ffffff14}
+.mode a small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;opacity:.8;margin-top:2px}
+.mode a[aria-current]{background:#efe9da;color:var(--forest);font-weight:700}
+.mode a.kb:not([aria-current]){color:#f0c9a8}
+.chips{border-top:2px solid #efe9da}
+.deep{margin:30px 0 0;border:1px solid var(--copper);border-radius:14px;padding:14px 16px;background:var(--paper)}
+.deep h4{margin:0 0 6px;font-family:"Shippori Mincho",serif;color:var(--copper);font-size:16px}
+.deep a{display:block;text-decoration:none;padding:8px 0;border-top:1px solid var(--line);min-height:44px}
+.deep a b{font-family:"Shippori Mincho",serif}
+.deep a span{display:block;font-size:13px;color:var(--mute)}
 /* hero */
 .hero{background:var(--forest);color:#efe9da;position:relative;overflow:hidden}
 .hero svg{display:block;width:100%;height:auto;max-height:52vh}
@@ -112,7 +123,7 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 calc(40px + env(safe-area
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="chips" id="chips"></div></nav>
+<nav><div class="mode"><a href="./" aria-current="page">亭主の語り<small>来訪者に語る手帳</small></a><a class="kb" href="kyohon/">深く読む<small>案内役と学ぶ教本</small></a></div><div class="chips" id="chips"></div></nav>
 <main id="app">
 <section class="hero">
 <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="浅間山と高原の草地、時間の弧">
@@ -155,6 +166,7 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 calc(40px + env(safe-area
 const D=/*DATA*/[];
 const SCALE={prologue:"総論",ch1_origin:"138億年〜数万年",ch2_people:"縄文〜昭和",ch3_garden:"この数年",ch4_learning:"4億年〜毎月",ch5_future:"来年〜百年後"};
 const id=k=>k.replace(/_/g,'-');
+const KY={prologue:[['ch0','序章 この教本の歩き方','編集部']],ch1_origin:[['ch1','第一章 星と火山','石原 澪（火山地質学者）'],['ch2','第二章 黒い土と、振れ幅の空','土屋 遼（土壌学・農業気象）']],ch2_people:[['ch3','第三章 斜面を使ってきた人々','小平 文（郷土史家・民俗学者）']],ch3_garden:[['ch4','第四章 植物を、育ちたい場所に','ヘンリク・森（ガーデンデザイン史家）']],ch4_learning:[['ch5','第五章 四億年の一株','野々村 葵（植物進化生態学者）']],ch5_future:[['ch6','第六章 遷移と百年','長谷部 透（長期生態観測の研究者）']]};
 const app=document.getElementById('app'),chips=document.getElementById('chips');
 const homeHTML=app.innerHTML;
 const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()};
@@ -188,6 +200,7 @@ function chapter(c){
   <div class="wrap"><div class="tools"><button id="openall" type="button">すべて開く</button><button id="short" type="button" aria-pressed="${document.body.classList.contains('short')}">語りだけ</button></div>
   ${c.sections.map((s,i)=>sec(s,i,c.num)).join('')}
   ${c.extras.map(e=>`<section class="extra"><h3>${e.title}</h3>${e.html}</section>`).join('')}
+  ${KY[c.key]?`<aside class="deep"><h4>この章を教本で深く読む</h4>${KY[c.key].map(([h,t,p])=>`<a href="kyohon/#${h}"><b>${t} →</b><span>案内役：${p}</span></a>`).join('')}</aside>`:''}
   <div class="pager">${prev?`<a href="#${id(prev.key)}"><small>前の章</small><b>${prev.num} ${prev.short}</b></a>`:'<span></span>'}${next?`<a href="#${id(next.key)}"><small>次の章</small><b>${next.num} ${next.short}</b></a>`:'<a href="#timeline"><small>まとめ</small><b>通し年表</b></a>'}</div></div>`;
   const oa=document.getElementById('openall');
   oa.onclick=()=>{const ds=[...app.querySelectorAll('details.sec')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);oa.textContent=open?'すべて閉じる':'すべて開く'};
