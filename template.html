@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>塩野百花園 亭主の語り</title>
+<meta name="claude:search" content="浅間山南麓の庭・塩野百花園の歴史と学びを、亭主が来訪者に語るための手帳ページ。大地の来歴、人の来歴、庭の誕生、植物と学び、これからの五章を、スマホで章ごと・節ごとに開いて読める。深い森の緑と銅色、明朝体の静かな装い。ガイドブック、語り部ノート、年表付きの解説集に近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3efe5,#0f1a14);--paper:light-dark(#fbf8f1,#16241c);--ink:light-dark(#1d2a22,#e8e4d8);--mute:light-dark(#5b6a60,#9fb0a4);
+--forest:#1f3a2c;--forest2:#2c5040;--moss:light-dark(#dfe6d6,#22352a);--copper:light-dark(#a35a2a,#d98c55);--line:light-dark(#d8d1c0,#2c3d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.85 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.m{font-family:"Shippori Mincho","Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;letter-spacing:.02em}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#efe9da;padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 #0003}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,env(safe-area-inset-left,0px))}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;line-height:1;padding:12px 13px;border-radius:999px;color:#d9d2bf;white-space:nowrap}
+.chips a b{font-family:"Shippori Mincho",serif;color:#e7a874;margin-right:4px}
+.chips a[aria-current]{background:#efe9da;color:var(--forest)}
+.chips a[aria-current] b{color:#a35a2a}
+.chips a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #e7a874;outline-offset:2px}
+/* hero */
+.hero{background:var(--forest);color:#efe9da;position:relative;overflow:hidden}
+.hero svg{display:block;width:100%;height:auto;max-height:52vh}
+.hero .t{padding-top:4px;padding-bottom:34px}
+.hero h1{font-size:clamp(32px,8vw,50px);line-height:1.12;margin:0 0 12px}
+.hero p{margin:0;color:#cfd6c7;max-width:34em}
+.spine{list-style:none;margin:0;padding:28px 0 8px;position:relative}
+.spine:before{content:"";position:absolute;left:4px;top:40px;bottom:30px;width:1px;background:var(--line)}
+.spine li a{display:block;text-decoration:none;padding:14px 0 14px 24px;position:relative}
+.spine .k{font-size:13px;color:var(--copper);line-height:1.3;margin-bottom:4px}
+.spine li a:before{content:"";position:absolute;left:0;top:19px;width:9px;height:9px;border-radius:50%;background:var(--copper)}
+.spine h3{margin:0;font-size:21px;line-height:1.35}
+.spine h3 span{color:var(--copper);margin-right:.5em}
+.spine p{margin:4px 0 0;color:var(--mute);font-size:15px;line-height:1.7}
+.home-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:8px 0 40px}
+.home-more a{background:var(--moss);border-radius:12px;padding:16px;text-decoration:none}
+.home-more b{display:block;font-family:"Shippori Mincho",serif;font-size:18px}
+.home-more span{font-size:14px;color:var(--mute)}
+/* chapter */
+.chead{background:var(--forest);color:#efe9da;padding:30px 0 26px}
+.chead .n{font-family:"Shippori Mincho",serif;color:#e7a874;font-size:15px}
+.chead h2{font-size:clamp(30px,7.5vw,44px);line-height:1.15;margin:4px 0 16px}
+.lead{background:#ffffff10;border-left:3px solid #e7a874;padding:12px 16px;border-radius:0 10px 10px 0}
+.lead p{margin:0;color:#efe9da;font-size:17px;line-height:1.9}
+.lead small{display:block;color:#b9c4b4;font-size:13px;margin-bottom:2px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tools button{font:inherit;font-size:14px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--forest);color:#efe9da;border-color:var(--forest)}
+details.sec{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:12px 0;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+summary h3{margin:0;font-size:19px;line-height:1.4}
+summary .i{font-family:"Shippori Mincho",serif;color:var(--copper);font-size:14px;display:block;line-height:1.2;margin-bottom:2px}
+.conf{font-size:12.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid var(--line);color:var(--mute)}
+.conf.hi{background:var(--moss);color:var(--ink);border-color:transparent}
+.conf.chk{color:var(--copper);border-color:var(--copper)}
+.body{padding:0 18px 18px}
+.talk{font-size:17px;line-height:2}
+.talk p{margin:0 0 .9em}
+.lab{font-size:13px;color:var(--copper);font-weight:700;margin:18px 0 4px;letter-spacing:.04em}
+.body ul,.body ol{padding-left:1.3em;margin:4px 0}
+.body li{margin:3px 0}
+.show{background:var(--moss);border-radius:10px;padding:10px 14px}
+.show ul{margin:0}
+.src{font-size:14px;color:var(--mute);line-height:1.7}
+.src p,.src ul{margin:0}
+body.short .body>:not(.talk):not(.lab.t){display:none}
+body.short .lab.t{display:none}
+.extra h3{font-size:22px;margin:34px 0 8px}
+.tw{overflow-x:auto;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}
+th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+th{background:var(--moss);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td:first-child{white-space:nowrap;color:var(--copper);font-weight:500}
+blockquote{margin:10px 0;padding:6px 14px;border-left:3px solid var(--copper);color:var(--mute)}
+code{font-size:.9em;overflow-wrap:anywhere}
+pre{overflow-x:auto;font-size:13px;background:var(--moss);padding:10px;border-radius:8px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:36px 0 50px}
+.pager a{border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;background:var(--paper)}
+.pager a:last-child{text-align:right}
+.pager small{display:block;color:var(--mute);font-size:13px}
+.pager b{font-family:"Shippori Mincho",serif}
+.grp h2{font-size:clamp(28px,7vw,40px);margin:30px 0 4px}
+.grp>p{color:var(--mute);margin:0 0 10px}
+.grp h3{font-size:19px;margin:28px 0 6px}
+.grp h3 span{color:var(--copper);margin-right:.4em}
+footer{color:var(--mute);font-size:13px;padding:24px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:6.8em;margin-inline-start:-7.2em;white-space:normal;color:var(--mute);font-weight:400}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav><div class="chips" id="chips"></div></nav>
+<main id="app">
+<section class="hero">
+<svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="浅間山と高原の草地、時間の弧">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173025"/><stop offset="1" stop-color="#3d5f4c"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5c7a68"/><stop offset="1" stop-color="#46644f"/></linearGradient>
+</defs>
+<rect width="800" height="420" fill="url(#sky)"/>
+<path d="M60 92 Q400 -40 740 92" fill="none" stroke="#e7a874" stroke-width="1.4" stroke-dasharray="2 7" opacity=".8"/>
+<g font-family="Shippori Mincho,serif" font-size="15" fill="#e7c8a8">
+<circle cx="60" cy="92" r="4" fill="#e7a874"/><text x="60" y="118" text-anchor="middle">138億年前</text>
+<circle cx="400" cy="25" r="4" fill="#e7a874"/><text x="400" y="14" text-anchor="middle" fill="#efe9da">いま、塩野</text>
+<circle cx="740" cy="92" r="4" fill="#e7a874"/><text x="740" y="118" text-anchor="middle">百年後</text>
+</g>
+<path d="M430 120 q-10 -30 12 -48 q18 -14 6 -36" fill="none" stroke="#c9d1c4" stroke-width="10" stroke-linecap="round" opacity=".25"/>
+<path d="M0 300 L170 250 L300 205 L388 128 Q404 116 420 128 L520 200 L660 240 L800 268 L800 420 L0 420Z" fill="url(#mt)"/>
+<path d="M388 128 Q404 116 420 128 L452 152 L404 146 L360 152Z" fill="#7d9686"/>
+<path d="M404 146 L420 128 L520 200 L660 240 L800 268 L800 420 L470 420 Q450 300 404 146Z" fill="#000" opacity=".12"/>
+<path d="M0 318 Q200 286 420 300 T800 296 L800 420 L0 420Z" fill="#2f4f3d"/>
+<path d="M0 352 Q260 330 520 346 T800 340 L800 420 L0 420Z" fill="#203b2d"/>
+<g stroke="#a8b88f" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9" id="grass"></g>
+<g id="heads"></g>
+</svg>
+<div class="wrap t">
+<h1>塩野百花園<br>どこから来て、どこへ向かうのか</h1>
+<p>浅間山南麓、御代田町塩野。宇宙の物質と火山の灰、草山の暮らしと庭づくりの思想を一本の時間軸に並べた、亭主のための語りの手帳です。</p>
+</div>
+</section>
+<div class="wrap">
+<ol class="spine" id="spine"></ol>
+<div class="home-more">
+<a href="#timeline"><b>通し年表</b><span>全章の年表を時代順に</span></a>
+<a href="#questions"><b>まだ答えのない問い</b><span>調べる・聞き取ること</span></a>
+</div>
+</div>
+</main>
+<script>
+{
+const D=/*DATA*/[];
+const SCALE={prologue:"総論",ch1_origin:"138億年〜数万年",ch2_people:"縄文〜昭和",ch3_garden:"この数年",ch4_learning:"4億年〜毎月",ch5_future:"来年〜百年後"};
+const id=k=>k.replace(/_/g,'-');
+const app=document.getElementById('app'),chips=document.getElementById('chips');
+const homeHTML=app.innerHTML;
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.trim()};
+const confCls=c=>/要検証/.test(c)?'chk':/高/.test(c)?'hi':'';
+const routes=[{h:'home',l:'ホーム'},...D.map(c=>({h:id(c.key),l:c.short,n:c.num})),{h:'timeline',l:'年表'},{h:'questions',l:'問い'}];
+chips.innerHTML=routes.map(r=>`<a href="#${r.h}" data-h="${r.h}">${r.n?`<b>${r.n}</b>`:''}${r.l}</a>`).join('');
+
+function grass(){
+  const g=document.getElementById('grass'),hd=document.getElementById('heads');if(!g)return;
+  let s='',h='',x=0,seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  while(x<800){const y=420,t=60+rnd()*70,b=(rnd()-.5)*40;s+=`<path d="M${x} ${y} Q${x+b/2} ${y-t/2} ${x+b} ${y-t}"/>`;
+    if(rnd()<.18)h+=`<circle cx="${x+b}" cy="${y-t}" r="${2+rnd()*2.5}" fill="${rnd()<.5?'#e7a874':'#efe9da'}" opacity=".9"/>`;x+=5+rnd()*9}
+  g.innerHTML=s;hd.innerHTML=h;
+}
+function home(){
+  app.innerHTML=homeHTML;grass();
+  document.getElementById('spine').innerHTML=D.map(c=>`<li><a href="#${id(c.key)}"><div class="k">${SCALE[c.key]||''}</div><div><h3 class="m"><span>${c.num}</span>${c.title}</h3><p>${strip(c.lead).slice(0,90)}${strip(c.lead).length>90?'…':''}</p></div></a></li>`).join('');
+}
+function sec(s,i,n){
+  return `<details class="sec" id="s${i}"><summary><div><span class="i">${n}の${i+1}</span><h3>${s.title}</h3></div>${s.conf?`<span class="conf ${confCls(s.conf)}">確度 ${s.conf}</span>`:''}</summary><div class="body">
+  ${s.talk?`<div class="lab t">語り</div><div class="talk">${s.talk}</div>`:''}
+  ${s.points?`<div class="lab">要点</div>${s.points}`:''}
+  ${s.show?`<div class="lab">庭で指させるもの</div><div class="show">${s.show}</div>`:''}
+  ${s.other||''}
+  ${s.src?`<div class="lab">出典</div><div class="src">${s.src}</div>`:''}
+  </div></details>`;
+}
+function chapter(c){
+  const k=D.indexOf(c),prev=D[k-1],next=D[k+1];
+  app.innerHTML=`<header class="chead"><div class="wrap"><div class="n">第${c.num}章 · ${SCALE[c.key]||''}</div><h2>${c.title}</h2>${c.lead?`<div class="lead"><small>三十秒で語るなら</small>${c.lead}</div>`:''}</div></header>
+  <div class="wrap"><div class="tools"><button id="openall" type="button">すべて開く</button><button id="short" type="button" aria-pressed="${document.body.classList.contains('short')}">語りだけ</button></div>
+  ${c.sections.map((s,i)=>sec(s,i,c.num)).join('')}
+  ${c.extras.map(e=>`<section class="extra"><h3>${e.title}</h3>${e.html}</section>`).join('')}
+  <div class="pager">${prev?`<a href="#${id(prev.key)}"><small>前の章</small><b>${prev.num} ${prev.short}</b></a>`:'<span></span>'}${next?`<a href="#${id(next.key)}"><small>次の章</small><b>${next.num} ${next.short}</b></a>`:'<a href="#timeline"><small>まとめ</small><b>通し年表</b></a>'}</div></div>`;
+  const oa=document.getElementById('openall');
+  oa.onclick=()=>{const ds=[...app.querySelectorAll('details.sec')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);oa.textContent=open?'すべて閉じる':'すべて開く'};
+  const sh=document.getElementById('short');
+  sh.onclick=()=>{const on=document.body.classList.toggle('short');sh.setAttribute('aria-pressed',on);try{localStorage.setItem('shiono-short',on?'1':'')}catch(e){}};
+}
+function group(kind){
+  const tl=kind==='timeline',re=tl?/年表|ロードマップ/:/問い|宿題/;
+  const blocks=D.map(c=>({c,ex:c.extras.filter(e=>re.test(e.title))})).filter(b=>b.ex.length);
+  app.innerHTML=`<div class="wrap grp"><h2>${tl?'通し年表':'まだ答えのない問い'}</h2><p>${tl?'宇宙の始まりから百年後まで、各章の年表を章の順に並べています。':'各章で見えてきた、調べること・聞き取ること・亭主が決めること。'}</p>
+  ${blocks.map(b=>b.ex.map(e=>`<h3 class="m"><span>${b.c.num}</span>${b.c.short} — ${e.title}</h3>${e.html}`).join('')).join('')||'<p>まだ項目がありません。</p>'}</div>`;
+}
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  chips.querySelectorAll('a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.h===h));
+  chips.querySelector('[aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+  const c=D.find(x=>id(x.key)===h);
+  if(c)chapter(c);else if(h==='timeline'||h==='questions')group(h);else home();
+  window.scrollTo(0,0);
+}
+try{if(localStorage.getItem('shiono-short'))document.body.classList.add('short')}catch(e){}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
