@@ -38,18 +38,25 @@ td:first-child{font-weight:600;color:var(--forest)}
 .box b{color:var(--copper)}
 ol,ul{margin:0 0 2.4mm;padding-left:5mm}li{margin-bottom:1mm}
 em{font-style:normal;color:var(--copper);font-weight:600}
-.sitenav{position:sticky;top:0;z-index:5;background:var(--forest);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px max(12px,env(safe-area-inset-left,0px));font:14px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}
-.sitenav::-webkit-scrollbar{display:none}
-.sitenav a{flex:none;color:#d9d2bf;text-decoration:none;padding:12px 13px;border-radius:999px;white-space:nowrap}
-.sitenav a[aria-current]{background:#efe9da;color:var(--forest)}
-.sitenav a:focus-visible{outline:2px solid #e7a874;outline-offset:2px}
+.sitenav{position:sticky;top:0;z-index:5;background:var(--forest);padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 #0003;line-height:normal}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media screen and (max-width:860px){.page{width:auto;height:auto;margin:3mm;padding:7mm 5.5mm 14mm;overflow:visible}.cols{grid-template-columns:minmax(0,1fr);gap:0}body{font-size:15px}table{font-size:12px}}
 @media print{@page{size:A4;margin:0}html,body{background:none}.page{margin:0;box-shadow:none;break-after:page}.sitenav{display:none}}
 </style>
+<style id="tabs5">
+.mode{display:flex;gap:3px;padding:8px max(10px,env(safe-area-inset-left,0px)) 0;max-width:760px;overflow-x:auto;scrollbar-width:none}
+.mode::-webkit-scrollbar{display:none}
+.mode a{flex:1 0 auto;text-align:center;text-decoration:none;font-family:"Shippori Mincho",serif;font-size:15px;line-height:1.2;padding:10px 6px;border-radius:10px 10px 0 0;color:#dfe5d6;background:#ffffff14;white-space:nowrap}
+.mode a small{display:block;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:11px;opacity:.8;margin-top:2px}
+.mode a.deep:not([aria-current]){color:#f0c9a8;background:#ffffff0c}
+.mode a.g{margin-left:9px}
+.mode a[aria-current]{background:#efe9da;color:#1f3a2c;font-weight:700}
+.mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
+@media(max-width:480px){.mode{gap:2px;padding-inline:6px}.mode a{flex:1 1 0;padding:9px 1px;font-size:13px}.mode a small{font-size:9.5px}.mode a.g{margin-left:5px}}
+</style>
 </head>
 <body>
-<nav class="sitenav" aria-label="サイト内の本"><a href="../">亭主の語り</a><a href="../kyohon/">深く読む</a><a href="../chaka/">茶華の語り</a><a href="./" aria-current="page">基礎資料</a></nav>
+<nav class="sitenav"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="deep" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/">深く読む<small>亭主の語り</small></a><a class="g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="deep" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="g kiso" href="./" aria-current="page">基礎資料<small>思想と実務</small></a></div></nav>
 
 <!-- 1 表紙 -->
 <style>
