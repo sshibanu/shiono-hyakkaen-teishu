@@ -151,6 +151,37 @@ window.ANIM=(function(){
 .mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
 @media(max-width:480px){.mode{gap:2px;padding-inline:6px}.mode a{flex:1 1 0;padding:9px 1px;font-size:13px}.mode a small{font-size:9.5px}.mode a.t5g{margin-left:5px}}
 </style>
+<style id="t5sub">
+nav .t5bar{display:flex;align-items:stretch;background:#efe9da;color:#24342b;border-bottom:1px solid #cfc5ad;position:relative}
+nav .t5bar .chips{flex:1;border-top:0;padding:6px 26px 6px 6px;gap:2px;scroll-padding-inline:40px}
+nav .t5bar .chips a{color:#3c4a40;padding:10px 11px;border-radius:8px;font-size:14px}
+nav .t5bar .chips a b{color:#a35a2a}
+nav .t5bar .chips a[aria-current]{background:#1f3a2c;color:#fff8ec}
+nav .t5bar .chips a[aria-current] b{color:#f0c9a8}
+nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
+.t5list{flex:none;display:flex;align-items:center;gap:5px;margin:6px 0 6px 6px;padding:0 12px;border:1px solid #a35a2a;border-radius:8px;background:#fff8ec;color:#a35a2a;font:700 13px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;cursor:pointer;min-height:40px}
+.t5list svg{width:15px;height:15px}
+.t5list[aria-expanded=true]{background:#a35a2a;color:#fff8ec}
+.t5list:focus-visible{outline:2px solid #1f3a2c;outline-offset:2px}
+.t5more{position:absolute;right:0;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;pointer-events:none;color:#a35a2a;font-size:18px;background:linear-gradient(90deg,#efe9da00,#efe9da 55%);transition:opacity .2s}
+.t5more.l{right:auto;left:var(--t5l,0px);justify-content:flex-start;padding:0 0 0 5px;background:linear-gradient(270deg,#efe9da00,#efe9da 55%)}
+.t5more[hidden]{display:flex;opacity:0}
+.t5panel{position:absolute;left:0;right:0;top:100%;max-height:min(70vh,560px);overflow:auto;background:#fbf8f0;color:#24342b;border-bottom:3px solid #a35a2a;box-shadow:0 10px 24px #0004;padding:6px 0 10px}
+.t5panel[hidden]{display:none}
+.t5panel h2{font:700 12px/1.4 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.08em;color:#6b6f63;margin:8px 16px 4px;padding:0;border:0}
+.t5panel a{display:flex;gap:10px;align-items:baseline;padding:12px 16px;text-decoration:none;color:#24342b;font:15px/1.45 "Shippori Mincho",serif;border-top:1px solid #e6dfcc}
+.t5panel a b{flex:none;min-width:1.6em;color:#a35a2a;font-weight:700}
+.t5panel a[aria-current]{background:#1f3a2c;color:#fff8ec}
+.t5panel a[aria-current] b{color:#f0c9a8}
+.t5panel .t5books{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 4px}
+.t5panel .t5books a{border:1px solid #cfc5ad;border-radius:8px;padding:9px 10px;font-size:14px;display:block}
+.t5panel .t5books a small{display:block;font:11px/1.3 "Zen Kaku Gothic New",sans-serif;color:#6b6f63}
+.t5top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;padding:0 16px;min-height:46px;border:0;border-radius:999px;background:#1f3a2c;color:#efe9da;font:700 13px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;box-shadow:0 4px 14px #0005;cursor:pointer;transition:opacity .2s,transform .2s}
+.t5top[hidden]{display:flex;opacity:0;transform:translateY(10px);pointer-events:none}
+.t5top:focus-visible{outline:2px solid #e7a874;outline-offset:2px}
+@media print{.t5top,.t5bar,.t5panel{display:none!important}}
+@media(prefers-reduced-motion:reduce){.t5more,.t5top{transition:none}}
+</style>
 </head>
 <body id="top">
 <nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
@@ -4597,6 +4628,40 @@ ${halos}
   }
   addEventListener('hashchange',route);route();
 }
+</script>
+<script id="t5sub-js">
+(()=>{
+const nav=document.querySelector('nav .chips')?.closest('nav');if(!nav)return;
+const chips=nav.querySelector('.chips');
+const bar=document.createElement('div');bar.className='t5bar';
+chips.before(bar);
+const btn=document.createElement('button');btn.type='button';btn.className='t5list';btn.setAttribute('aria-expanded','false');
+btn.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>目次';
+const ml=document.createElement('span');ml.className='t5more l';ml.textContent='‹';ml.hidden=true;
+const mr=document.createElement('span');mr.className='t5more';mr.textContent='›';mr.hidden=true;
+bar.append(btn,ml,chips,mr);
+const panel=document.createElement('div');panel.className='t5panel';panel.hidden=true;panel.id='t5panel';btn.setAttribute('aria-controls','t5panel');
+nav.style.position=nav.style.position||'';nav.append(panel);
+const cur=nav.querySelector('.mode a[aria-current]');
+const book=cur?cur.firstChild.textContent+(cur.querySelector('small')&&/深く読む/.test(cur.firstChild.textContent)?'（'+cur.querySelector('small').textContent+'）':''):'この本';
+function fill(){
+  const items=[...chips.querySelectorAll('a')].map(a=>{const c=a.cloneNode(true);const b=c.querySelector('b');c.removeAttribute('style');if(!b){const s=document.createElement('b');s.textContent='・';c.prepend(s)}return c.outerHTML}).join('');
+  const books=[...nav.querySelectorAll('.mode a')].filter(a=>!a.hasAttribute('aria-current')).map(a=>a.outerHTML).join('');
+  panel.innerHTML='<h2>'+book+' の目次</h2>'+items+'<h2>ほかの本へ</h2><div class="t5books">'+books+'</div>';
+}
+function setOpen(o){panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o){fill();panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}}
+btn.addEventListener('click',()=>setOpen(panel.hidden));
+panel.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus()}});
+document.addEventListener('click',e=>{if(!panel.hidden&&!nav.contains(e.target))setOpen(false)});
+function hint(){const m=chips.scrollWidth-chips.clientWidth;bar.style.setProperty('--t5l',(btn.offsetWidth+6)+'px');ml.hidden=chips.scrollLeft<4;mr.hidden=chips.scrollLeft>=m-4}
+function center(){const a=chips.querySelector('[aria-current]');if(a){const r=a.getBoundingClientRect(),c=chips.getBoundingClientRect();chips.scrollLeft+=r.left-c.left-(c.width-r.width)/2}hint()}
+chips.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);addEventListener('hashchange',()=>{setOpen(false);setTimeout(center,60)});setTimeout(center,60);new MutationObserver(()=>setTimeout(center,30)).observe(chips,{subtree:true,attributes:true,attributeFilter:['aria-current']});hint();
+const up=document.createElement('button');up.type='button';up.className='t5top';up.hidden=true;up.innerHTML='<span aria-hidden="true">↑</span>本と目次へ';
+up.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});btn.focus({preventScroll:true})});
+document.body.append(up);
+addEventListener('scroll',()=>{up.hidden=scrollY<700},{passive:true});
+})();
 </script>
 </body>
 </html>
