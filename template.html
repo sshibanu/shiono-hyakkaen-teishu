@@ -41,6 +41,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--forest);color:#efe9da;paddi
 .mode a small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-size:11px;opacity:.8;margin-top:2px}
 .mode a[aria-current]{background:#efe9da;color:var(--forest);font-weight:700}
 .mode a.kb:not([aria-current]){color:#f0c9a8}
+@media(max-width:430px){.mode{gap:3px}.mode a{padding:10px 3px;font-size:14px}.mode a small{font-size:10px}}
 .chips{border-top:2px solid #efe9da}
 .deep{margin:30px 0 0;border:1px solid var(--copper);border-radius:14px;padding:14px 16px;background:var(--paper)}
 .deep h4{margin:0 0 6px;font-family:"Shippori Mincho",serif;color:var(--copper);font-size:16px}
@@ -123,7 +124,7 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 calc(40px + env(safe-area
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<nav><div class="mode"><a href="./" aria-current="page">亭主の語り<small>来訪者に語る手帳</small></a><a class="kb" href="kyohon/">深く読む<small>案内役と学ぶ教本</small></a><a class="kb" href="chaka/">茶華の語り<small>茶と花の千三百年</small></a></div><div class="chips" id="chips"></div></nav>
+<nav><div class="mode"><a href="./" aria-current="page">亭主の語り<small>来訪者に語る手帳</small></a><a class="kb" href="kyohon/">深く読む<small>案内役と学ぶ教本</small></a><a class="kb" href="chaka/">茶華の語り<small>茶と花の千三百年</small></a><a class="kb" href="kiso/">基礎資料<small>亭主の背骨</small></a></div><div class="chips" id="chips"></div></nav>
 <main id="app">
 <section class="hero">
 <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="浅間山と高原の草地、時間の弧">
@@ -159,6 +160,7 @@ footer{color:var(--mute);font-size:13px;padding:24px 0 calc(40px + env(safe-area
 <a href="#questions"><b>まだ答えのない問い</b><span>調べる・聞き取ること</span></a>
 <a class="kyohon" href="kyohon/"><b>副読本『亭主の語り』を深く読む</b><span>六人の案内役が、語りの裏にある仕組み・歴史・思想を図と動く図解で掘り下げる教本</span></a>
 <a class="kyohon" href="chaka/"><b>別冊『茶華の語り』── 茶と花の千三百年を、庭から</b><span>茶・華・庭・思想・人物を縦糸と横糸、風の三層でつなぐ亭主の語りと深い読み物。分類ごとにも読める</span></a>
+<a class="kyohon" href="kiso/"><b>『塩野百花園 基礎資料』── 夢窓疎石からクレマン、浅間山麓の黒ボク土へ</b><span>禅・草庵と露地・クレマン・土地の四層で庭の思想を整理し、浅間山とカラマツの来歴、草刈り・外来種・野焼き・クマの実務、亭主の暦までをまとめた亭主の側に置く資料（A4・24頁、印刷可）</span></a>
 </div>
 </div>
 </main>

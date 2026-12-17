@@ -9,6 +9,8 @@
 
 **▶ 別冊『茶華の語り』：https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/**（深い読み物は chaka/yomu/。原稿は vault の `600_出力/記事・デック/茶華の語り/`。そこで `python3 build.py` を実行すると、このリポジトリの chaka/ に組み直される。分類＝茶・華・庭・思想・宗教・美意識・人物・地理・風土 ごとにも読める）
 
+**▶ 『塩野百花園 基礎資料』（増補版）：https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/**（原稿は vault の `600_出力/記事・デック/塩野百花園_基礎資料/基礎資料_増補版.html`。直したら `cp ../塩野百花園_基礎資料/基礎資料_増補版.html kiso/index.html` で差し替える。A4で印刷可）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |
