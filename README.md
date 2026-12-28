@@ -11,6 +11,8 @@
 
 **▶ 『塩野百花園 基礎資料』（増補版）：https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/**（原稿は vault の `600_出力/記事・デック/塩野百花園_基礎資料/基礎資料_増補版.html`。直したら `cp ../塩野百花園_基礎資料/基礎資料_増補版.html kiso/index.html` で差し替える。A4で印刷可）
 
+**▶ 『四季の花と茶の湯の美学』：https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/**（椿・梅・桜・菊。A4で印刷可。元のHTMLに共通のタブと目次を足したもの）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |
