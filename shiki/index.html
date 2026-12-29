@@ -400,6 +400,108 @@ nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
 const go=()=>{let n=0;t.forEach((e,i)=>{if(e.getBoundingClientRect().top<180)n=i});if(n!==last){last=n;c.forEach((a,i)=>a.toggleAttribute('aria-current',i===n))}};
 addEventListener('scroll',go,{passive:true});go()})();
 </script>
+<style id="t5tog">
+.tgtools,.t5t>summary,.tgx{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;line-height:1.5}
+@media screen{
+.t5t{--tc:var(--cd,var(--copper));--tl:var(--line,#ddd2b8);--tm:var(--mute,var(--soft,var(--m)));--ti:var(--i,var(--ink));--tp:var(--paper,#fffdf8);
+display:block;margin:10px 0;border:1px solid var(--tl);border-radius:14px;background:var(--tp);color:var(--ti)}
+.t5t>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:2px 12px;align-items:center;padding:13px 16px;min-height:56px;border-radius:14px}
+.t5t>summary::-webkit-details-marker{display:none}
+.t5t>summary:focus-visible,.tgtools button:focus-visible,.tgx:focus-visible{outline:2px solid var(--tc,#a35a2a);outline-offset:2px}
+.t5t>summary>*{grid-column:1}
+.t5t>summary::after{content:"";grid-column:2;grid-row:1/span 3;width:9px;height:9px;margin:-4px auto 0;border:solid var(--tc);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.t5t[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.t5t[open]>summary{border-bottom:1px solid var(--tl);border-radius:14px 14px 0 0}
+.tgl{font-size:13px;color:var(--tc)}
+.tgt{font:700 18px/1.45 "Shippori Mincho","Hiragino Mincho ProN",serif;letter-spacing:.02em;word-break:auto-phrase}
+.tgs{font-size:13.5px;line-height:1.6;color:var(--tm);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.t5t[open] .tgs{display:none}
+.tgb{padding:14px 18px 16px}
+.tgb>:first-child{margin-top:0!important}
+.t5t .tgh{display:none!important}
+.tgx{display:block;margin:20px auto 0;padding:0 22px;min-height:44px;border:1px solid var(--tl);border-radius:999px;background:none;color:var(--tc);font-size:14px;cursor:pointer}
+.tgtools{display:flex;gap:10px;align-items:center;margin:18px 0 8px}
+.tgtools button{font:inherit;font-size:14px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line,#ddd2b8);background:var(--paper,#fffdf8);color:var(--i,var(--ink));cursor:pointer}
+/* 教本・読み物 */
+.tgon .ch .sec{margin:0;scroll-margin-top:120px}.tgon .ch nav.toc{display:none}
+.tgon .ch .t5t .persona,.tgon .ch .t5t .questions{border:0;padding:0;margin:0;background:none}
+/* 基礎資料：同じ章の続きのページをつなげる */
+.tgon .page:not(.cover){height:auto;overflow:visible;box-shadow:none}.tgon .page:not(.cover)>.pn{display:none}
+.tgon .page.tgj{margin-bottom:0;padding-bottom:0}.tgon .page.tgc{margin-top:0;padding-top:0}.tgon .page.tgc>.rh{display:none}
+.tgon .page .cols.tgcol{display:block}
+.tgon .page .t5t{--tp:#fffdf6;margin:1.6mm 0}.tgon .page .note{margin-top:3mm}
+/* 四季の花：扉と章の帯を低くして、見出しの一覧を早く見せる */
+.tgon .chap{margin-top:44px;margin-bottom:20px;padding-top:26px;padding-bottom:24px}.tgon .part+main>.chap:first-child{margin-top:0}
+.tgon .chap h2{font-size:clamp(24px,3.4vw,32px)}.tgon .chap .en{font-size:15px;margin:0 0 4px}.tgon .chap .en2{display:none}.tgon .chap .lead{margin-top:8px;font-size:15px}
+.tgon main .t5t .era{border:0;padding:0;grid-template-columns:1fr}.tgon main .t5t .myth{padding:0;margin:0;background:none}
+.tgon main .t5t{--tp:#fffdf8}.tgon main>.t5t .cap{margin-bottom:0}
+}
+@media screen and (min-width:761px){.tgon .part{height:440px;min-height:0}.tgon .part .art{width:auto;height:100%;max-width:56%}.tgon .part .ttl{top:9%}.tgon .part h1{font-size:104px}.tgon .part .pt{bottom:8%}}
+@media screen and (max-width:760px){.tgon .part{min-height:0!important;padding:26px 22px 28px}.tgon .part .art{width:58%;right:-6%}.tgon .part h1{font-size:76px;margin-bottom:104px}.tgon .part .pt{position:relative;left:0;right:0}.tgb{padding:12px 14px 14px}}
+@media print{.tgtools,.tgx{display:none!important}}
+@media(prefers-reduced-motion:reduce){.t5t>summary::after{transition:none}}
+</style>
+<script id="t5tog-js">
+/* 節を「見出しの一覧＋開くと詳細」のトグルにする。本文は動かさず包むだけで、印刷の前に外して元の並びへ戻す */
+(()=>{
+const all=[],bars=[],$=(s,r=document)=>[...r.querySelectorAll(s)],txt=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+const first=nodes=>{for(const n of nodes)for(const p of [n,...n.querySelectorAll('p,li')])if(p.matches('p:not(.cap):not(.when):not(.col),li')&&txt(p).length>12)return txt(p).slice(0,140);return ''};
+const heads=nodes=>nodes.flatMap(n=>n.matches('h4')?[n]:$('h4',n)).filter(h=>!h.closest('.box'));
+function wrap(nodes,title,o={}){
+  nodes=nodes.filter(Boolean);const d=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('div');d.className='t5t';b.className='tgb';
+  const add=(c,t)=>{if(!t)return;const e=document.createElement('span');e.className=c;e.textContent=t;if(c==='tgt'){e.setAttribute('role','heading');e.setAttribute('aria-level','3')}s.append(e)};
+  add('tgl',o.label);add('tgt',title);add('tgs',o.sum);
+  const x=document.createElement('button');x.type='button';x.className='tgx';x.textContent='閉じる ↑';
+  x.onclick=()=>{d.open=false;const y=s.getBoundingClientRect().top-(document.querySelector('nav')?.offsetHeight||0)-10;if(y<0)scrollBy({top:y,behavior:'instant'});s.focus({preventScroll:true})};
+  d.append(s,b);b.append(x);const r={d,b,nodes};all.push(r);put(r);return d;
+}
+function put(r){r.nodes[0].before(r.d);r.b.prepend(...r.nodes)}
+function out(r){r.d.before(...r.nodes);r.d.remove()}
+function tools(ds){
+  if(ds.length<2)return;const t=document.createElement('div'),b=document.createElement('button');t.className='tgtools';b.type='button';
+  const lab=()=>{b.textContent=ds.every(d=>d.open)?'すべて閉じる':'すべて開く'};
+  b.onclick=()=>{const o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);lab()};ds.forEach(d=>d.addEventListener('toggle',lab));lab();t.append(b);bars.push([t,ds[0]]);return t;
+}
+/* h3 か、h3 を抱えた囲みごとに、次の見出しの手前までを一つにまとめる */
+function group(nodes){
+  const ds=[];let g=null;const flush=()=>{if(!g)return;const h=g[0].matches('h3')?g[0]:g[0].querySelector('h3');h.classList.add('tgh');
+    const w=g[0].querySelector?.('.when');w?.classList.add('tgh');const rest=g.filter(n=>n!==h);
+    const hs=heads(rest).map(e=>{const c=e.cloneNode(true);$('small',c).forEach(s=>s.remove());return txt(c)});
+    const yr=rest.flatMap(n=>$('.yw .s b',n)).map(txt);
+    ds.push(wrap(g,txt(h),{label:txt(w),sum:yr.length?[...new Set(yr)].join(' ／ '):hs.length>1?hs.join(' ／ '):first(rest)}));g=null};
+  for(const n of nodes){if(n.matches('.brd')){flush();ds.push(wrap(n.nextElementSibling?.matches('.cap')?[n,n.nextElementSibling]:[n],'薄板の、真・行・草。',{sum:$('.ita',n).map(e=>{const c=e.cloneNode(true);$('small',c).forEach(x=>x.remove());return txt(c)}).join(' ／ ')}))}else if(n.matches('h3')||n.querySelector('h3')){flush();g=[n]}else if(g)g.push(n)}
+  flush();return ds;
+}
+const arts=$('article.ch'),pages=$('section.page'),chaps=$('main>header.chap');
+if(arts.length){
+  arts.forEach(a=>{const ds=[];
+    const p=a.querySelector('.persona');if(p){const n=p.querySelector('.pn'),r=p.querySelector('.pr');[n,r].forEach(e=>e?.classList.add('tgh'));ds.push(wrap([p],txt(n)+(r?'（'+txt(r)+'）':''),{label:'案内役のことば'}))}
+    const q=a.querySelector('.questions');if(q){const h=q.querySelector('h4');h?.classList.add('tgh');ds.push(wrap([q],txt(h),{sum:$('li',q).map(txt).join(' ／ ')}))}
+    $('.sec',a).forEach(s=>{const h=s.querySelector('h3');if(!h)return;h.classList.add('tgh');const n=[...s.children],hs=heads(n).map(e=>txt(e).replace(/^[^：]{1,12}：/,''));
+      ds.push(wrap(n,txt(h),{sum:hs.length>1?hs.join(' ／ '):first(n)}))});
+    const t=tools(ds);if(t)ds[0].before(t)});
+}else if(pages.length){
+  let ch=[],prev=null;const done=()=>{const t=tools(ch);if(t)ch[0].before(t);ch=[]};
+  pages.forEach(p=>{if(p.matches('.cover'))return;
+    if(p.querySelector('h2'))done();else{p.classList.add('tgc');prev?.classList.add('tgj')}prev=p;
+    const kids=[...p.children].filter(n=>!n.matches('.rh,.pn,style')),cut=[];
+    for(const n of kids){if(n.matches('.cols')&&n.querySelector('h3')){n.classList.add('tgcol');ch.push(...group(cut.splice(0)));[...n.children].forEach(c=>ch.push(...group([...c.children])))}else cut.push(n)}
+    ch.push(...group(cut))});done();
+}else if(chaps.length){
+  chaps.forEach(c=>{const ns=[];for(let n=c.nextElementSibling;n&&!n.matches('header.chap');n=n.nextElementSibling)ns.push(n);const ds=group(ns),t=tools(ds);if(t)ds[0].before(t)});
+}
+if(!all.length)return;
+document.documentElement.classList.add('tgon');
+function reveal(){let id='';try{id=decodeURIComponent(location.hash.slice(1))}catch(e){}const e=id&&document.getElementById(id);if(!e)return;
+  let hit=false;for(let d=e.closest('.t5t');d;d=d.parentElement.closest('.t5t')){d.open=true;hit=true}
+  if(e.matches('.sec')){const d=e.querySelector('.t5t');if(d)d.open=true}else if(hit)e.scrollIntoView({behavior:'instant'})}
+addEventListener('hashchange',reveal);reveal();
+if(chaps.length&&location.hash.length>1)addEventListener('load',()=>{try{document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({behavior:'instant'})}catch(e){}});
+let off=false;
+addEventListener('beforeprint',()=>{if(off)return;off=true;document.documentElement.classList.remove('tgon');bars.forEach(([t])=>t.remove());[...all].reverse().forEach(out)});
+addEventListener('afterprint',()=>{if(!off)return;off=false;all.forEach(put);bars.forEach(([t,d])=>d.before(t));document.documentElement.classList.add('tgon')});
+})();
+</script>
 <script id="t5sub-js">
 (()=>{
 const nav=document.querySelector('nav .chips')?.closest('nav');if(!nav)return;

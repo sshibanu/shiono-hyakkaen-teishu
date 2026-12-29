@@ -149,6 +149,12 @@ summary .tags{margin-top:6px}
 .hero .t .k{font-family:"Shippori Mincho",serif;color:#e7a874;font-size:15px;margin-bottom:6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="t5fold">
+details.sec.ex>summary h3{color:var(--copper)}details.sec.ex .tw{margin-top:0}details.sec>summary .cnt{font-size:13px;color:var(--mute);white-space:nowrap}
+details.sec>summary::after{content:"";grid-column:3;width:9px;height:9px;margin-top:-4px;border:solid var(--copper);border-width:0 2px 2px 0;transform:rotate(45deg)}details.sec[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details.sec>summary{grid-template-columns:minmax(0,1fr) auto 14px}details.sec>summary>:first-child{grid-column:1}.ebody{padding:0 18px 18px}.grp details.sec h3{margin:0}
+@media(max-width:600px){.ebody{padding:0 10px 12px}.ebody td:first-child{white-space:normal;width:26%}details.sec>summary{grid-template-columns:minmax(0,1fr) 14px;gap:6px 10px}details.sec>summary>.conf,details.sec>summary>.cnt{grid-column:1;justify-self:start}details.sec>summary::after{grid-column:2;grid-row:1/span 2}}
+</style>
 <style id="tabs5">
 .mode{display:flex;gap:3px;padding:8px max(10px,env(safe-area-inset-left,0px)) 0;max-width:760px;overflow-x:auto;scrollbar-width:none}
 .mode::-webkit-scrollbar{display:none}
@@ -290,7 +296,7 @@ function chapter(c){
   app.innerHTML=`<header class="chead"><div class="wrap"><div class="n">${c.num==='序'?'序':'第'+c.num+'章'} · ${c.scale||''}</div><h2>${c.title}</h2>${c.lead?`<div class="lead"><small>三十秒で語るなら</small>${c.lead}</div>`:''}</div></header>
   <div class="wrap">${toolHTML()}
   ${c.sections.map((s,i)=>sec(s,i,c.num)).join('')}
-  ${c.extras.map(e=>`<section class="extra"><h3>${e.title}</h3>${e.html}</section>`).join('')}
+  ${c.extras.map(e=>fold(e.title,e.html)).join('')}
   ${ym?`<aside class="deep"><h4>この章を深い読み物で</h4><a href="yomu/#${ym[0]}"><b>${ym[1]} →</b><span>${ym[2]?'案内役：'+ym[2]:''}</span></a></aside>`:''}
   <div class="pager">${prev?`<a href="#${id(prev.key)}"><small>前の章</small><b>${prev.num} ${prev.short}</b></a>`:'<span></span>'}${next?`<a href="#${id(next.key)}"><small>次の章</small><b>${next.num} ${next.short}</b></a>`:'<a href="#bunrui"><small>まとめ</small><b>分類で読む</b></a>'}</div></div>`;
   tools();
@@ -308,11 +314,14 @@ function cat(t){
   <a class="gohome" href="#bunrui">分類の一覧へ</a></div>`;
   tools();
 }
+const fold=(t,html,lab)=>{const n=(html.match(/<tr[ >]/g)||[]).length-(html.match(/<thead/g)||[]).length,m=n>0?n:(html.match(/<li[ >]/g)||[]).length;
+  return `<details class="sec ex"><summary><div>${lab?`<span class="i">${lab}</span>`:''}<h3>${t}</h3></div>${m?`<span class="cnt">${m}件</span>`:'<span></span>'}</summary><div class="ebody">${html}</div></details>`};
+function allBtn(root){const b=root.querySelector('.fa');if(!b)return;b.onclick=()=>{const ds=[...root.querySelectorAll('details.sec')],o=!ds.every(d=>d.open);ds.forEach(d=>d.open=o);b.textContent=o?'すべて閉じる':'すべて開く'}}
 function group(kind){
   const tl=kind==='timeline',re=tl?/年表|ロードマップ/:/問い|宿題/;
   const blocks=D.map(c=>({c,ex:c.extras.filter(e=>re.test(e.title))})).filter(b=>b.ex.length);
-  app.innerHTML=`<div class="wrap grp"><h2>${tl?'通し年表':'まだ答えのない問い'}</h2><p>${tl?'唐の茶から百年後の庭まで、各章の年表を章の順に並べています。':'各章で見えてきた問い。茶華経緯 vault の問い（Q00〜）へつながっています。'}</p>
-  ${blocks.map(b=>b.ex.map(e=>`<h3 class="m"><span>${b.c.num}</span>${b.c.short} — ${e.title}</h3>${e.html}`).join('')).join('')||'<p>まだ項目がありません。</p>'}</div>`;
+  app.innerHTML=`<div class="wrap grp"><h2>${tl?'通し年表':'まだ答えのない問い'}</h2><p>${tl?'唐の茶から百年後の庭まで、各章の年表を章の順に並べています。':'各章で見えてきた問い。茶華経緯 vault の問い（Q00〜）へつながっています。'}</p><div class="tools"><button class="fa" type="button">すべて開く</button></div>
+  ${blocks.map(b=>b.ex.map(e=>fold(b.c.short+' — '+e.title,e.html,b.c.num)).join('')).join('')||'<p>まだ項目がありません。</p>'}</div>`;allBtn(app);
 }
 function route(){
   const h=decodeURIComponent((location.hash||'#home').slice(1));
