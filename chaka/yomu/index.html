@@ -164,9 +164,12 @@ window.ANIM=(function(){
 .mode a.t5g{margin-left:9px}
 .mode a[aria-current]{background:#efe9da;color:#1f3a2c;font-weight:700}
 .mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
-@media(max-width:480px){.mode{gap:2px;padding-inline:6px}.mode a{flex:1 1 0;padding:9px 1px;font-size:13px}.mode a small{font-size:9.5px}.mode{gap:1px;padding-inline:4px}.mode a.t5g{margin-left:3px}.mode a{flex:1 0 auto;font-size:12.5px}}
-@media(max-width:400px){.mode a{font-size:12px}}
-@media(max-width:380px){.mode a{font-size:11.5px}.mode a small{font-size:9px}}
+@media(max-width:640px){
+.mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:43px;gap:3px;padding:6px 8px 4px;max-width:none;overflow:visible}
+.mode a,.mode a.t5g{margin:0;padding:0 2px;border-radius:8px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mode a small{font-size:10.5px}
+nav:has(>.mode){top:-99px}.t5panel{max-height:min(60vh,560px)}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))!important}.tgon .ch .sec{scroll-margin-top:0!important}
+}
 </style>
 <style id="t5sub">
 nav .t5bar{display:flex;align-items:stretch;background:#efe9da;color:#24342b;border-bottom:1px solid #cfc5ad;position:relative}
@@ -201,7 +204,7 @@ nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
 </style>
 </head>
 <body id="top">
-<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この読み物の歩き方</a><a href="#ch1"><b>一</b>茶の来た道</a><a href="#ch2"><b>二</b>花の来た道</a><a href="#ch3"><b>三</b>わびの誕生</a><a href="#ch4"><b>四</b>型と風</a><a href="#ch5"><b>五</b>近代の批評としての茶</a><a href="#ch6"><b>六</b>庭へ還る</a><a href="#bunrui">分類</a></div></nav>
+<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chanoyu/">茶の湯<small>通読テキスト</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この読み物の歩き方</a><a href="#ch1"><b>一</b>茶の来た道</a><a href="#ch2"><b>二</b>花の来た道</a><a href="#ch3"><b>三</b>わびの誕生</a><a href="#ch4"><b>四</b>型と風</a><a href="#ch5"><b>五</b>近代の批評としての茶</a><a href="#ch6"><b>六</b>庭へ還る</a><a href="#bunrui">分類</a></div></nav>
 <div id="home">
 <header class="hero"><div class="w">
 <div class="k">塩野百花園 ── 茶華の語り 深い読み物</div>
@@ -3107,7 +3110,7 @@ function wrap(nodes,title,o={}){
   const add=(c,t)=>{if(!t)return;const e=document.createElement('span');e.className=c;e.textContent=t;if(c==='tgt'){e.setAttribute('role','heading');e.setAttribute('aria-level','3')}s.append(e)};
   add('tgl',o.label);add('tgt',title);add('tgs',o.sum);
   const x=document.createElement('button');x.type='button';x.className='tgx';x.textContent='閉じる ↑';
-  x.onclick=()=>{d.open=false;const y=s.getBoundingClientRect().top-(document.querySelector('nav')?.offsetHeight||0)-10;if(y<0)scrollBy({top:y,behavior:'instant'});s.focus({preventScroll:true})};
+  x.onclick=()=>{d.open=false;const y=s.getBoundingClientRect().top-(document.querySelector('nav')?.getBoundingClientRect().bottom||0)-10;if(y<0)scrollBy({top:y,behavior:'instant'});s.focus({preventScroll:true})};
   d.append(s,b);b.append(x);const r={d,b,nodes};all.push(r);put(r);return d;
 }
 function put(r){r.nodes[0].before(r.d);r.b.prepend(...r.nodes)}
@@ -3175,7 +3178,7 @@ const book=cur?cur.firstChild.textContent+(cur.querySelector('small')&&/深く�
 function fill(){
   const items=[...chips.querySelectorAll('a')].map(a=>{const c=a.cloneNode(true);const b=c.querySelector('b');c.removeAttribute('style');if(!b){const s=document.createElement('b');s.textContent='・';c.prepend(s)}return c.outerHTML}).join('');
   const books=[...nav.querySelectorAll('.mode a')].filter(a=>!a.hasAttribute('aria-current')).map(a=>a.outerHTML).join('');
-  panel.innerHTML='<h2>'+book+' の目次</h2>'+items+'<h2>ほかの本へ</h2><div class="t5books">'+books+'</div>';
+  panel.innerHTML='<h2>'+book+' の目次</h2>'+(nav.t5items?nav.t5items():items)+'<h2>ほかの本へ</h2><div class="t5books">'+books+'</div>';
 }
 function setOpen(o){panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o){fill();panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}}
 btn.addEventListener('click',()=>setOpen(panel.hidden));

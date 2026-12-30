@@ -15,6 +15,8 @@
 
 **▶ 『花と季節の歳時記』：https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/**（二十四節気・七十二候と塩野の花ごよみ。元のHTMLに共通のタブと目次を足したもの）
 
+**▶ 『茶の湯 私の通読テキスト』：https://sshibanu.github.io/shiono-hyakkaen-teishu/chanoyu/**（序章から会記の読解、確認問題40問まで。元のHTMLに共通のタブと目次を足したもの）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |
