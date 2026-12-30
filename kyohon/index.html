@@ -149,12 +149,13 @@ window.ANIM=(function(){
 .mode a.t5g{margin-left:9px}
 .mode a[aria-current]{background:#efe9da;color:#1f3a2c;font-weight:700}
 .mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
-@media(max-width:640px){
-.mode{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:43px;gap:3px;padding:6px 8px 4px;max-width:none;overflow:visible}
-.mode a,.mode a.t5g{margin:0;padding:0 2px;border-radius:8px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mode a small{font-size:10.5px}
+@media(max-width:780px){
+.mode{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:43px;gap:3px;padding:6px 8px 4px;max-width:none;overflow:visible}
+.mode a,.mode a.t5g{margin:0;padding:0 2px;border-radius:8px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mode a small{font-size:10px}
 nav:has(>.mode){top:-99px}.t5panel{max-height:min(60vh,560px)}
 html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))!important}.tgon .ch .sec{scroll-margin-top:0!important}
 }
+@media(max-width:374px){.mode a,.mode a.t5g{font-size:12px}}
 </style>
 <style id="t5sub">
 nav .t5bar{display:flex;align-items:stretch;background:#efe9da;color:#24342b;border-bottom:1px solid #cfc5ad;position:relative}
@@ -189,7 +190,7 @@ nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
 </style>
 </head>
 <body id="top">
-<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chanoyu/">茶の湯<small>通読テキスト</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
+<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chanoyu/">茶の湯<small>通読テキスト</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kyoto/">京都検定<small>自習テキスト</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
 <div id="home">
 <header class="hero"><div class="w">
 <div class="k">塩野百花園 ── 亭主の語り 副読本</div>

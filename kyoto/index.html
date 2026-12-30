@@ -1,0 +1,2378 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>京都検定 自習テキスト</title><style>
+:root{--bg:#f7f8f6;--card:#fff;--ink:#22282b;--sub:#5d676b;--line:#d9dedb;--ac:#5a3566;--acs:#efe8f2;--mark:#a8431f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#171a1c;--card:#1f2426;--ink:#e6e9e7;--sub:#a0aaad;--line:#363d40;--ac:#cba6d8;--acs:#33283a;--mark:#e99a76;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Hiragino Sans","Yu Gothic UI","Noto Sans JP","Noto Sans CJK JP",sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;font-weight:600;line-height:1.4;text-wrap:balance}
+header.wrap{padding-top:28px;padding-bottom:14px}h1{font-size:30px;margin:0}header p{margin:4px 0 0;color:var(--sub)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;position:relative}
+input[type=search]{flex:1 1 240px;min-width:0;padding:9px 12px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1px solid var(--line);border-radius:6px;padding:7px 13px}
+button:hover{border-color:var(--ac)}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#mask[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#hits{position:absolute;z-index:9;top:100%;left:0;right:0;margin-top:6px;max-height:55vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px #0003}
+#hits:empty{display:none}#hits button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0}#hits small{display:block;color:var(--sub)}#hits p{margin:10px 13px}
+.main{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.main .wrap{display:flex;flex-wrap:wrap;gap:0 2px}
+.main button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:9px 11px;font-size:15px;white-space:nowrap;color:var(--sub)}
+.main button[aria-selected=true]{color:var(--ac);border-color:var(--ac);font-weight:700}
+article{padding:10px 0 60px}h2{font-size:25px;margin:20px 0 6px}h3{font-size:20px;margin:22px 0 10px}.lead p{max-width:46em}
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}.sub button{padding:4px 13px;font-size:14.5px;background:var(--card);border-radius:99px}
+.sub button[aria-selected=true]{background:var(--acs);border-color:var(--ac);color:var(--ac);font-weight:700}
+.tw{overflow-x:auto;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}th,td{text-align:left;vertical-align:top;padding:9px 13px;border-bottom:1px solid var(--line);min-width:5.5em}
+tbody tr:last-child td{border-bottom:0}th{font-size:14px;color:var(--sub);white-space:nowrap}td:first-child{font-weight:600}
+strong{color:var(--mark)}a{color:var(--ac)}li{margin:4px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:8px 0}summary{cursor:pointer;padding:9px 14px;font-weight:600}
+summary small{margin-left:10px;color:var(--sub);font-weight:400}details>.tw{border-width:1px 0 0;border-radius:0;margin:0}.deep>div{padding:0 14px 12px 32px}
+.q{display:flex;gap:12px;align-items:flex-start}.q details{flex:1;min-width:0}.q summary{font-weight:400}.q summary b{color:var(--ac);margin-right:10px}.q .a{margin:0;padding:2px 14px 12px 32px;font-weight:700;color:var(--mark)}
+.q label{white-space:nowrap;margin-top:18px;font-size:14px;color:var(--sub)}input[type=checkbox]{accent-color:var(--ac);width:17px;height:17px;vertical-align:-3px;margin-right:6px}
+.score{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.bar{flex:1 1 160px;height:10px;background:var(--line);border-radius:9px;position:relative}.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px}.bar em{position:absolute;left:70%;top:-4px;height:18px;border-left:2px solid var(--mark)}
+.todo{list-style:none;padding:0}
+.js [role=tabpanel]:not(.on){display:none}
+.masked td:not(:first-child){cursor:pointer}.masked td:not(:first-child):not(.show){color:transparent;background:var(--acs)}.masked td:not(:first-child):not(.show) *{color:transparent;visibility:hidden}
+@media(max-width:640px){.main .wrap{flex-wrap:nowrap;overflow-x:auto}h1{font-size:25px}
+ table,tbody,tr,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:9px 0}tbody tr:last-child{border:0}td,tbody tr:last-child td{border:0;padding:2px 13px}td:empty{display:none}td:not(:first-child)::before{content:attr(data-h);display:block;font-size:12.5px;color:var(--sub);line-height:1.5}.q{flex-direction:column;gap:0}.q details{width:100%}.q label{margin:0 0 8px}}
+@media print{.tools,.main,.sub,.q label,.score{display:none!important}.js [role=tabpanel]{display:block!important}body{background:#fff}tr{break-inside:avoid}}
+</style><link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1f3a2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style id="t5kyoto">
+nav.main{display:none}
+.sitenav{position:sticky;top:0;z-index:5;background:#1f3a2c;padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 #0003;line-height:normal}
+.sitenav .chips{display:flex;overflow-x:auto;scrollbar-width:none;font:14px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif}.sitenav .chips::-webkit-scrollbar{display:none}.sitenav .chips a{flex:none;text-decoration:none;white-space:nowrap}.sitenav .chips a b{font-family:"Shippori Mincho",serif;margin-right:4px}
+html{scroll-padding-top:calc(112px + env(safe-area-inset-top,0px))}
+@media print{.sitenav{display:none}}
+.mode{display:flex;gap:3px;padding:8px max(10px,env(safe-area-inset-left,0px)) 0;max-width:760px;overflow-x:auto;scrollbar-width:none}
+.mode::-webkit-scrollbar{display:none}
+.mode a{flex:1 0 auto;text-align:center;text-decoration:none;font-family:"Shippori Mincho",serif;font-size:15px;line-height:1.2;padding:10px 6px;border-radius:10px 10px 0 0;color:#dfe5d6;background:#ffffff14;white-space:nowrap}
+.mode a small{display:block;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:11px;opacity:.8;margin-top:2px}
+.mode a.t5d:not([aria-current]){color:#f0c9a8;background:#ffffff0c}
+.mode a.t5g{margin-left:9px}
+.mode a[aria-current]{background:#efe9da;color:#1f3a2c;font-weight:700}
+.mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
+@media(max-width:780px){
+.mode{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:43px;gap:3px;padding:6px 8px 4px;max-width:none;overflow:visible}
+.mode a,.mode a.t5g{margin:0;padding:0 2px;border-radius:8px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center}.mode a small{font-size:10px}
+nav:has(>.mode){top:-99px}.t5panel{max-height:min(60vh,560px)}
+html{scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))!important}.tgon .ch .sec{scroll-margin-top:0!important}
+}
+@media(max-width:374px){.mode a,.mode a.t5g{font-size:12px}}
+</style>
+<style id="t5sub">
+nav .t5bar{display:flex;align-items:stretch;background:#efe9da;color:#24342b;border-bottom:1px solid #cfc5ad;position:relative}
+nav .t5bar .chips{flex:1;border-top:0;padding:6px 26px 6px 6px;gap:2px;scroll-padding-inline:40px}
+nav .t5bar .chips a{color:#3c4a40;padding:10px 11px;border-radius:8px;font-size:14px}
+nav .t5bar .chips a b{color:#a35a2a}
+nav .t5bar .chips a[aria-current]{background:#1f3a2c;color:#fff8ec}
+nav .t5bar .chips a[aria-current] b{color:#f0c9a8}
+nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
+.t5list{flex:none;display:flex;align-items:center;gap:5px;margin:6px 0 6px 6px;padding:0 12px;border:1px solid #a35a2a;border-radius:8px;background:#fff8ec;color:#a35a2a;font:700 13px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;cursor:pointer;min-height:40px}
+.t5list svg{width:15px;height:15px}
+.t5list[aria-expanded=true]{background:#a35a2a;color:#fff8ec}
+.t5list:focus-visible{outline:2px solid #1f3a2c;outline-offset:2px}
+.t5more{position:absolute;right:0;top:0;bottom:0;width:30px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;pointer-events:none;color:#a35a2a;font-size:18px;background:linear-gradient(90deg,#efe9da00,#efe9da 55%);transition:opacity .2s}
+.t5more.l{right:auto;left:var(--t5l,0px);justify-content:flex-start;padding:0 0 0 5px;background:linear-gradient(270deg,#efe9da00,#efe9da 55%)}
+.t5more[hidden]{display:flex;opacity:0}
+.t5panel{position:absolute;left:0;right:0;top:100%;max-height:min(70vh,560px);overflow:auto;background:#fbf8f0;color:#24342b;border-bottom:3px solid #a35a2a;box-shadow:0 10px 24px #0004;padding:6px 0 10px}
+.t5panel[hidden]{display:none}
+.t5panel h2{font:700 12px/1.4 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;letter-spacing:.08em;color:#6b6f63;margin:8px 16px 4px;padding:0;border:0}
+.t5panel a{display:flex;gap:10px;align-items:baseline;padding:12px 16px;text-decoration:none;color:#24342b;font:15px/1.45 "Shippori Mincho",serif;border-top:1px solid #e6dfcc}
+.t5panel a b{flex:none;min-width:1.6em;color:#a35a2a;font-weight:700}
+.t5panel a[aria-current]{background:#1f3a2c;color:#fff8ec}
+.t5panel a[aria-current] b{color:#f0c9a8}
+.t5panel .t5books{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 16px 4px}
+.t5panel .t5books a{border:1px solid #cfc5ad;border-radius:8px;padding:9px 10px;font-size:14px;display:block}
+.t5panel .t5books a small{display:block;font:11px/1.3 "Zen Kaku Gothic New",sans-serif;color:#6b6f63}
+.t5top{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;padding:0 16px;min-height:46px;border:0;border-radius:999px;background:#1f3a2c;color:#efe9da;font:700 13px/1 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;box-shadow:0 4px 14px #0005;cursor:pointer;transition:opacity .2s,transform .2s}
+.t5top[hidden]{display:flex;opacity:0;transform:translateY(10px);pointer-events:none}
+.t5top:focus-visible{outline:2px solid #e7a874;outline-offset:2px}
+@media print{.t5top,.t5bar,.t5panel{display:none!important}}
+@media(prefers-reduced-motion:reduce){.t5more,.t5top{transition:none}}
+</style>
+</head><body>
+<nav class="sitenav"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kyohon/">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chanoyu/">茶の湯<small>通読テキスト</small></a><a class="t5d" href="./" aria-current="page">京都検定<small>自習テキスト</small></a></div><div class="chips" id="chips"><a href="#p0" aria-current>試験の要点</a><a href="#p1"><b>1</b>歴史・史跡</a><a href="#p2"><b>2</b>神社</a><a href="#p3"><b>2</b>寺院</a><a href="#p4"><b>3</b>建築・庭園・美術</a><a href="#p5"><b>4</b>芸術・文化</a><a href="#p6"><b>5</b>祭と行事</a><a href="#p7"><b>5</b>食・ことば・地名</a><a href="#p8"><b>6</b>公園・施設</a><a href="#p9">混同対策</a><a href="#p10">確認問題</a><a href="#p11">学習計画</a><a href="#p12">出典</a></div></nav>
+<header class="wrap"><h1>京都検定 自習テキスト</h1><p>2027年7月に3級、12月に2級　／　2026年12月30日版</p><div class="tools"><input type="search" id="s" placeholder="人物・寺社・行事を検索" aria-label="検索"><button id="mask" aria-pressed="false">暗記モード</button><button id="all">トグルを開閉</button><div id="hits"></div></div></header>
+<nav class="main"><div class="wrap" role="tablist" aria-label="章"><button role="tab" id="t0" aria-controls="p0" data-i="0">試験の要点</button><button role="tab" id="t1" aria-controls="p1" data-i="1">1 歴史・史跡</button><button role="tab" id="t2" aria-controls="p2" data-i="2">2 神社</button><button role="tab" id="t3" aria-controls="p3" data-i="3">2 寺院</button><button role="tab" id="t4" aria-controls="p4" data-i="4">3 建築・庭園・美術</button><button role="tab" id="t5" aria-controls="p5" data-i="5">4 芸術・文化</button><button role="tab" id="t6" aria-controls="p6" data-i="6">5 祭と行事</button><button role="tab" id="t7" aria-controls="p7" data-i="7">5 食・ことば・地名</button><button role="tab" id="t8" aria-controls="p8" data-i="8">6 公園・施設</button><button role="tab" id="t9" aria-controls="p9" data-i="9">混同対策</button><button role="tab" id="t10" aria-controls="p10" data-i="10">確認問題</button><button role="tab" id="t11" aria-controls="p11" data-i="11">学習計画</button><button role="tab" id="t12" aria-controls="p12" data-i="12">出典</button></div></nav><main class="wrap"><article role="tabpanel" id="p0" aria-labelledby="t0"><h2>試験の要点と使い方</h2><div class="lead"><p>3級と2級は四者択一、1級は記述式です。3級は公式テキストから90%以上、2級は70%以上が出るため、このテキストで骨格をつかみ、細部は公式テキストで確認する使い方が向いています。</p><div class="tw"><table><thead>
+<tr>
+<th>級</th>
+<th>形式</th>
+<th>出題の範囲</th>
+<th>合格基準</th>
+<th>実施月</th>
+<th>個人受験料</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="級">3級</td>
+<td data-h="形式">四者択一・100問以内</td>
+<td data-h="出題の範囲">公式テキストから90%以上</td>
+<td data-h="合格基準">70%以上</td>
+<td data-h="実施月">7月・12月</td>
+<td data-h="個人受験料">3,850円</td>
+</tr><tr>
+<td data-h="級">2級</td>
+<td data-h="形式">四者択一・100問以内</td>
+<td data-h="出題の範囲">公式テキストから70%以上</td>
+<td data-h="合格基準">70%以上</td>
+<td data-h="実施月">12月</td>
+<td data-h="個人受験料">4,950円</td>
+</tr><tr>
+<td data-h="級">1級</td>
+<td data-h="形式">記述60問以内＋小論文式5問以内</td>
+<td data-h="出題の範囲">公式テキストに準拠</td>
+<td data-h="合格基準">80%以上（70%以上80%未満は準1級）</td>
+<td data-h="実施月">12月</td>
+<td data-h="個人受験料">7,700円</td>
+</tr></tbody></table></div><ul>
+<li>試験時間は90分です。7月は京都のみ、12月は京都と東京で実施されます。</li>
+<li>1級の受験には2級の合格が必要です。</li>
+<li>試験日は7月と12月の第2日曜日が原則です。2027年に当てはめると7月11日と12月12日ですが、正式な日程は公式サイトで確かめてください。</li>
+<li>回ごとに「公開テーマ」があり、3級では10問がそこから出ます。2025年12月は「京都の松・竹・梅」、2026年7月は「京都の絵馬」でした。</li>
+<li>諸説ある事柄は、公式テキストに載っている説が正解になります。</li>
+</ul><p>出典：<a href="https://kyodonewsprwire.jp/prwfile/release/M102219/202408084767/_prw_PA2fl_w23xQQ83.pdf">第25回実施要項（2024年度）</a>、<a href="https://ja.kyoto.travel/event/single.php?event_id=10772">第29回の案内</a>、<a href="https://ja.kyoto.travel/resource/event/11907-pdf.pdf">第28回チラシ</a>。形式と合格基準は2024年度の要項によります。</p><p><strong>読み方</strong></p><ul>
+<li>表は左の列だけを見て右を言えるまで繰り返します。</li>
+<li>太字は3級でも問われやすい語です。</li>
+<li>各章の「深掘り」は2級・1級向けです。</li>
+</ul></div></article><article role="tabpanel" id="p1" aria-labelledby="t1"><h2>第1章 歴史・史跡</h2><div class="lead"><p>京都の歴史は「誰が都のかたちを変えたか」で追うと覚えやすくなります。桓武天皇がつくり、応仁の乱が壊し、町衆が立て直し、秀吉が改造し、明治の疏水が近代化しました。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t1-0" aria-controls="p1-0" data-j="0">平安京以前</button><button role="tab" id="t1-1" aria-controls="p1-1" data-j="1">平安京のかたち</button><button role="tab" id="t1-2" aria-controls="p1-2" data-j="2">年表</button><button role="tab" id="t1-3" aria-controls="p1-3" data-j="3">秀吉の都市改造</button><button role="tab" id="t1-4" aria-controls="p1-4" data-j="4">幕末の人物と場所</button><button role="tab" id="t1-5" aria-controls="p1-5" data-j="5">主な史跡と離宮</button><button role="tab" id="t1-6" aria-controls="p1-6" data-j="6">京都府内の史跡</button><button role="tab" id="t1-7" aria-controls="p1-7" data-j="7">深掘り</button></div><section role="tabpanel" id="p1-0" aria-labelledby="t1-0"><h3>平安京以前</h3><ul>
+<li><strong>秦氏</strong>は太秦を本拠とした渡来系氏族です。養蚕・機織・治水の技術を伝え、葛野大堰を築いたとされます。</li>
+<li>秦氏ゆかりの社寺は、<strong>広隆寺</strong>（秦河勝、603年）、<strong>松尾大社</strong>（秦忌寸都理、701年）、<strong>伏見稲荷大社</strong>（秦伊呂具、711年）です。</li>
+<li><strong>賀茂氏</strong>は上賀茂・下鴨神社を、<strong>八坂氏</strong>は法観寺（八坂の塔）を営んだと伝わります。</li>
+<li>桓武天皇は784年に平城京から<strong>長岡京</strong>へ移りました。翌年、造営責任者の<strong>藤原種継</strong>が暗殺され、関与を疑われた<strong>早良親王</strong>が死去します。その怨霊への恐れも再遷都の一因とされます。</li>
+</ul></section><section role="tabpanel" id="p1-1" aria-labelledby="t1-1"><h3>平安京のかたち</h3><ul>
+<li><strong>794年</strong>（延暦13年）、和気清麻呂の進言などを受けて遷都しました。このとき「山背国」は「<strong>山城国</strong>」に改められました。</li>
+<li>規模は東西約4.5km、南北約5.2kmです。中央の<strong>朱雀大路</strong>は幅約84mで、おおむね今の千本通にあたります。南端に<strong>羅城門</strong>、その左右に<strong>東寺</strong>と<strong>西寺</strong>がありました。</li>
+<li>右京は低湿地が多くて早くに衰え、都市の中心は左京へ移りました。</li>
+</ul><div class="tw"><table><thead>
+<tr>
+<th>四神</th>
+<th>方角</th>
+<th>京都で当てられる場所</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="四神">青龍</td>
+<td data-h="方角">東</td>
+<td data-h="京都で当てられる場所">鴨川</td>
+</tr><tr>
+<td data-h="四神">白虎</td>
+<td data-h="方角">西</td>
+<td data-h="京都で当てられる場所">山陰道</td>
+</tr><tr>
+<td data-h="四神">朱雀</td>
+<td data-h="方角">南</td>
+<td data-h="京都で当てられる場所">巨椋池</td>
+</tr><tr>
+<td data-h="四神">玄武</td>
+<td data-h="方角">北</td>
+<td data-h="京都で当てられる場所">船岡山</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p1-2" aria-labelledby="t1-2"><h3>年表</h3><details class="grp" open><summary>863 〜 1467〜1477<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>年</th>
+<th>できごと</th>
+<th>覚えどころ</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="年">863</td>
+<td data-h="できごと">神泉苑で<strong>御霊会</strong></td>
+<td data-h="覚えどころ">記録に残る最初の御霊会</td>
+</tr><tr>
+<td data-h="年">869</td>
+<td data-h="できごと">祇園御霊会</td>
+<td data-h="覚えどころ">祇園祭の起源。66本の矛を立てた</td>
+</tr><tr>
+<td data-h="年">901</td>
+<td data-h="できごと">菅原道真が大宰府へ左遷</td>
+<td data-h="覚えどころ">947年に北野に祀られる</td>
+</tr><tr>
+<td data-h="年">1053</td>
+<td data-h="できごと">平等院<strong>鳳凰堂</strong>が完成</td>
+<td data-h="覚えどころ">藤原頼通。前年の1052年が末法初年</td>
+</tr><tr>
+<td data-h="年">1086</td>
+<td data-h="できごと">白河上皇の<strong>院政</strong>開始</td>
+<td data-h="覚えどころ">白河に法勝寺（六勝寺の筆頭）、鳥羽に離宮</td>
+</tr><tr>
+<td data-h="年">1156・1159</td>
+<td data-h="できごと">保元の乱・平治の乱</td>
+<td data-h="覚えどころ">平氏が六波羅を拠点に台頭</td>
+</tr><tr>
+<td data-h="年">1180</td>
+<td data-h="できごと">福原遷都</td>
+<td data-h="覚えどころ">約半年で京都に戻る</td>
+</tr><tr>
+<td data-h="年">1221</td>
+<td data-h="できごと">承久の乱</td>
+<td data-h="覚えどころ">幕府が<strong>六波羅探題</strong>を設置</td>
+</tr><tr>
+<td data-h="年">1378</td>
+<td data-h="できごと">足利義満が<strong>花の御所</strong>へ移る</td>
+<td data-h="覚えどころ">室町幕府の名の由来</td>
+</tr><tr>
+<td data-h="年">1392</td>
+<td data-h="できごと">南北朝の合一</td>
+<td data-h="覚えどころ">大覚寺で神器を授受</td>
+</tr><tr>
+<td data-h="年">1397</td>
+<td data-h="できごと">義満が北山殿を造営</td>
+<td data-h="覚えどころ">後の鹿苑寺（金閣寺）</td>
+</tr><tr>
+<td data-h="年">1467〜1477</td>
+<td data-h="できごと"><strong>応仁・文明の乱</strong></td>
+<td data-h="覚えどころ">東軍は細川勝元、西軍は山名宗全</td>
+</tr></tbody></table></div></details><details class="grp"><summary>1482 〜 1864<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>年</th>
+<th>できごと</th>
+<th>覚えどころ</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="年">1482</td>
+<td data-h="できごと">義政が東山山荘を着工</td>
+<td data-h="覚えどころ">後の慈照寺（銀閣寺）</td>
+</tr><tr>
+<td data-h="年">1500</td>
+<td data-h="できごと">祇園会の山鉾が再興</td>
+<td data-h="覚えどころ">担い手は町衆</td>
+</tr><tr>
+<td data-h="年">1536</td>
+<td data-h="できごと">天文法華の乱</td>
+<td data-h="覚えどころ">延暦寺勢などが法華宗二十一本山を焼く</td>
+</tr><tr>
+<td data-h="年">1582</td>
+<td data-h="できごと"><strong>本能寺の変</strong></td>
+<td data-h="覚えどころ">当時の本能寺は今の場所ではない</td>
+</tr><tr>
+<td data-h="年">1587</td>
+<td data-h="できごと">聚楽第が完成、北野大茶湯</td>
+<td data-h="覚えどころ">翌年に後陽成天皇が行幸</td>
+</tr><tr>
+<td data-h="年">1591</td>
+<td data-h="できごと"><strong>御土居</strong>を築く</td>
+<td data-h="覚えどころ">総延長は約22.5km</td>
+</tr><tr>
+<td data-h="年">1598</td>
+<td data-h="できごと">醍醐の花見</td>
+<td data-h="覚えどころ">秀吉は同年に死去</td>
+</tr><tr>
+<td data-h="年">1603</td>
+<td data-h="できごと">二条城が完成</td>
+<td data-h="覚えどころ">徳川家康の上洛時の宿所</td>
+</tr><tr>
+<td data-h="年">1614</td>
+<td data-h="できごと">高瀬川が開通</td>
+<td data-h="覚えどころ">角倉了以・素庵</td>
+</tr><tr>
+<td data-h="年">1626</td>
+<td data-h="できごと">後水尾天皇の二条城行幸</td>
+<td data-h="覚えどころ">寛永行幸。家光・秀忠が迎えた</td>
+</tr><tr>
+<td data-h="年">1708・1730・1788</td>
+<td data-h="できごと">宝永の大火・西陣焼け・天明の大火</td>
+<td data-h="覚えどころ">天明は「団栗焼け」とも呼ぶ</td>
+</tr><tr>
+<td data-h="年">1864</td>
+<td data-h="できごと">池田屋事件、<strong>禁門の変</strong></td>
+<td data-h="覚えどころ">続く大火が「どんどん焼け」</td>
+</tr></tbody></table></div></details><details class="grp"><summary>1867 〜 2025<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>年</th>
+<th>できごと</th>
+<th>覚えどころ</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="年">1867</td>
+<td data-h="できごと"><strong>大政奉還</strong>、近江屋事件、王政復古</td>
+<td data-h="覚えどころ">二条城、坂本龍馬暗殺、小御所会議</td>
+</tr><tr>
+<td data-h="年">1868</td>
+<td data-h="できごと">鳥羽・伏見の戦い</td>
+<td data-h="覚えどころ">戊辰戦争の始まり</td>
+</tr><tr>
+<td data-h="年">1869</td>
+<td data-h="できごと">番組小学校64校が開校</td>
+<td data-h="覚えどころ">日本初の学区制小学校</td>
+</tr><tr>
+<td data-h="年">1890</td>
+<td data-h="できごと"><strong>琵琶湖疏水</strong>（第一疏水）完成</td>
+<td data-h="覚えどころ">北垣国道知事、田辺朔郎技師</td>
+</tr><tr>
+<td data-h="年">1895</td>
+<td data-h="できごと">平安遷都千百年紀念祭</td>
+<td data-h="覚えどころ">平安神宮、時代祭、第4回内国勧業博覧会、日本初の営業用電気鉄道</td>
+</tr><tr>
+<td data-h="年">1912</td>
+<td data-h="できごと">京都市三大事業が竣工</td>
+<td data-h="覚えどころ">第二疏水、上水道、道路拡築と市電</td>
+</tr><tr>
+<td data-h="年">1978</td>
+<td data-h="できごと">市電全廃</td>
+<td data-h="覚えどころ">同年に「世界文化自由都市宣言」</td>
+</tr><tr>
+<td data-h="年">1994</td>
+<td data-h="できごと">「古都京都の文化財」が世界遺産に</td>
+<td data-h="覚えどころ">17の社寺・城</td>
+</tr><tr>
+<td data-h="年">1997</td>
+<td data-h="できごと">京都議定書を採択</td>
+<td data-h="覚えどころ">COP3。会場は国立京都国際会館</td>
+</tr><tr>
+<td data-h="年">2007</td>
+<td data-h="できごと">新景観政策</td>
+<td data-h="覚えどころ">高さ規制、眺望景観、屋外広告物</td>
+</tr><tr>
+<td data-h="年">2023</td>
+<td data-h="できごと">文化庁が京都に移転</td>
+<td data-h="覚えどころ">庁舎は旧京都府警察本部本館</td>
+</tr><tr>
+<td data-h="年">2025</td>
+<td data-h="できごと">琵琶湖疏水の5施設が<strong>国宝</strong>に</td>
+<td data-h="覚えどころ">下の「疏水の国宝」を参照</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p1-3" aria-labelledby="t1-3"><h3>秀吉の都市改造</h3><ul>
+<li><strong>聚楽第</strong>：関白の政庁兼邸宅です。甥の秀次が切腹した1595年に破却されました。</li>
+<li><strong>御土居</strong>：洛中を囲む土塁と堀です。出入口が「○○口」で、鞍馬口や丹波口に名が残ります。</li>
+<li><strong>天正の地割</strong>：半町ごとに南北の通りを加え、短冊形の町割にしました。</li>
+<li><strong>寺町・寺之内</strong>：寺院を集めて移しました。</li>
+</ul></section><section role="tabpanel" id="p1-4" aria-labelledby="t1-4"><h3>幕末の人物と場所</h3><div class="tw"><table><thead>
+<tr>
+<th>場所</th>
+<th>できごと</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="場所">金戒光明寺</td>
+<td data-h="できごと">京都守護職・松平容保（会津藩）の本陣</td>
+</tr><tr>
+<td data-h="場所">壬生寺・八木邸</td>
+<td data-h="できごと">新選組の屯所と隊士の墓所</td>
+</tr><tr>
+<td data-h="場所">寺田屋（伏見）</td>
+<td data-h="できごと">1862年の薩摩藩士の同士討ち、1866年の龍馬襲撃</td>
+</tr><tr>
+<td data-h="場所">池田屋跡（三条木屋町）</td>
+<td data-h="できごと">1864年、新選組が尊攘派を襲撃</td>
+</tr><tr>
+<td data-h="場所">蛤御門（京都御苑）</td>
+<td data-h="できごと">禁門の変の激戦地。弾痕が残る</td>
+</tr><tr>
+<td data-h="場所">近江屋跡（河原町）</td>
+<td data-h="できごと">1867年11月、龍馬と中岡慎太郎が襲われる</td>
+</tr><tr>
+<td data-h="場所">京都霊山護国神社</td>
+<td data-h="できごと">龍馬・中岡・木戸孝允らの墓</td>
+</tr><tr>
+<td data-h="場所">城南宮周辺</td>
+<td data-h="できごと">鳥羽・伏見の戦いの開戦地</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p1-5" aria-labelledby="t1-5"><h3>主な史跡と離宮</h3><div class="tw"><table><thead>
+<tr>
+<th>名称</th>
+<th>要点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="名称">二条城</td>
+<td data-h="要点">二の丸御殿（国宝）は武家風書院造。障壁画は狩野探幽ら。本丸御殿は旧桂宮邸の移築</td>
+</tr><tr>
+<td data-h="名称">京都御所</td>
+<td data-h="要点">里内裏の<strong>土御門東洞院殿</strong>が起源。今の建物は1855年（安政2年）の再建が中心。正殿は<strong>紫宸殿</strong></td>
+</tr><tr>
+<td data-h="名称">京都仙洞御所</td>
+<td data-h="要点">後水尾上皇のために造営。作庭に小堀遠州が関わる。御殿は1854年の火災後に再建されず</td>
+</tr><tr>
+<td data-h="名称">桂離宮</td>
+<td data-h="要点"><strong>八条宮智仁親王</strong>が創建し、智忠親王が整備。古書院・中書院・新御殿が雁行する</td>
+</tr><tr>
+<td data-h="名称">修学院離宮</td>
+<td data-h="要点"><strong>後水尾上皇</strong>の山荘。上・中・下の御茶屋。上御茶屋の浴龍池が見どころ</td>
+</tr><tr>
+<td data-h="名称">神泉苑</td>
+<td data-h="要点">平安京大内裏の禁苑の跡。空海の雨乞い伝説</td>
+</tr><tr>
+<td data-h="名称">方広寺</td>
+<td data-h="要点">秀吉の大仏殿。「国家安康」の鐘銘が大坂の陣の口実に</td>
+</tr><tr>
+<td data-h="名称">耳塚（鼻塚）</td>
+<td data-h="要点">文禄・慶長の役の戦没者を弔う。豊国神社の前</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p1-6" aria-labelledby="t1-6"><h3>京都府内の史跡</h3><div class="tw"><table><thead>
+<tr>
+<th>地域</th>
+<th>押さえるもの</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="地域">乙訓</td>
+<td data-h="押さえるもの">長岡宮跡（向日市）、天王山・山崎の戦い（大山崎町）、妙喜庵待庵</td>
+</tr><tr>
+<td data-h="地域">南山城</td>
+<td data-h="押さえるもの">恭仁宮跡（木津川市。聖武天皇の都）、浄瑠璃寺、岩船寺、笠置山（後醍醐天皇）</td>
+</tr><tr>
+<td data-h="地域">丹波</td>
+<td data-h="押さえるもの">亀山城跡（明智光秀）、福知山城（光秀。1986年に天守再建）、出雲大神宮、大石酒造のある美山のかやぶきの里</td>
+</tr><tr>
+<td data-h="地域">丹後</td>
+<td data-h="押さえるもの">天橋立（日本三景）、丹後国分寺跡、元伊勢籠神社、宮津の智恩寺、伊根の舟屋</td>
+</tr><tr>
+<td data-h="地域">舞鶴</td>
+<td data-h="押さえるもの">田辺城跡（細川幽斎の籠城と<strong>古今伝授</strong>）、赤れんが倉庫群、引揚記念館</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p1-7" aria-labelledby="t1-7"><h3>深掘り</h3><details class="deep"><summary>疏水の国宝</summary><div><strong>疏水の国宝</strong>：第一隧道、第二隧道、第三隧道、インクライン、南禅寺水路閣の5か所です。重要文化財は国宝を含めて24か所あります（<a href="https://www.city.kyoto.lg.jp/suido/cmsfiles/contents/0000344/344878/biwaososui_seishikishitei_20250827.pdf">京都市の発表</a>）。</div></details><details class="deep"><summary>舎密局</summary><div><strong>舎密局</strong>（1870年）は明石博高の建議による理化学の研究・教育施設です。</div></details><details class="deep"><summary>京都復興の人物</summary><div><strong>京都復興の人物</strong>：槇村正直（第2代知事）、山本覚馬、北垣国道（第3代知事）、西郷菊次郎（第2代市長、三大事業）。</div></details><details class="deep"><summary>二条河原落書</summary><div><strong>二条河原落書</strong>（1334年）は建武政権下の世相を風刺した文です。</div></details></section></article><article role="tabpanel" id="p2" aria-labelledby="t2"><h2>第2章（前半） 神社</h2><div class="lead"><p>神社は「祭神・本殿の形式・祭礼・ご利益」の4点で整理します。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t2-0" aria-controls="p2-0" data-j="0">本殿の形式</button><button role="tab" id="t2-1" aria-controls="p2-1" data-j="1">最重要の10社</button><button role="tab" id="t2-2" aria-controls="p2-2" data-j="2">続けて覚える神社</button><button role="tab" id="t2-3" aria-controls="p2-3" data-j="3">深掘り</button></div><section role="tabpanel" id="p2-0" aria-labelledby="t2-0"><h3>本殿の形式</h3><div class="tw"><table><thead>
+<tr>
+<th>形式</th>
+<th>特徴</th>
+<th>代表例</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="形式"><strong>流造</strong></td>
+<td data-h="特徴">前方の屋根が長く伸びて向拝を覆う</td>
+<td data-h="代表例">上賀茂神社、下鴨神社</td>
+</tr><tr>
+<td data-h="形式"><strong>祇園造</strong></td>
+<td data-h="特徴">本殿と拝殿を一つの大屋根で覆う</td>
+<td data-h="代表例">八坂神社</td>
+</tr><tr>
+<td data-h="形式"><strong>八幡造</strong></td>
+<td data-h="特徴">前後2棟をつなぎ、谷に樋を渡す</td>
+<td data-h="代表例">石清水八幡宮</td>
+</tr><tr>
+<td data-h="形式"><strong>権現造（八棟造）</strong></td>
+<td data-h="特徴">本殿と拝殿を石の間でつなぐ</td>
+<td data-h="代表例">北野天満宮、豊国廟の形式</td>
+</tr><tr>
+<td data-h="形式"><strong>両流造（松尾造）</strong></td>
+<td data-h="特徴">前後の屋根がともに長く伸びる</td>
+<td data-h="代表例">松尾大社</td>
+</tr><tr>
+<td data-h="形式"><strong>平野造（比翼春日造）</strong></td>
+<td data-h="特徴">春日造を2殿1棟に連結する</td>
+<td data-h="代表例">平野神社</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p2-1" aria-labelledby="t2-1"><h3>最重要の10社</h3><div class="tw"><table><thead>
+<tr>
+<th>神社</th>
+<th>祭神・創建</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="神社"><strong>上賀茂神社</strong>（賀茂別雷神社）</td>
+<td data-h="祭神・創建">賀茂別雷大神</td>
+<td data-h="押さえる点">本殿・権殿が国宝。細殿前の<strong>立砂</strong>。賀茂競馬（5月5日）、烏相撲（9月9日）</td>
+</tr><tr>
+<td data-h="神社"><strong>下鴨神社</strong>（賀茂御祖神社）</td>
+<td data-h="祭神・創建">賀茂建角身命、玉依媛命</td>
+<td data-h="押さえる点">東西本殿が国宝。<strong>糺の森</strong>、流鏑馬神事（5月3日）、御蔭祭（5月12日）、御手洗祭（7月土用の丑の頃）。摂社の河合神社は鴨長明ゆかり</td>
+</tr><tr>
+<td data-h="神社"><strong>八坂神社</strong></td>
+<td data-h="祭神・創建">素戔嗚尊。656年創祀と伝わる</td>
+<td data-h="押さえる点">本殿は2020年に国宝。明治元年に祇園社から改称。をけら詣り（大晦日）、祇園祭</td>
+</tr><tr>
+<td data-h="神社"><strong>伏見稲荷大社</strong></td>
+<td data-h="祭神・創建">宇迦之御魂大神ほか。711年</td>
+<td data-h="押さえる点">全国の稲荷神社の総本宮。千本鳥居、初午大祭（2月）、火焚祭（11月）</td>
+</tr><tr>
+<td data-h="神社"><strong>北野天満宮</strong></td>
+<td data-h="祭神・創建">菅原道真。947年</td>
+<td data-h="押さえる点">社殿は国宝で、1607年に豊臣秀頼が造営。梅花祭（2月25日）、<strong>ずいき祭</strong>（10月）、毎月25日の天神市</td>
+</tr><tr>
+<td data-h="神社"><strong>平安神宮</strong></td>
+<td data-h="祭神・創建">桓武天皇、孝明天皇。1895年</td>
+<td data-h="押さえる点">平安京大内裏の朝堂院を縮小して復元。設計は木子清敬・伊東忠太ら。孝明天皇は1940年に合祀</td>
+</tr><tr>
+<td data-h="神社"><strong>松尾大社</strong></td>
+<td data-h="祭神・創建">大山咋神、市杵島姫命。701年</td>
+<td data-h="押さえる点">酒造の神。霊泉「亀の井」、重森三玲の松風苑</td>
+</tr><tr>
+<td data-h="神社"><strong>石清水八幡宮</strong>（八幡市）</td>
+<td data-h="祭神・創建">応神天皇ほか。860年</td>
+<td data-h="押さえる点">行教が宇佐から勧請。社殿は2016年に国宝。石清水祭（9月15日）は三勅祭の一つ。エジソンの電球と竹</td>
+</tr><tr>
+<td data-h="神社"><strong>貴船神社</strong></td>
+<td data-h="祭神・創建">高龗神</td>
+<td data-h="押さえる点">水の神。<strong>絵馬発祥の地</strong>とされる。水占みくじ、和泉式部の恋の和歌、貴船の水まつり（7月7日）</td>
+</tr><tr>
+<td data-h="神社"><strong>宇治上神社</strong>（宇治市）</td>
+<td data-h="祭神・創建">菟道稚郎子、応神天皇、仁徳天皇</td>
+<td data-h="押さえる点">本殿は<strong>現存最古の神社建築</strong>で国宝。拝殿も国宝。境内に桐原水</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p2-2" aria-labelledby="t2-2"><h3>続けて覚える神社</h3><details class="grp" open><summary>平野神社 〜 護王神社<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>神社</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="神社">平野神社</td>
+<td data-h="押さえる点">今木皇大神。平城京から移された。桜の名所で、桜花祭は4月10日</td>
+</tr><tr>
+<td data-h="神社">吉田神社</td>
+<td data-h="押さえる点">859年、藤原山蔭が春日の神を勧請。吉田兼倶の<strong>大元宮</strong>。節分祭。境内の山蔭神社は料理の神</td>
+</tr><tr>
+<td data-h="神社">今宮神社</td>
+<td data-h="押さえる点"><strong>やすらい祭</strong>（4月第2日曜）、あぶり餅、桂昌院と玉の輿</td>
+</tr><tr>
+<td data-h="神社">由岐神社</td>
+<td data-h="押さえる点"><strong>鞍馬の火祭</strong>（10月22日）。割拝殿は重要文化財</td>
+</tr><tr>
+<td data-h="神社">御霊神社（上御霊神社）</td>
+<td data-h="押さえる点">早良親王（崇道天皇）らの御霊を祀る。応仁の乱の発端となった合戦の地</td>
+</tr><tr>
+<td data-h="神社">下御霊神社</td>
+<td data-h="押さえる点">伊予親王らの御霊を祀る。寺町丸太町</td>
+</tr><tr>
+<td data-h="神社">晴明神社</td>
+<td data-h="押さえる点">安倍晴明。1007年創建。五芒星（晴明桔梗印）</td>
+</tr><tr>
+<td data-h="神社">城南宮</td>
+<td data-h="押さえる点">方除。<strong>曲水の宴</strong>（4月29日・11月3日）、しだれ梅、中根金作の庭</td>
+</tr><tr>
+<td data-h="神社">梨木神社</td>
+<td data-h="押さえる点">三條実萬・実美。萩の名所。<strong>染井</strong>は京都三名水の一つ</td>
+</tr><tr>
+<td data-h="神社">野宮神社</td>
+<td data-h="押さえる点">伊勢の斎王が潔斎した宮。黒木鳥居。『源氏物語』賢木の巻</td>
+</tr><tr>
+<td data-h="神社">白峯神宮</td>
+<td data-h="押さえる点">崇徳天皇、淳仁天皇。飛鳥井家の邸宅跡で、蹴鞠と球技の守護</td>
+</tr><tr>
+<td data-h="神社">護王神社</td>
+<td data-h="押さえる点">和気清麻呂。<strong>狛猪</strong>。亥子祭（11月1日）</td>
+</tr></tbody></table></div></details><details class="grp"><summary>車折神社 〜 元伊勢籠神社<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>神社</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="神社">車折神社</td>
+<td data-h="押さえる点">清原頼業。<strong>三船祭</strong>（5月第3日曜）。境内に芸能神社</td>
+</tr><tr>
+<td data-h="神社">藤森神社</td>
+<td data-h="押さえる点">勝運と馬の神。駈馬神事（5月5日）。菖蒲の節句の発祥とされる</td>
+</tr><tr>
+<td data-h="神社">御香宮神社</td>
+<td data-h="押さえる点">伏見。名水「御香水」。表門は伏見城の大手門と伝わる</td>
+</tr><tr>
+<td data-h="神社">豊国神社</td>
+<td data-h="押さえる点">豊臣秀吉。国宝の唐門は伏見城の遺構と伝わる</td>
+</tr><tr>
+<td data-h="神社">建勲神社</td>
+<td data-h="押さえる点">織田信長。船岡山に鎮座</td>
+</tr><tr>
+<td data-h="神社">京都ゑびす神社</td>
+<td data-h="押さえる点">十日ゑびす（1月）。建仁寺の鎮守</td>
+</tr><tr>
+<td data-h="神社">新熊野神社</td>
+<td data-h="押さえる点">1160年、後白河上皇が創建。観阿弥・世阿弥の今熊野猿楽の地</td>
+</tr><tr>
+<td data-h="神社">木嶋坐天照御魂神社（蚕の社）</td>
+<td data-h="押さえる点">三柱鳥居</td>
+</tr><tr>
+<td data-h="神社">岡崎神社</td>
+<td data-h="押さえる点">兎。安産と子授け</td>
+</tr><tr>
+<td data-h="神社">大原野神社</td>
+<td data-h="押さえる点">長岡京遷都の際に春日の神を勧請。「京春日」。紫式部ゆかり</td>
+</tr><tr>
+<td data-h="神社">出雲大神宮（亀岡市）</td>
+<td data-h="押さえる点">「元出雲」と呼ばれる。丹波国一宮</td>
+</tr><tr>
+<td data-h="神社">元伊勢籠神社（宮津市）</td>
+<td data-h="押さえる点">丹後国一宮。海部氏系図は国宝</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p2-3" aria-labelledby="t2-3"><h3>深掘り</h3><details class="deep"><summary>二十二社</summary><div><strong>二十二社</strong>は朝廷が特別に奉幣した神社です。上七社は伊勢・石清水・賀茂（上下）・松尾・平野・稲荷・春日です。</div></details><details class="deep"><summary>三勅祭</summary><div><strong>三勅祭</strong>は賀茂祭（葵祭）、石清水祭、奈良の春日祭です。</div></details><details class="deep"><summary>京都五社めぐり（四神相応の京）⁠</summary><div><strong>京都五社めぐり（四神相応の京）⁠</strong>は、北の玄武が上賀茂神社、東の青龍が八坂神社、南の朱雀が城南宮、西の白虎が松尾大社、中央が平安神宮です。</div></details><details class="deep"><summary>京都三名水</summary><div><strong>京都三名水</strong>は醒ヶ井、県井、染井です。今も汲めるのは染井とされます。</div></details><details class="deep"><summary>三大奇祭</summary><div><strong>三大奇祭</strong>は、やすらい祭、鞍馬の火祭、広隆寺の牛祭（近年は中断が続く）です。</div></details><details class="deep"><summary>京都三熊野</summary><div><strong>京都三熊野</strong>は熊野神社、新熊野神社、熊野若王子神社です。</div></details></section></article><article role="tabpanel" id="p3" aria-labelledby="t3"><h2>第2章（後半） 寺院</h2><div class="lead"><p>寺院は「宗派・開基と開山・国宝・庭・逸話」で整理します。まず宗派の地図を頭に入れると、個々の寺が覚えやすくなります。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t3-0" aria-controls="p3-0" data-j="0">宗派と本山</button><button role="tab" id="t3-1" aria-controls="p3-1" data-j="1">京都五山</button><button role="tab" id="t3-2" aria-controls="p3-2" data-j="2">世界遺産「古都京都の文化財」17か所</button><button role="tab" id="t3-3" aria-controls="p3-3" data-j="3">世界遺産の寺院</button><button role="tab" id="t3-4" aria-controls="p3-4" data-j="4">臨済宗の大寺</button><button role="tab" id="t3-5" aria-controls="p3-5" data-j="5">その他の主要寺院</button><button role="tab" id="t3-6" aria-controls="p3-6" data-j="6">京都府内の寺院</button><button role="tab" id="t3-7" aria-controls="p3-7" data-j="7">深掘り</button></div><section role="tabpanel" id="p3-0" aria-labelledby="t3-0"><h3>宗派と本山</h3><div class="tw"><table><thead>
+<tr>
+<th>宗派</th>
+<th>開祖</th>
+<th>京都の本山・主な寺</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="宗派">天台宗</td>
+<td data-h="開祖">最澄</td>
+<td data-h="京都の本山・主な寺">延暦寺（総本山）。<strong>天台五門跡</strong>は三千院、青蓮院、妙法院、曼殊院、毘沙門堂</td>
+</tr><tr>
+<td data-h="宗派">真言宗各派</td>
+<td data-h="開祖">空海</td>
+<td data-h="京都の本山・主な寺">東寺、仁和寺（御室派）、大覚寺（大覚寺派）、醍醐寺（醍醐派）、泉涌寺（泉涌寺派）、智積院（智山派）、勧修寺（山階派）</td>
+</tr><tr>
+<td data-h="宗派">浄土宗</td>
+<td data-h="開祖">法然</td>
+<td data-h="京都の本山・主な寺">知恩院（総本山）、金戒光明寺、百万遍知恩寺、清浄華院</td>
+</tr><tr>
+<td data-h="宗派">浄土宗西山系</td>
+<td data-h="開祖">証空</td>
+<td data-h="京都の本山・主な寺">光明寺（長岡京市）、永観堂禅林寺、誓願寺</td>
+</tr><tr>
+<td data-h="宗派">浄土真宗</td>
+<td data-h="開祖">親鸞</td>
+<td data-h="京都の本山・主な寺">西本願寺（本願寺派）、東本願寺（大谷派）、佛光寺、興正寺</td>
+</tr><tr>
+<td data-h="宗派">臨済宗</td>
+<td data-h="開祖">栄西ほか</td>
+<td data-h="京都の本山・主な寺">南禅寺、天龍寺、相国寺、建仁寺、東福寺、大徳寺、妙心寺（いずれも派の大本山）</td>
+</tr><tr>
+<td data-h="宗派">曹洞宗</td>
+<td data-h="開祖">道元</td>
+<td data-h="京都の本山・主な寺">興聖寺（宇治市）、詩仙堂</td>
+</tr><tr>
+<td data-h="宗派">黄檗宗</td>
+<td data-h="開祖">隠元</td>
+<td data-h="京都の本山・主な寺">萬福寺（宇治市）</td>
+</tr><tr>
+<td data-h="宗派">日蓮系</td>
+<td data-h="開祖">日蓮</td>
+<td data-h="京都の本山・主な寺">妙顕寺（日像が開いた京都最初の日蓮宗寺院）、本圀寺、本法寺、本能寺、妙満寺</td>
+</tr><tr>
+<td data-h="宗派">北法相宗</td>
+<td data-h="開祖">―</td>
+<td data-h="京都の本山・主な寺">清水寺（大本山）</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p3-1" aria-labelledby="t3-1"><h3>京都五山</h3><p>1386年に足利義満が順位を定め、<strong>南禅寺を五山の上</strong>に置きました。</p><div class="tw"><table><thead>
+<tr>
+<th>位</th>
+<th>寺</th>
+<th>山号</th>
+<th>開基</th>
+<th>開山</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="位">別格</td>
+<td data-h="寺">南禅寺</td>
+<td data-h="山号">瑞龍山</td>
+<td data-h="開基">亀山法皇</td>
+<td data-h="開山">無関普門</td>
+</tr><tr>
+<td data-h="位">1</td>
+<td data-h="寺">天龍寺</td>
+<td data-h="山号">霊亀山</td>
+<td data-h="開基">足利尊氏</td>
+<td data-h="開山">夢窓疎石</td>
+</tr><tr>
+<td data-h="位">2</td>
+<td data-h="寺">相国寺</td>
+<td data-h="山号">萬年山</td>
+<td data-h="開基">足利義満</td>
+<td data-h="開山">夢窓疎石（勧請開山）</td>
+</tr><tr>
+<td data-h="位">3</td>
+<td data-h="寺">建仁寺</td>
+<td data-h="山号">東山</td>
+<td data-h="開基">源頼家</td>
+<td data-h="開山">栄西</td>
+</tr><tr>
+<td data-h="位">4</td>
+<td data-h="寺">東福寺</td>
+<td data-h="山号">慧日山</td>
+<td data-h="開基">九条道家</td>
+<td data-h="開山">円爾</td>
+</tr><tr>
+<td data-h="位">5</td>
+<td data-h="寺">万寿寺</td>
+<td data-h="山号">京城山</td>
+<td data-h="開基">白河上皇（前身の六条御堂）</td>
+<td data-h="開山">十地覚空・東山湛照</td>
+</tr></tbody></table></div><p>大徳寺と妙心寺は五山に入らない「<strong>林下</strong>」の代表です。</p></section><section role="tabpanel" id="p3-2" aria-labelledby="t3-2"><h3>世界遺産「古都京都の文化財」17か所</h3><div class="tw"><table><thead>
+<tr>
+<th>所在地</th>
+<th>構成資産</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="所在地">京都市（14）</td>
+<td data-h="構成資産">上賀茂神社、下鴨神社、東寺、清水寺、醍醐寺、仁和寺、高山寺、西芳寺、天龍寺、金閣寺、銀閣寺、龍安寺、西本願寺、二条城</td>
+</tr><tr>
+<td data-h="所在地">宇治市（2）</td>
+<td data-h="構成資産">平等院、宇治上神社</td>
+</tr><tr>
+<td data-h="所在地">大津市（1）</td>
+<td data-h="構成資産">延暦寺</td>
+</tr></tbody></table></div><p>神社は3、寺院は13、城は1です。桂離宮、京都御所、南禅寺、三十三間堂、伏見稲荷大社は<strong>含まれません</strong>（<a href="https://online.bunka.go.jp/special_content/hlink3">文化庁</a>）。</p></section><section role="tabpanel" id="p3-3" aria-labelledby="t3-3"><h3>世界遺産の寺院</h3><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>山号・創建</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院"><strong>清水寺</strong></td>
+<td data-h="山号・創建">音羽山。778年、延鎮。坂上田村麻呂</td>
+<td data-h="押さえる点">本堂（国宝）は1633年に徳川家光が再建。舞台は<strong>懸造</strong>。音羽の滝</td>
+</tr><tr>
+<td data-h="寺院"><strong>金閣寺</strong>（鹿苑寺）</td>
+<td data-h="山号・創建">北山。足利義満</td>
+<td data-h="押さえる点">相国寺の山外塔頭。初層は寝殿造風、二層は武家造風、三層は禅宗仏殿風。1950年焼失、1955年再建</td>
+</tr><tr>
+<td data-h="寺院"><strong>銀閣寺</strong>（慈照寺）</td>
+<td data-h="山号・創建">東山。足利義政</td>
+<td data-h="押さえる点">相国寺の山外塔頭。観音殿と<strong>東求堂</strong>が国宝。同仁斎は四畳半書院の初期例。銀沙灘と向月台</td>
+</tr><tr>
+<td data-h="寺院"><strong>龍安寺</strong></td>
+<td data-h="山号・創建">大雲山。1450年、細川勝元</td>
+<td data-h="押さえる点">妙心寺派。15個の石の石庭。「吾唯足知」のつくばい</td>
+</tr><tr>
+<td data-h="寺院"><strong>天龍寺</strong></td>
+<td data-h="山号・創建">霊亀山。1339年</td>
+<td data-h="押さえる点">後醍醐天皇の菩提を弔う。曹源池庭園。造営費のため天龍寺船を元に派遣</td>
+</tr><tr>
+<td data-h="寺院"><strong>仁和寺</strong></td>
+<td data-h="山号・創建">大内山。888年、宇多天皇</td>
+<td data-h="押さえる点">「御室御所」。金堂（国宝）は御所の紫宸殿を移築。遅咲きの御室桜</td>
+</tr><tr>
+<td data-h="寺院"><strong>東寺</strong>（教王護国寺）</td>
+<td data-h="山号・創建">八幡山。796年。823年に空海へ</td>
+<td data-h="押さえる点">講堂の<strong>立体曼荼羅</strong>は21体。五重塔は高さ約55mで木造塔として日本一。21日の弘法市</td>
+</tr><tr>
+<td data-h="寺院"><strong>醍醐寺</strong></td>
+<td data-h="山号・創建">深雪山。874年、聖宝</td>
+<td data-h="押さえる点">五重塔（951年）は<strong>京都府内最古の木造建築</strong>。三宝院。五大力さん（2月23日）</td>
+</tr><tr>
+<td data-h="寺院"><strong>高山寺</strong></td>
+<td data-h="山号・創建">栂尾山。1206年、明恵が再興</td>
+<td data-h="押さえる点"><strong>鳥獣人物戯画</strong>、石水院（国宝）。日本最古之茶園の碑</td>
+</tr><tr>
+<td data-h="寺院"><strong>西芳寺</strong></td>
+<td data-h="山号・創建">洪隠山。1339年、夢窓疎石が再興</td>
+<td data-h="押さえる点">苔寺。上段は枯山水、下段は池泉回遊式。湘南亭</td>
+</tr><tr>
+<td data-h="寺院"><strong>平等院</strong></td>
+<td data-h="山号・創建">朝日山。1052年、藤原頼通</td>
+<td data-h="押さえる点">鳳凰堂の阿弥陀如来坐像は<strong>定朝</strong>作。雲中供養菩薩像は52躯</td>
+</tr><tr>
+<td data-h="寺院"><strong>西本願寺</strong></td>
+<td data-h="山号・創建">龍谷山</td>
+<td data-h="押さえる点">御影堂、阿弥陀堂、<strong>飛雲閣</strong>、書院、北能舞台、唐門が国宝</td>
+</tr><tr>
+<td data-h="寺院"><strong>延暦寺</strong></td>
+<td data-h="山号・創建">比叡山。788年、最澄</td>
+<td data-h="押さえる点">根本中堂（国宝）。東塔・西塔・横川の三塔。不滅の法灯</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p3-4" aria-labelledby="t3-4"><h3>臨済宗の大寺</h3><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院">南禅寺</td>
+<td data-h="押さえる点">三門は藤堂高虎が1628年に再建し、石川五右衛門の芝居で有名。方丈（国宝）、「虎の子渡し」の庭、水路閣、塔頭の金地院は小堀遠州の庭</td>
+</tr><tr>
+<td data-h="寺院">大徳寺</td>
+<td data-h="押さえる点">宗峰妙超が開き、一休宗純が復興。三門「<strong>金毛閣</strong>」に利休の木像。塔頭は大仙院、高桐院、龍源院、瑞峯院、孤篷庵、聚光院、総見院</td>
+</tr><tr>
+<td data-h="寺院">妙心寺</td>
+<td data-h="押さえる点">花園法皇が開基、関山慧玄が開山。狩野探幽の雲龍図。698年の銘がある日本最古の紀年銘梵鐘。退蔵院の<strong>瓢鮎図</strong>（如拙）</td>
+</tr><tr>
+<td data-h="寺院">建仁寺</td>
+<td data-h="押さえる点">1202年。京都最古の禅寺。俵屋宗達の風神雷神図屏風。法堂の双龍図は小泉淳作（2002年）</td>
+</tr><tr>
+<td data-h="寺院">東福寺</td>
+<td data-h="押さえる点">三門（国宝）は現存最古の禅寺の三門。明兆の涅槃図。通天橋の紅葉。重森三玲の本坊庭園（1939年）</td>
+</tr><tr>
+<td data-h="寺院">相国寺</td>
+<td data-h="押さえる点">法堂（1605年）は現存最古の法堂建築。狩野光信の「鳴き龍」。承天閣美術館</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p3-5" aria-labelledby="t3-5"><h3>その他の主要寺院</h3><details class="grp" open><summary>知恩院 〜 三千院<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院">知恩院</td>
+<td data-h="押さえる点">三門（国宝、1621年）は徳川秀忠、御影堂（国宝、1639年）は家光。七不思議の「忘れ傘」「鴬張りの廊下」。除夜の鐘</td>
+</tr><tr>
+<td data-h="寺院">三十三間堂（蓮華王院）</td>
+<td data-h="押さえる点">後白河上皇の発願で平清盛が造進。1001体の千手観音。中尊は<strong>湛慶</strong>作。通し矢は1月。妙法院が管理</td>
+</tr><tr>
+<td data-h="寺院">東本願寺</td>
+<td data-h="押さえる点">1602年、教如が徳川家康から寺地を得る。御影堂は世界最大級の木造建築。別邸は<strong>渉成園</strong>（枳殻邸）</td>
+</tr><tr>
+<td data-h="寺院">神護寺</td>
+<td data-h="押さえる点">高雄。和気清麻呂ゆかり、空海が住した。薬師如来立像、伝源頼朝像、三絶の鐘。かわらけ投げ</td>
+</tr><tr>
+<td data-h="寺院">広隆寺</td>
+<td data-h="押さえる点">603年、秦河勝。<strong>弥勒菩薩半跏思惟像</strong>（宝冠弥勒）は国宝彫刻の第1号として知られる</td>
+</tr><tr>
+<td data-h="寺院">永観堂（禅林寺）</td>
+<td data-h="押さえる点">真紹が開き、永観が中興。<strong>みかえり阿弥陀</strong>。「もみじの永観堂」</td>
+</tr><tr>
+<td data-h="寺院">泉涌寺</td>
+<td data-h="押さえる点">俊芿が伽藍を整備。皇室の菩提所で「<strong>御寺</strong>」と呼ばれる。楊貴妃観音</td>
+</tr><tr>
+<td data-h="寺院">鞍馬寺</td>
+<td data-h="押さえる点">770年、鑑禎。鞍馬弘教の総本山。竹伐り会式（6月20日）、牛若丸</td>
+</tr><tr>
+<td data-h="寺院">三千院</td>
+<td data-h="押さえる点">大原。往生極楽院の阿弥陀三尊像（国宝）。脇侍は大和坐り</td>
+</tr></tbody></table></div></details><details class="grp"><summary>寂光院 〜 高台寺<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院">寂光院</td>
+<td data-h="押さえる点">大原。<strong>建礼門院</strong>の隠棲地。本堂は2000年に焼失し、2005年に再建</td>
+</tr><tr>
+<td data-h="寺院">萬福寺</td>
+<td data-h="押さえる点">1661年、隠元が開く。中国風の伽藍、開梆（魚の形の木製法具）、<strong>普茶料理</strong></td>
+</tr><tr>
+<td data-h="寺院">大覚寺</td>
+<td data-h="押さえる点">嵯峨天皇の離宮を876年に寺とした。「旧嵯峨御所」。大沢池の観月の夕べ。嵯峨御流</td>
+</tr><tr>
+<td data-h="寺院">青蓮院</td>
+<td data-h="押さえる点">粟田御所。<strong>青不動</strong>（国宝）。境内に楠の大木</td>
+</tr><tr>
+<td data-h="寺院">曼殊院</td>
+<td data-h="押さえる点">良尚法親王が現在地に移した。「小さな桂離宮」。黄不動</td>
+</tr><tr>
+<td data-h="寺院">勧修寺</td>
+<td data-h="押さえる点">900年、醍醐天皇。氷室池</td>
+</tr><tr>
+<td data-h="寺院">随心院</td>
+<td data-h="押さえる点">仁海が開く。小野小町ゆかり。はねず踊り（3月）</td>
+</tr><tr>
+<td data-h="寺院">智積院</td>
+<td data-h="押さえる点"><strong>長谷川等伯</strong>一門の「楓図」、久蔵の「桜図」（国宝）</td>
+</tr><tr>
+<td data-h="寺院">高台寺</td>
+<td data-h="押さえる点">1606年、北政所（ねね）。高台寺蒔絵、傘亭と時雨亭</td>
+</tr></tbody></table></div></details><details class="grp"><summary>大報恩寺 〜 妙満寺<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院">大報恩寺（千本釈迦堂）</td>
+<td data-h="押さえる点">本堂（国宝、1227年）は<strong>洛中最古の木造建築</strong>。おかめの伝説、大根焚き（12月）</td>
+</tr><tr>
+<td data-h="寺院">六波羅蜜寺</td>
+<td data-h="押さえる点">空也が開く。口から六体の阿弥陀が出る空也上人像。空也踊躍念仏</td>
+</tr><tr>
+<td data-h="寺院">六道珍皇寺</td>
+<td data-h="押さえる点">六道の辻。<strong>小野篁</strong>の冥土通いの井戸。六道まいり（8月7〜10日）</td>
+</tr><tr>
+<td data-h="寺院">清凉寺（嵯峨釈迦堂）</td>
+<td data-h="押さえる点">奝然が宋から伝えた釈迦如来立像（国宝）。源融の山荘跡。お松明式（3月15日）</td>
+</tr><tr>
+<td data-h="寺院">壬生寺</td>
+<td data-h="押さえる点">律宗。円覚上人が始めた壬生狂言。新選組</td>
+</tr><tr>
+<td data-h="寺院">頂法寺（六角堂）</td>
+<td data-h="押さえる点">聖徳太子の創建と伝わる。へそ石。<strong>池坊</strong>いけばな発祥の地</td>
+</tr><tr>
+<td data-h="寺院">行願寺（革堂）</td>
+<td data-h="押さえる点">行円が開く。幽霊絵馬</td>
+</tr><tr>
+<td data-h="寺院">詩仙堂</td>
+<td data-h="押さえる点">1641年、石川丈山。狩野探幽の三十六詩仙図。僧都（ししおどし）</td>
+</tr><tr>
+<td data-h="寺院">妙満寺</td>
+<td data-h="押さえる点">雪の庭。安珍・清姫の道成寺の鐘</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p3-6" aria-labelledby="t3-6"><h3>京都府内の寺院</h3><div class="tw"><table><thead>
+<tr>
+<th>寺院</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="寺院">浄瑠璃寺（木津川市）</td>
+<td data-h="押さえる点"><strong>九体阿弥陀如来坐像</strong>と本堂、三重塔が国宝。九体寺とも呼ぶ</td>
+</tr><tr>
+<td data-h="寺院">岩船寺（木津川市）</td>
+<td data-h="押さえる点">アジサイの寺。三重塔。当尾の石仏の里</td>
+</tr><tr>
+<td data-h="寺院">海住山寺（木津川市）</td>
+<td data-h="押さえる点">国宝の五重塔。初層に裳階が付く</td>
+</tr><tr>
+<td data-h="寺院">光明寺（綾部市）</td>
+<td data-h="押さえる点">国宝の二王門</td>
+</tr><tr>
+<td data-h="寺院">智恩寺（宮津市）</td>
+<td data-h="押さえる点">日本三文殊の一つ。「切戸の文殊」</td>
+</tr><tr>
+<td data-h="寺院">成相寺（宮津市）</td>
+<td data-h="押さえる点">西国第28番。美人観音</td>
+</tr><tr>
+<td data-h="寺院">松尾寺（舞鶴市）</td>
+<td data-h="押さえる点">西国第29番。仏舞</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p3-7" aria-labelledby="t3-7"><h3>深掘り</h3><details class="deep"><summary>西国三十三所のうち京都市内</summary><div><strong>西国三十三所のうち京都市内</strong>は、第11番上醍醐、第15番今熊野観音寺、第16番清水寺、第17番六波羅蜜寺、第18番六角堂、第19番革堂です。府内には第10番三室戸寺、第20番善峯寺、第21番穴太寺もあります。</div></details><details class="deep"><summary>三不動</summary><div><strong>三不動</strong>は青不動（青蓮院）、黄不動（園城寺、模写が曼殊院）、赤不動（高野山明王院）です。</div></details><details class="deep"><summary>京の禅寺の「面」⁠</summary><div><strong>京の禅寺の「面」⁠</strong>は、建仁寺が学問面、東福寺が伽藍面、相国寺が声明面、大徳寺が茶面、妙心寺が算盤面、南禅寺が武家面です。</div></details><details class="deep"><summary>大徳寺と利休</summary><div><strong>大徳寺と利休</strong>：金毛閣に自身の木像を置いたことが、秀吉の怒りを買った一因とされます。</div></details></section></article><article role="tabpanel" id="p4" aria-labelledby="t4"><h2>第3章 建築・庭園・美術</h2><div class="lead"><p>建築は「様式と実例」、庭園は「様式と作庭家」、美術は「作者と所蔵先」の組で問われます。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t4-0" aria-controls="p4-0" data-j="0">住宅と茶室</button><button role="tab" id="t4-1" aria-controls="p4-1" data-j="1">京町家の言葉</button><button role="tab" id="t4-2" aria-controls="p4-2" data-j="2">近代・現代の建築</button><button role="tab" id="t4-3" aria-controls="p4-3" data-j="3">庭園の様式</button><button role="tab" id="t4-4" aria-controls="p4-4" data-j="4">作庭家</button><button role="tab" id="t4-5" aria-controls="p4-5" data-j="5">彫刻</button><button role="tab" id="t4-6" aria-controls="p4-6" data-j="6">絵画</button><button role="tab" id="t4-7" aria-controls="p4-7" data-j="7">深掘り</button></div><section role="tabpanel" id="p4-0" aria-labelledby="t4-0"><h3>住宅と茶室</h3><div class="tw"><table><thead>
+<tr>
+<th>様式</th>
+<th>特徴</th>
+<th>代表例</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="様式">寝殿造</td>
+<td data-h="特徴">寝殿を中心に対屋を廊でつなぎ、南に池と庭。平安貴族の住宅</td>
+<td data-h="代表例">京都御所に面影、宇治上神社拝殿</td>
+</tr><tr>
+<td data-h="様式"><strong>書院造</strong></td>
+<td data-h="特徴">床・違棚・付書院・帳台構。武家の接客空間</td>
+<td data-h="代表例">東求堂同仁斎、二条城二の丸御殿、西本願寺書院</td>
+</tr><tr>
+<td data-h="様式"><strong>数寄屋造</strong></td>
+<td data-h="特徴">茶室の趣を取り入れた自由な意匠</td>
+<td data-h="代表例">桂離宮新御殿、修学院離宮、曼殊院書院</td>
+</tr><tr>
+<td data-h="様式">草庵茶室</td>
+<td data-h="特徴">小間、にじり口、土壁</td>
+<td data-h="代表例"><strong>待庵</strong>（国宝。大山崎町の妙喜庵、伝利休作）</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p4-1" aria-labelledby="t4-1"><h3>京町家の言葉</h3><div class="tw"><table><thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="言葉">うなぎの寝床</td>
+<td data-h="意味">間口が狭く奥行きの深い敷地</td>
+</tr><tr>
+<td data-h="言葉">通り庭</td>
+<td data-h="意味">表から奥へ抜ける土間。台所部分は走り庭</td>
+</tr><tr>
+<td data-h="言葉">火袋</td>
+<td data-h="意味">走り庭の上の吹き抜け。煙と熱を逃がす</td>
+</tr><tr>
+<td data-h="言葉">虫籠窓</td>
+<td data-h="意味">中二階の塗り込めの格子窓</td>
+</tr><tr>
+<td data-h="言葉">犬矢来</td>
+<td data-h="意味">外壁の足もとを守る竹などの囲い</td>
+</tr><tr>
+<td data-h="言葉">ばったり床几</td>
+<td data-h="意味">折りたたみ式の縁台・商品台</td>
+</tr><tr>
+<td data-h="言葉">鍾馗さん</td>
+<td data-h="意味">小屋根に置く魔除けの像</td>
+</tr><tr>
+<td data-h="言葉">坪庭</td>
+<td data-h="意味">採光と通風のための小さな庭</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p4-2" aria-labelledby="t4-2"><h3>近代・現代の建築</h3><details class="grp" open><summary>龍谷大学大宮学舎本館 〜 京都大学百周年時計台記念館<small>10項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>建築</th>
+<th>年</th>
+<th>設計者</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="建築">龍谷大学大宮学舎本館</td>
+<td data-h="年">1879</td>
+<td data-h="設計者">擬洋風建築の代表例</td>
+</tr><tr>
+<td data-h="建築">同志社礼拝堂</td>
+<td data-h="年">1886</td>
+<td data-h="設計者">D.C.グリーン</td>
+</tr><tr>
+<td data-h="建築">同志社クラーク記念館</td>
+<td data-h="年">1894</td>
+<td data-h="設計者">R.ゼール</td>
+</tr><tr>
+<td data-h="建築">京都国立博物館 <strong>明治古都館</strong></td>
+<td data-h="年">1895</td>
+<td data-h="設計者"><strong>片山東熊</strong></td>
+</tr><tr>
+<td data-h="建築">京都ハリストス正教会</td>
+<td data-h="年">1903</td>
+<td data-h="設計者">松室重光</td>
+</tr><tr>
+<td data-h="建築">京都府庁旧本館</td>
+<td data-h="年">1904</td>
+<td data-h="設計者">松室重光</td>
+</tr><tr>
+<td data-h="建築">京都文化博物館別館（旧日本銀行京都支店）</td>
+<td data-h="年">1906</td>
+<td data-h="設計者"><strong>辰野金吾</strong>・長野宇平治</td>
+</tr><tr>
+<td data-h="建築">長楽館</td>
+<td data-h="年">1909</td>
+<td data-h="設計者">J.M.ガーディナー。煙草王・村井吉兵衛の別邸</td>
+</tr><tr>
+<td data-h="建築">京都府立図書館</td>
+<td data-h="年">1909</td>
+<td data-h="設計者">武田五一</td>
+</tr><tr>
+<td data-h="建築">京都大学百周年時計台記念館</td>
+<td data-h="年">1925</td>
+<td data-h="設計者">武田五一</td>
+</tr></tbody></table></div></details><details class="grp"><summary>東華菜館 〜 京都国立博物館 平成知新館<small>10項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>建築</th>
+<th>年</th>
+<th>設計者</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="建築">東華菜館</td>
+<td data-h="年">1926</td>
+<td data-h="設計者">W.M.ヴォーリズ</td>
+</tr><tr>
+<td data-h="建築">祇園閣（大雲院）</td>
+<td data-h="年">1927</td>
+<td data-h="設計者">伊東忠太</td>
+</tr><tr>
+<td data-h="建築">京都市京セラ美術館 本館</td>
+<td data-h="年">1933</td>
+<td data-h="設計者">前田健二郎。2020年の再整備は青木淳・西澤徹夫</td>
+</tr><tr>
+<td data-h="建築">ロームシアター京都（旧京都会館）</td>
+<td data-h="年">1960</td>
+<td data-h="設計者"><strong>前川國男</strong></td>
+</tr><tr>
+<td data-h="建築">京都タワー</td>
+<td data-h="年">1964</td>
+<td data-h="設計者">山田守。高さ131m</td>
+</tr><tr>
+<td data-h="建築">国立京都国際会館</td>
+<td data-h="年">1966</td>
+<td data-h="設計者">大谷幸夫</td>
+</tr><tr>
+<td data-h="建築">京都国立近代美術館</td>
+<td data-h="年">1986</td>
+<td data-h="設計者">槇文彦</td>
+</tr><tr>
+<td data-h="建築">京都コンサートホール</td>
+<td data-h="年">1995</td>
+<td data-h="設計者">磯崎新</td>
+</tr><tr>
+<td data-h="建築">京都駅ビル（4代目）</td>
+<td data-h="年">1997</td>
+<td data-h="設計者"><strong>原広司</strong></td>
+</tr><tr>
+<td data-h="建築">京都国立博物館 平成知新館</td>
+<td data-h="年">2014</td>
+<td data-h="設計者">谷口吉生</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p4-3" aria-labelledby="t4-3"><h3>庭園の様式</h3><div class="tw"><table><thead>
+<tr>
+<th>様式</th>
+<th>考え方</th>
+<th>代表例</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="様式">平安の池庭</td>
+<td data-h="考え方">舟遊びのできる大池</td>
+<td data-h="代表例">大覚寺の大沢池、神泉苑</td>
+</tr><tr>
+<td data-h="様式">浄土式</td>
+<td data-h="考え方">極楽浄土を池と堂で表す</td>
+<td data-h="代表例">平等院、浄瑠璃寺、法金剛院</td>
+</tr><tr>
+<td data-h="様式"><strong>枯山水</strong></td>
+<td data-h="考え方">水を使わず石と砂で山水を表す</td>
+<td data-h="代表例">龍安寺、大徳寺大仙院</td>
+</tr><tr>
+<td data-h="様式"><strong>露地</strong></td>
+<td data-h="考え方">茶室へ向かう道としての庭</td>
+<td data-h="代表例">表千家、裏千家</td>
+</tr><tr>
+<td data-h="様式"><strong>池泉回遊式</strong></td>
+<td data-h="考え方">池の周囲を巡る</td>
+<td data-h="代表例">桂離宮、二条城</td>
+</tr><tr>
+<td data-h="様式">借景</td>
+<td data-h="考え方">外の景色を庭に取り込む</td>
+<td data-h="代表例">円通寺（比叡山）、修学院離宮、天龍寺（嵐山）</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p4-4" aria-labelledby="t4-4"><h3>作庭家</h3><div class="tw"><table><thead>
+<tr>
+<th>作庭家</th>
+<th>時代</th>
+<th>京都の作品</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="作庭家"><strong>夢窓疎石</strong></td>
+<td data-h="時代">鎌倉末〜南北朝</td>
+<td data-h="京都の作品">天龍寺曹源池、西芳寺</td>
+</tr><tr>
+<td data-h="作庭家"><strong>小堀遠州</strong></td>
+<td data-h="時代">江戸初期</td>
+<td data-h="京都の作品">金地院「鶴亀の庭」、大徳寺孤篷庵、二条城二の丸庭園の改修、仙洞御所</td>
+</tr><tr>
+<td data-h="作庭家">石川丈山</td>
+<td data-h="時代">江戸初期</td>
+<td data-h="京都の作品">詩仙堂、渉成園</td>
+</tr><tr>
+<td data-h="作庭家"><strong>七代目小川治兵衛（植治）</strong></td>
+<td data-h="時代">明治〜昭和</td>
+<td data-h="京都の作品">無鄰菴、平安神宮神苑、円山公園、對龍山荘</td>
+</tr><tr>
+<td data-h="作庭家"><strong>重森三玲</strong></td>
+<td data-h="時代">昭和</td>
+<td data-h="京都の作品">東福寺本坊、光明院「波心庭」、瑞峯院「独坐庭」、松尾大社</td>
+</tr><tr>
+<td data-h="作庭家">中根金作</td>
+<td data-h="時代">昭和</td>
+<td data-h="京都の作品">城南宮、退蔵院「余香苑」</td>
+</tr></tbody></table></div><p>桂離宮は「遠州好み」と呼ばれますが、小堀遠州が直接作庭したという伝承は今では否定的に見られています。</p></section><section role="tabpanel" id="p4-5" aria-labelledby="t4-5"><h3>彫刻</h3><div class="tw"><table><thead>
+<tr>
+<th>仏師</th>
+<th>京都の作品</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="仏師"><strong>定朝</strong></td>
+<td data-h="京都の作品">平等院 阿弥陀如来坐像。寄木造の完成者</td>
+</tr><tr>
+<td data-h="仏師">快慶</td>
+<td data-h="京都の作品">醍醐寺三宝院 弥勒菩薩坐像、大報恩寺 十大弟子像</td>
+</tr><tr>
+<td data-h="仏師"><strong>湛慶</strong>（運慶の子）</td>
+<td data-h="京都の作品">三十三間堂 千手観音坐像</td>
+</tr><tr>
+<td data-h="仏師"><strong>康勝</strong>（運慶の子）</td>
+<td data-h="京都の作品">六波羅蜜寺 空也上人立像、東寺 弘法大師坐像</td>
+</tr><tr>
+<td data-h="仏師">定慶（肥後定慶）</td>
+<td data-h="京都の作品">大報恩寺 六観音像</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p4-6" aria-labelledby="t4-6"><h3>絵画</h3><details class="grp" open><summary>如拙 〜 俵屋宗達<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>絵師</th>
+<th>流派・特徴</th>
+<th>京都で覚える作品・場所</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="絵師">如拙</td>
+<td data-h="流派・特徴">室町水墨画</td>
+<td data-h="京都で覚える作品・場所">瓢鮎図（退蔵院）</td>
+</tr><tr>
+<td data-h="絵師">明兆</td>
+<td data-h="流派・特徴">東福寺の画僧</td>
+<td data-h="京都で覚える作品・場所">涅槃図（東福寺）</td>
+</tr><tr>
+<td data-h="絵師">雪舟</td>
+<td data-h="流派・特徴">水墨画</td>
+<td data-h="京都で覚える作品・場所">天橋立図（京都国立博物館）</td>
+</tr><tr>
+<td data-h="絵師"><strong>狩野永徳</strong></td>
+<td data-h="流派・特徴">桃山の狩野派</td>
+<td data-h="京都で覚える作品・場所">大徳寺聚光院 障壁画</td>
+</tr><tr>
+<td data-h="絵師">狩野山楽</td>
+<td data-h="流派・特徴">京狩野の祖</td>
+<td data-h="京都で覚える作品・場所">大覚寺「牡丹図」「紅梅図」</td>
+</tr><tr>
+<td data-h="絵師"><strong>狩野探幽</strong></td>
+<td data-h="流派・特徴">江戸狩野</td>
+<td data-h="京都で覚える作品・場所">二条城二の丸御殿、妙心寺雲龍図</td>
+</tr><tr>
+<td data-h="絵師"><strong>長谷川等伯</strong></td>
+<td data-h="流派・特徴">長谷川派</td>
+<td data-h="京都で覚える作品・場所">智積院「楓図」、本法寺「仏涅槃図」</td>
+</tr><tr>
+<td data-h="絵師">海北友松</td>
+<td data-h="流派・特徴">海北派</td>
+<td data-h="京都で覚える作品・場所">建仁寺「雲龍図」</td>
+</tr><tr>
+<td data-h="絵師"><strong>俵屋宗達</strong></td>
+<td data-h="流派・特徴">琳派の祖</td>
+<td data-h="京都で覚える作品・場所">風神雷神図（建仁寺）、養源院の杉戸絵</td>
+</tr></tbody></table></div></details><details class="grp"><summary>本阿弥光悦 〜 堂本印象<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>絵師</th>
+<th>流派・特徴</th>
+<th>京都で覚える作品・場所</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="絵師">本阿弥光悦</td>
+<td data-h="流派・特徴">書・陶・漆</td>
+<td data-h="京都で覚える作品・場所">鷹峯の芸術村、光悦寺</td>
+</tr><tr>
+<td data-h="絵師"><strong>尾形光琳・乾山</strong></td>
+<td data-h="流派・特徴">琳派</td>
+<td data-h="京都で覚える作品・場所">弟の乾山は陶工</td>
+</tr><tr>
+<td data-h="絵師"><strong>伊藤若冲</strong></td>
+<td data-h="流派・特徴">錦小路の青物問屋の生まれ</td>
+<td data-h="京都で覚える作品・場所">動植綵絵を相国寺へ寄進、石峰寺の五百羅漢</td>
+</tr><tr>
+<td data-h="絵師"><strong>円山応挙</strong></td>
+<td data-h="流派・特徴">円山派。写生</td>
+<td data-h="京都で覚える作品・場所">大乗寺（兵庫）も有名</td>
+</tr><tr>
+<td data-h="絵師">呉春</td>
+<td data-h="流派・特徴">四条派</td>
+<td data-h="京都で覚える作品・場所">与謝蕪村と応挙に学ぶ</td>
+</tr><tr>
+<td data-h="絵師">与謝蕪村</td>
+<td data-h="流派・特徴">俳人・文人画</td>
+<td data-h="京都で覚える作品・場所">金福寺に墓と芭蕉庵</td>
+</tr><tr>
+<td data-h="絵師"><strong>竹内栖鳳</strong></td>
+<td data-h="流派・特徴">近代京都画壇</td>
+<td data-h="京都で覚える作品・場所">第1回文化勲章受章者</td>
+</tr><tr>
+<td data-h="絵師"><strong>上村松園</strong></td>
+<td data-h="流派・特徴">美人画</td>
+<td data-h="京都で覚える作品・場所">女性初の文化勲章</td>
+</tr><tr>
+<td data-h="絵師">堂本印象</td>
+<td data-h="流派・特徴">近代日本画</td>
+<td data-h="京都で覚える作品・場所">府立堂本印象美術館</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p4-7" aria-labelledby="t4-7"><h3>深掘り</h3><details class="deep"><summary>国宝の茶室3棟</summary><div><strong>国宝の茶室3棟</strong>は待庵（妙喜庵）、密庵（大徳寺龍光院）、如庵（愛知県犬山市）です。</div></details><details class="deep"><summary>血天井</summary><div><strong>血天井</strong>は伏見城の床板を転用したと伝わるもので、養源院、正伝寺、源光庵、宝泉院などにあります。</div></details><details class="deep"><summary>三名閣</summary><div><strong>三名閣</strong>は金閣、銀閣、飛雲閣です。</div></details><details class="deep"><summary>重要伝統的建造物群保存地区</summary><div><strong>重要伝統的建造物群保存地区</strong>は市内に4地区（産寧坂、祇園新橋、嵯峨鳥居本、上賀茂）、府内にほか3地区（美山町北、伊根浦、与謝野町加悦）あります（<a href="https://www.bunka.go.jp/seisaku/bunkazai/shokai/hozonchiku/pdf/93738601_59.pdf">文化庁資料</a>、<a href="https://tabi-mag.jp/ky0309/">府内7地区</a>）。</div></details></section></article><article role="tabpanel" id="p5" aria-labelledby="t5"><h2>第4章 芸術・文化</h2><div class="lead"><p>家元・流派・場所・人物の対応が得点源です。三千家、千家十職、五花街の表は丸ごと覚えます。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t5-0" aria-controls="p5-0" data-j="0">伝統工芸</button><button role="tab" id="t5-1" aria-controls="p5-1" data-j="1">茶道</button><button role="tab" id="t5-2" aria-controls="p5-2" data-j="2">花・香・能・狂言・歌舞伎</button><button role="tab" id="t5-3" aria-controls="p5-3" data-j="3">五花街</button><button role="tab" id="t5-4" aria-controls="p5-4" data-j="4">文学</button></div><section role="tabpanel" id="p5-0" aria-labelledby="t5-0"><h3>伝統工芸</h3><p>京都市は<strong>74品目</strong>を伝統産業に指定し、そのうち国の伝統的工芸品は<strong>17品目</strong>です（<a href="https://www.city.kyoto.lg.jp/sankan/cmsfiles/contents/0000282/282183/03_column1_densan.pdf">京都市資料</a>）。</p><div class="tw"><table><thead>
+<tr>
+<th>分野</th>
+<th>国指定の17品目</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="分野">染織（7）</td>
+<td data-h="国指定の17品目">西陣織、京鹿の子絞、京友禅、京小紋、京くみひも、京繍、京黒紋付染</td>
+</tr><tr>
+<td data-h="分野">仏具・木漆・陶（5）</td>
+<td data-h="国指定の17品目">京仏壇、京仏具、京漆器、京指物、京焼・清水焼</td>
+</tr><tr>
+<td data-h="分野">その他（5）</td>
+<td data-h="国指定の17品目">京扇子、京うちわ、京石工芸品、京人形、京表具</td>
+</tr></tbody></table></div><div class="tw"><table><thead>
+<tr>
+<th>工芸</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="工芸"><strong>西陣織</strong></td>
+<td data-h="押さえる点">応仁の乱の西軍の陣跡が名の由来。先染めの紋織物。明治初期にジャカード織機を導入</td>
+</tr><tr>
+<td data-h="工芸"><strong>京友禅</strong></td>
+<td data-h="押さえる点">元禄期の扇絵師・<strong>宮崎友禅斎</strong>が由来。糸目糊で防染。型友禅は廣瀬治助</td>
+</tr><tr>
+<td data-h="工芸">京鹿の子絞</td>
+<td data-h="押さえる点">絹に施す総絞り。疋田絞など</td>
+</tr><tr>
+<td data-h="工芸"><strong>京焼・清水焼</strong></td>
+<td data-h="押さえる点">野々村仁清（色絵）、尾形乾山、奥田頴川（磁器）、青木木米、仁阿弥道八</td>
+</tr><tr>
+<td data-h="工芸">楽焼</td>
+<td data-h="押さえる点">初代は長次郎。ろくろを使わない手びねり</td>
+</tr><tr>
+<td data-h="工芸">京うちわ</td>
+<td data-h="押さえる点">骨と柄を別に作る「差し柄」</td>
+</tr><tr>
+<td data-h="工芸">丹後ちりめん</td>
+<td data-h="押さえる点">絹屋佐平治らが西陣の技術を丹後へ伝えた</td>
+</tr><tr>
+<td data-h="工芸">黒谷和紙</td>
+<td data-h="押さえる点">綾部市。平家の落人伝承</td>
+</tr><tr>
+<td data-h="工芸">宇治茶</td>
+<td data-h="押さえる点">永谷宗円が青製煎茶製法を開発（1738年）。覆下栽培の碾茶・玉露</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p5-1" aria-labelledby="t5-1"><h3>茶道</h3><ul>
+<li>流れは、村田珠光（わび茶の祖）、武野紹鷗、<strong>千利休</strong>の順です。</li>
+<li>利休の孫・<strong>千宗旦</strong>の三人の子が三千家を立てました。</li>
+</ul><div class="tw"><table><thead>
+<tr>
+<th>家</th>
+<th>茶室</th>
+<th>祖</th>
+<th>当主の名</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="家"><strong>表千家</strong></td>
+<td data-h="茶室">不審菴</td>
+<td data-h="祖">江岑宗左（三男）</td>
+<td data-h="当主の名">宗左</td>
+</tr><tr>
+<td data-h="家"><strong>裏千家</strong></td>
+<td data-h="茶室">今日庵</td>
+<td data-h="祖">仙叟宗室（四男）</td>
+<td data-h="当主の名">宗室</td>
+</tr><tr>
+<td data-h="家"><strong>武者小路千家</strong></td>
+<td data-h="茶室">官休庵</td>
+<td data-h="祖">一翁宗守（次男）</td>
+<td data-h="当主の名">宗守</td>
+</tr></tbody></table></div><div class="tw"><table><thead>
+<tr>
+<th>千家十職</th>
+<th>職</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="千家十職">樂吉左衞門</td>
+<td data-h="職">茶碗師</td>
+</tr><tr>
+<td data-h="千家十職">永樂善五郎</td>
+<td data-h="職">土風炉・焼物師</td>
+</tr><tr>
+<td data-h="千家十職">大西清右衛門</td>
+<td data-h="職">釜師</td>
+</tr><tr>
+<td data-h="千家十職">中川浄益</td>
+<td data-h="職">金物師</td>
+</tr><tr>
+<td data-h="千家十職">中村宗哲</td>
+<td data-h="職">塗師</td>
+</tr><tr>
+<td data-h="千家十職">飛来一閑</td>
+<td data-h="職">一閑張細工師</td>
+</tr><tr>
+<td data-h="千家十職">駒澤利斎</td>
+<td data-h="職">指物師</td>
+</tr><tr>
+<td data-h="千家十職">黒田正玄</td>
+<td data-h="職">竹細工・柄杓師</td>
+</tr><tr>
+<td data-h="千家十職">土田友湖</td>
+<td data-h="職">袋師</td>
+</tr><tr>
+<td data-h="千家十職">奥村吉兵衞</td>
+<td data-h="職">表具師</td>
+</tr></tbody></table></div><p>ほかに藪内家（燕庵）も京都の流派です。</p></section><section role="tabpanel" id="p5-2" aria-labelledby="t5-2"><h3>花・香・能・狂言・歌舞伎</h3><div class="tw"><table><thead>
+<tr>
+<th>分野</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="分野">華道</td>
+<td data-h="押さえる点"><strong>池坊</strong>は六角堂が発祥。池坊専慶の名は1462年の記録に見える。池坊専応の「専応口伝」、二代専好が立花を大成</td>
+</tr><tr>
+<td data-h="分野">京都の諸流</td>
+<td data-h="押さえる点">嵯峨御流（大覚寺）、御室流（仁和寺）、未生流笹岡</td>
+</tr><tr>
+<td data-h="分野">香道</td>
+<td data-h="押さえる点">御家流の祖は<strong>三条西実隆</strong>、志野流の祖は志野宗信。源氏香、組香</td>
+</tr><tr>
+<td data-h="分野">能</td>
+<td data-h="押さえる点">シテ方五流のうち京都に宗家があるのは<strong>金剛流</strong>。金剛能楽堂</td>
+</tr><tr>
+<td data-h="分野">狂言</td>
+<td data-h="押さえる点">大蔵流の<strong>茂山家</strong></td>
+</tr><tr>
+<td data-h="分野">念仏狂言</td>
+<td data-h="押さえる点">壬生狂言・嵯峨大念佛狂言は無言劇。千本ゑんま堂狂言にはせりふがある</td>
+</tr><tr>
+<td data-h="分野">歌舞伎</td>
+<td data-h="押さえる点">1603年、<strong>出雲阿国</strong>のかぶき踊りが始まり。南座の吉例顔見世興行（12月）と「まねき」</td>
+</tr></tbody></table></div><p>小原流は大阪で、草月流は東京で始まった流派です。</p></section><section role="tabpanel" id="p5-3" aria-labelledby="t5-3"><h3>五花街</h3><div class="tw"><table><thead>
+<tr>
+<th>花街</th>
+<th>紋章</th>
+<th>をどり</th>
+<th>時期</th>
+<th>舞踊の流派</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="花街"><strong>祇園甲部</strong></td>
+<td data-h="紋章">つなぎ団子（中央に「甲」）</td>
+<td data-h="をどり"><strong>都をどり</strong></td>
+<td data-h="時期">4月</td>
+<td data-h="舞踊の流派">井上流</td>
+</tr><tr>
+<td data-h="花街"><strong>宮川町</strong></td>
+<td data-h="紋章">三つ輪</td>
+<td data-h="をどり"><strong>京おどり</strong></td>
+<td data-h="時期">4月</td>
+<td data-h="舞踊の流派">若柳流</td>
+</tr><tr>
+<td data-h="花街"><strong>先斗町</strong></td>
+<td data-h="紋章">千鳥</td>
+<td data-h="をどり"><strong>鴨川をどり</strong></td>
+<td data-h="時期">5月</td>
+<td data-h="舞踊の流派">尾上流</td>
+</tr><tr>
+<td data-h="花街"><strong>上七軒</strong></td>
+<td data-h="紋章">五つ団子</td>
+<td data-h="をどり"><strong>北野をどり</strong></td>
+<td data-h="時期">3〜4月</td>
+<td data-h="舞踊の流派">花柳流</td>
+</tr><tr>
+<td data-h="花街"><strong>祇園東</strong></td>
+<td data-h="紋章">つなぎ団子</td>
+<td data-h="をどり"><strong>祇園をどり</strong></td>
+<td data-h="時期">11月</td>
+<td data-h="舞踊の流派">藤間流</td>
+</tr></tbody></table></div><ul>
+<li>秋に開くのは祇園をどりだけです。「京おどり」だけは「を」でなく「お」と書きます。</li>
+<li>都をどりと鴨川をどりは、どちらも1872年（明治5年）の博覧会の年に始まりました。</li>
+<li>上七軒は最も古い花街とされます。北野社再建の余材で七軒の茶店を建てたのが由来です。</li>
+<li>秋の舞踊会は、温習会（祇園甲部）、みずゑ会（宮川町）、水明会（先斗町）、寿会（上七軒）です。</li>
+<li>島原は太夫の文化を伝えます。角屋は揚屋建築の遺構、輪違屋は今も営業する置屋です。</li>
+</ul><div class="tw"><table><thead>
+<tr>
+<th>舞妓・芸妓の言葉</th>
+<th>意味</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="舞妓・芸妓の言葉">見世出し</td>
+<td data-h="意味">舞妓としてのデビュー</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">衿替え</td>
+<td data-h="意味">舞妓から芸妓になること。衿が赤から白へ</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">だらりの帯</td>
+<td data-h="意味">舞妓の長く垂らす帯。裾に置屋の紋</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">おこぼ</td>
+<td data-h="意味">舞妓の履く高い下駄</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">割れしのぶ／おふく</td>
+<td data-h="意味">舞妓の髪型。前者は若い時期、後者は年長になってから</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">八朔</td>
+<td data-h="意味">8月1日、黒紋付で師匠や茶屋へあいさつ</td>
+</tr><tr>
+<td data-h="舞妓・芸妓の言葉">事始め</td>
+<td data-h="意味">12月13日、正月準備の始まりのあいさつ</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p5-4" aria-labelledby="t5-4"><h3>文学</h3><div class="tw"><table><thead>
+<tr>
+<th>作品</th>
+<th>作者</th>
+<th>京都の舞台・ゆかり</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="作品">『源氏物語』</td>
+<td data-h="作者">紫式部</td>
+<td data-h="京都の舞台・ゆかり">廬山寺（邸宅跡）、野宮神社、宇治十帖</td>
+</tr><tr>
+<td data-h="作品">『枕草子』</td>
+<td data-h="作者">清少納言</td>
+<td data-h="京都の舞台・ゆかり">中宮定子に仕えた</td>
+</tr><tr>
+<td data-h="作品">『方丈記』</td>
+<td data-h="作者">鴨長明</td>
+<td data-h="京都の舞台・ゆかり">日野の方丈の庵、河合神社</td>
+</tr><tr>
+<td data-h="作品">『徒然草』</td>
+<td data-h="作者">兼好法師</td>
+<td data-h="京都の舞台・ゆかり">双ヶ丘、仁和寺の法師の話</td>
+</tr><tr>
+<td data-h="作品">『平家物語』</td>
+<td data-h="作者">未詳</td>
+<td data-h="京都の舞台・ゆかり">祇王寺、寂光院、滝口寺</td>
+</tr><tr>
+<td data-h="作品">『小倉百人一首』</td>
+<td data-h="作者">藤原定家撰</td>
+<td data-h="京都の舞台・ゆかり">小倉山荘（時雨亭）</td>
+</tr><tr>
+<td data-h="作品">『嵯峨日記』</td>
+<td data-h="作者">松尾芭蕉</td>
+<td data-h="京都の舞台・ゆかり"><strong>落柿舎</strong>（向井去来の庵）</td>
+</tr><tr>
+<td data-h="作品">『高瀬舟』</td>
+<td data-h="作者">森鷗外</td>
+<td data-h="京都の舞台・ゆかり">高瀬川</td>
+</tr><tr>
+<td data-h="作品">『羅生門』</td>
+<td data-h="作者">芥川龍之介</td>
+<td data-h="京都の舞台・ゆかり">羅城門</td>
+</tr><tr>
+<td data-h="作品">『檸檬』</td>
+<td data-h="作者">梶井基次郎</td>
+<td data-h="京都の舞台・ゆかり">寺町の果物店と丸善</td>
+</tr><tr>
+<td data-h="作品">『金閣寺』</td>
+<td data-h="作者">三島由紀夫</td>
+<td data-h="京都の舞台・ゆかり">1950年の放火事件</td>
+</tr><tr>
+<td data-h="作品">『古都』</td>
+<td data-h="作者">川端康成</td>
+<td data-h="京都の舞台・ゆかり">北山杉、祇園祭、平安神宮の桜</td>
+</tr><tr>
+<td data-h="作品">『細雪』</td>
+<td data-h="作者">谷崎潤一郎</td>
+<td data-h="京都の舞台・ゆかり">平安神宮の花見</td>
+</tr><tr>
+<td data-h="作品">『雁の寺』『五番町夕霧楼』</td>
+<td data-h="作者">水上勉</td>
+<td data-h="京都の舞台・ゆかり">相国寺塔頭での修行体験など</td>
+</tr></tbody></table></div></section></article><article role="tabpanel" id="p6" aria-labelledby="t6"><h2>第5章（前半） 祭と行事</h2><div class="lead"><p>三大祭と送り火は、日付・神社・主役・順番まで正確に言えるようにします。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t6-0" aria-controls="p6-0" data-j="0">京都三大祭</button><button role="tab" id="t6-1" aria-controls="p6-1" data-j="1">葵祭</button><button role="tab" id="t6-2" aria-controls="p6-2" data-j="2">祇園祭</button><button role="tab" id="t6-3" aria-controls="p6-3" data-j="3">五山送り火（8月16日）</button><button role="tab" id="t6-4" aria-controls="p6-4" data-j="4">年中行事カレンダー</button></div><section role="tabpanel" id="p6-0" aria-labelledby="t6-0"><h3>京都三大祭</h3><div class="tw"><table><thead>
+<tr>
+<th></th>
+<th>葵祭</th>
+<th>祇園祭</th>
+<th>時代祭</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="">神社</td>
+<td data-h="葵祭">上賀茂・下鴨神社</td>
+<td data-h="祇園祭">八坂神社</td>
+<td data-h="時代祭">平安神宮</td>
+</tr><tr>
+<td data-h="">日</td>
+<td data-h="葵祭"><strong>5月15日</strong></td>
+<td data-h="祇園祭"><strong>7月1日〜31日</strong></td>
+<td data-h="時代祭"><strong>10月22日</strong></td>
+</tr><tr>
+<td data-h="">正式名・起源</td>
+<td data-h="葵祭">賀茂祭。6世紀、欽明天皇の時代と伝わる</td>
+<td data-h="祇園祭">祇園御霊会。869年</td>
+<td data-h="時代祭">1895年。平安遷都千百年を記念</td>
+</tr><tr>
+<td data-h="">主役</td>
+<td data-h="葵祭"><strong>斎王代</strong>、勅使（近衛使代）</td>
+<td data-h="祇園祭">長刀鉾の稚児、三基の神輿</td>
+<td data-h="時代祭">時代風俗行列 約2,000人</td>
+</tr><tr>
+<td data-h="">見せ場</td>
+<td data-h="葵祭">路頭の儀、社頭の儀</td>
+<td data-h="祇園祭">宵山、山鉾巡行、神輿渡御</td>
+<td data-h="時代祭">維新から延暦へさかのぼる</td>
+</tr><tr>
+<td data-h="">道筋</td>
+<td data-h="葵祭">御所→下鴨→上賀茂</td>
+<td data-h="祇園祭">前祭は四条烏丸から</td>
+<td data-h="時代祭">御所→平安神宮</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p6-1" aria-labelledby="t6-1"><h3>葵祭</h3><ul>
+<li>行列の人も牛車も<strong>フタバアオイ</strong>で飾ります。</li>
+<li>前儀は、流鏑馬神事（5月3日、下鴨）、斎王代の御禊（5月4日）、賀茂競馬（5月5日、上賀茂）、御蔭祭（5月12日、下鴨）です。</li>
+<li>斎王は未婚の皇女が務めた役です。斎王代は1956年に始まり、京都ゆかりの一般女性から選ばれます。</li>
+</ul></section><section role="tabpanel" id="p6-2" aria-labelledby="t6-2"><h3>祇園祭</h3><div class="tw"><table><thead>
+<tr>
+<th>日</th>
+<th>行事</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="日">1日〜</td>
+<td data-h="行事">吉符入</td>
+</tr><tr>
+<td data-h="日">2日</td>
+<td data-h="行事">くじ取り式（市役所）</td>
+</tr><tr>
+<td data-h="日">10日</td>
+<td data-h="行事">お迎提灯、神輿洗</td>
+</tr><tr>
+<td data-h="日">14〜16日</td>
+<td data-h="行事">前祭の宵山</td>
+</tr><tr>
+<td data-h="日"><strong>17日</strong></td>
+<td data-h="行事">前祭の山鉾巡行（<strong>23基</strong>）、神幸祭</td>
+</tr><tr>
+<td data-h="日">21〜23日</td>
+<td data-h="行事">後祭の宵山</td>
+</tr><tr>
+<td data-h="日"><strong>24日</strong></td>
+<td data-h="行事">後祭の山鉾巡行（<strong>11基</strong>）、花傘巡行、還幸祭</td>
+</tr><tr>
+<td data-h="日">28日</td>
+<td data-h="行事">神輿洗</td>
+</tr><tr>
+<td data-h="日">31日</td>
+<td data-h="行事">疫神社夏越祭</td>
+</tr></tbody></table></div><ul>
+<li>山鉾は全部で<strong>34基</strong>です。前祭の先頭は<strong>長刀鉾</strong>、後祭の先頭は<strong>橋弁慶山</strong>、最後尾は<strong>大船鉾</strong>です。</li>
+<li><strong>くじ取らず</strong>は、前祭が長刀鉾・函谷鉾・放下鉾・岩戸山・船鉾、後祭が橋弁慶山・北観音山・南観音山・鷹山・大船鉾です（<a href="https://ja.kyoto.travel/event/single.php?event_id=6778">2026年の巡行順</a>、<a href="https://ja.kyoto.travel/event/major/gion/letsgo.php">後祭</a>）。</li>
+<li>生稚児が乗るのは長刀鉾だけです。稚児が四条麩屋町で注連縄を切ります。</li>
+<li>1966年に前祭と後祭が合同になり、<strong>2014年に後祭が復活</strong>しました。同年に大船鉾が、2022年に鷹山が巡行へ戻りました。</li>
+<li>神輿は中御座（素戔嗚尊）、東御座（櫛稲田姫命）、西御座（八柱御子神）の三基です。</li>
+<li>粽は食べ物ではなく厄除けで、「蘇民将来子孫也」の護符が付きます。</li>
+</ul><div class="tw"><table><thead>
+<tr>
+<th>山鉾</th>
+<th>目印</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="山鉾">函谷鉾</td>
+<td data-h="目印">孟嘗君と鶏の鳴きまねの故事</td>
+</tr><tr>
+<td data-h="山鉾">菊水鉾</td>
+<td data-h="目印">菊水の井戸。昭和に再興</td>
+</tr><tr>
+<td data-h="山鉾">鶏鉾</td>
+<td data-h="目印">中国の諫鼓の故事</td>
+</tr><tr>
+<td data-h="山鉾">船鉾／大船鉾</td>
+<td data-h="目印">神功皇后の出陣／凱旋</td>
+</tr><tr>
+<td data-h="山鉾">蟷螂山</td>
+<td data-h="目印">からくりで動くカマキリ</td>
+</tr><tr>
+<td data-h="山鉾">保昌山</td>
+<td data-h="目印">平井保昌と和泉式部。縁結び</td>
+</tr><tr>
+<td data-h="山鉾">占出山</td>
+<td data-h="目印">神功皇后の鮎占い。安産</td>
+</tr><tr>
+<td data-h="山鉾">郭巨山</td>
+<td data-h="目印">釜掘りの孝行譚。金運</td>
+</tr><tr>
+<td data-h="山鉾">太子山</td>
+<td data-h="目印">聖徳太子。松ではなく杉を立てる</td>
+</tr><tr>
+<td data-h="山鉾">鯉山</td>
+<td data-h="目印">登竜門の鯉。トロイア戦争を描いた毛綴</td>
+</tr><tr>
+<td data-h="山鉾">黒主山</td>
+<td data-h="目印">大伴黒主と桜</td>
+</tr><tr>
+<td data-h="山鉾">綾傘鉾・四条傘鉾</td>
+<td data-h="目印">傘鉾の古い形。棒振り囃子</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p6-3" aria-labelledby="t6-3"><h3>五山送り火（8月16日）</h3><div class="tw"><table><thead>
+<tr>
+<th>順</th>
+<th>時刻</th>
+<th>送り火</th>
+<th>山</th>
+<th>目印</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="順">1</td>
+<td data-h="時刻"><strong>20:00</strong></td>
+<td data-h="送り火">大文字</td>
+<td data-h="山">東山・如意ヶ嶽</td>
+<td data-h="目印">五山の代表。銀閣寺で護摩木を受け付ける</td>
+</tr><tr>
+<td data-h="順">2</td>
+<td data-h="時刻"><strong>20:05</strong></td>
+<td data-h="送り火">妙・法</td>
+<td data-h="山">松ヶ崎西山・東山</td>
+<td data-h="目印">日蓮宗の題目。題目踊り</td>
+</tr><tr>
+<td data-h="順">3</td>
+<td data-h="時刻"><strong>20:10</strong></td>
+<td data-h="送り火">船形万灯籠</td>
+<td data-h="山">西賀茂・船山</td>
+<td data-h="目印">西方寺。円仁の故事</td>
+</tr><tr>
+<td data-h="順">4</td>
+<td data-h="時刻"><strong>20:15</strong></td>
+<td data-h="送り火">左大文字</td>
+<td data-h="山">大北山</td>
+<td data-h="目印">金閣寺の近く</td>
+</tr><tr>
+<td data-h="順">5</td>
+<td data-h="時刻"><strong>20:20</strong></td>
+<td data-h="送り火">鳥居形</td>
+<td data-h="山">嵯峨鳥居本・曼荼羅山</td>
+<td data-h="目印">松明を火床に突き立てる</td>
+</tr></tbody></table></div><p>東から北を回って西へ、5分おきに点火します。各山の燃焼は約30分です（<a href="https://ja.kyoto.travel/event/major/okuribi/">京都観光Navi</a>）。かつては「い」「一」「竹の先に鈴」「蛇」「長刀」などの送り火もありました。</p></section><section role="tabpanel" id="p6-4" aria-labelledby="t6-4"><h3>年中行事カレンダー</h3><div class="tw"><table><thead>
+<tr>
+<th>月</th>
+<th>行事</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="月">1月</td>
+<td data-h="行事">かるた始め（八坂神社、3日）、蹴鞠はじめ（下鴨神社、4日）、白馬奏覧神事（上賀茂神社、7日）、十日ゑびす（8〜12日）、法界寺裸踊り（14日）、通し矢（三十三間堂、中旬）</td>
+</tr><tr>
+<td data-h="月">2月</td>
+<td data-h="行事">節分（吉田神社・壬生寺・廬山寺の鬼おどり）、初午大祭（伏見稲荷）、五大力尊仁王会（醍醐寺、23日）、梅花祭（北野天満宮、25日）</td>
+</tr><tr>
+<td data-h="月">3月</td>
+<td data-h="行事">流し雛（下鴨神社、3日）、人形展（宝鏡寺）、涅槃会（東福寺・泉涌寺ほか）、お松明式（清凉寺、15日）、はねず踊り（随心院）</td>
+</tr><tr>
+<td data-h="月">4月</td>
+<td data-h="行事">やすらい祭（今宮神社、第2日曜）、豊太閤花見行列（醍醐寺、第2日曜）、桜花祭（平野神社、10日）、十三まいり（法輪寺、13日前後）、壬生狂言（春の公演）、曲水の宴（城南宮、29日）</td>
+</tr><tr>
+<td data-h="月">5月</td>
+<td data-h="行事">葵祭、駈馬神事（藤森神社、5日）、三船祭（車折神社、第3日曜）</td>
+</tr><tr>
+<td data-h="月">6月</td>
+<td data-h="行事">京都薪能（平安神宮、上旬）、竹伐り会式（鞍馬寺、20日）、夏越祓（30日）</td>
+</tr><tr>
+<td data-h="月">7月</td>
+<td data-h="行事">祇園祭、水まつり（貴船神社、7日）、御手洗祭（下鴨神社）、鹿ヶ谷カボチャ供養（安楽寺、25日）、千日詣（愛宕神社、31日夜〜）</td>
+</tr><tr>
+<td data-h="月">8月</td>
+<td data-h="行事">八朔、六道まいり（7〜10日）、五山送り火（16日）、六地蔵めぐり（22・23日）、地蔵盆、千灯供養（化野念仏寺、下旬）、松上げ（花脊・広河原）</td>
+</tr><tr>
+<td data-h="月">9月</td>
+<td data-h="行事">重陽神事と烏相撲（上賀茂神社、9日）、石清水祭（15日）、観月の夕べ（大覚寺）、萩まつり（梨木神社）、櫛まつり（安井金比羅宮）</td>
+</tr><tr>
+<td data-h="月">10月</td>
+<td data-h="行事">ずいき祭（北野天満宮、1〜5日）、斎宮行列（野宮神社）、時代祭と鞍馬の火祭（22日）</td>
+</tr><tr>
+<td data-h="月">11月</td>
+<td data-h="行事">亥子祭（護王神社、1日）、曲水の宴（城南宮、3日）、お十夜（真如堂、5〜15日）、火焚祭（伏見稲荷、8日）、嵐山もみじ祭（第2日曜）</td>
+</tr><tr>
+<td data-h="月">12月</td>
+<td data-h="行事">顔見世（南座）、大根焚き（千本釈迦堂7・8日、了徳寺9・10日）、事始め（13日）、終い弘法（21日）、終い天神（25日）、をけら詣り・除夜の鐘（31日）</td>
+</tr></tbody></table></div><p>行事の日取りは年により変わります。受験直前に<a href="https://ja.kyoto.travel/">京都観光Navi</a>で見直してください。</p></section></article><article role="tabpanel" id="p7" aria-labelledby="t7"><h2>第5章（後半） 食・ならわし・ことば・地名</h2><div class="lead"><p>食は「旬と産地」、地名は「読み」が問われます。どちらも短時間で点に変わる分野です。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t7-0" aria-controls="p7-0" data-j="0">京料理</button><button role="tab" id="t7-1" aria-controls="p7-1" data-j="1">京漬物</button><button role="tab" id="t7-2" aria-controls="p7-2" data-j="2">京野菜</button><button role="tab" id="t7-3" aria-controls="p7-3" data-j="3">京菓子</button><button role="tab" id="t7-4" aria-controls="p7-4" data-j="4">年中のならわし</button><button role="tab" id="t7-5" aria-controls="p7-5" data-j="5">京ことば</button><button role="tab" id="t7-6" aria-controls="p7-6" data-j="6">伝説</button><button role="tab" id="t7-7" aria-controls="p7-7" data-j="7">地名と通り</button></div><section role="tabpanel" id="p7-0" aria-labelledby="t7-0"><h3>京料理</h3><div class="tw"><table><thead>
+<tr>
+<th>料理</th>
+<th>生まれた場</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="料理">有職料理</td>
+<td data-h="生まれた場">公家の儀式。平安の大饗料理の流れ</td>
+</tr><tr>
+<td data-h="料理">本膳料理</td>
+<td data-h="生まれた場">武家のもてなし</td>
+</tr><tr>
+<td data-h="料理"><strong>精進料理</strong></td>
+<td data-h="生まれた場">禅宗などの寺院</td>
+</tr><tr>
+<td data-h="料理"><strong>懐石料理</strong></td>
+<td data-h="生まれた場">茶事で濃茶の前に出す軽い食事</td>
+</tr><tr>
+<td data-h="料理">会席料理</td>
+<td data-h="生まれた場">酒宴の席の料理</td>
+</tr><tr>
+<td data-h="料理"><strong>普茶料理</strong></td>
+<td data-h="生まれた場">黄檗宗の萬福寺。大皿を卓で囲む中国風の精進</td>
+</tr><tr>
+<td data-h="料理">おばんざい</td>
+<td data-h="生まれた場">町家の日々のおかず</td>
+</tr></tbody></table></div><ul>
+<li>「京料理」は<strong>2022年に国の登録無形文化財</strong>になりました。担い手は主人、料理人、女将・仲居の三者です（<a href="https://www.pref.kyoto.jp/bunsei/news/kyouryouri_20221031.html">京都府</a>）。</li>
+<li><strong>鯖寿司</strong>は若狭から鯖街道で運ばれた塩鯖を使います。</li>
+<li><strong>鱧</strong>は生命力が強く、夏の京都まで生きたまま運べました。祇園祭は「鱧祭」とも呼ばれます。</li>
+<li><strong>いもぼう</strong>はえびいもと棒鱈、<strong>にしんそば</strong>は身欠きにしんの料理です。</li>
+<li>正月の雑煮は白味噌仕立てに丸餅と頭芋を入れます。</li>
+</ul></section><section role="tabpanel" id="p7-1" aria-labelledby="t7-1"><h3>京漬物</h3><div class="tw"><table><thead>
+<tr>
+<th>漬物</th>
+<th>材料</th>
+<th>産地・時期</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="漬物"><strong>すぐき</strong></td>
+<td data-h="材料">すぐき菜</td>
+<td data-h="産地・時期">上賀茂。冬</td>
+</tr><tr>
+<td data-h="漬物"><strong>千枚漬</strong></td>
+<td data-h="材料">聖護院かぶ</td>
+<td data-h="産地・時期">冬</td>
+</tr><tr>
+<td data-h="漬物"><strong>しば漬</strong></td>
+<td data-h="材料">なすと赤しそ</td>
+<td data-h="産地・時期">大原。夏。建礼門院の伝承</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p7-2" aria-labelledby="t7-2"><h3>京野菜</h3><p>「京の伝統野菜」は<strong>明治以前</strong>に導入され、府内全域を対象とし、たけのこを含み、きのこ類とシダ類を除きます。絶滅した品目も含みます（<a href="https://www.pref.kyoto.jp/brand/brand1.html">京都府</a>）。</p><div class="tw"><table><thead>
+<tr>
+<th>野菜</th>
+<th>目印</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="野菜">賀茂なす</td>
+<td data-h="目印">大きな丸なす。田楽</td>
+</tr><tr>
+<td data-h="野菜">聖護院だいこん</td>
+<td data-h="目印">丸い大根。煮物</td>
+</tr><tr>
+<td data-h="野菜">聖護院かぶ</td>
+<td data-h="目印">日本最大級のかぶ。千枚漬</td>
+</tr><tr>
+<td data-h="野菜"><strong>鹿ケ谷かぼちゃ</strong></td>
+<td data-h="目印">ひょうたん形。安楽寺の供養</td>
+</tr><tr>
+<td data-h="野菜"><strong>堀川ごぼう</strong></td>
+<td data-h="目印">聚楽第の堀跡が起源と伝わる。中が空洞</td>
+</tr><tr>
+<td data-h="野菜"><strong>えびいも</strong></td>
+<td data-h="目印">反りと縞がある里芋。いもぼう</td>
+</tr><tr>
+<td data-h="野菜">九条ねぎ</td>
+<td data-h="目印">青ねぎの代表</td>
+</tr><tr>
+<td data-h="野菜">壬生菜</td>
+<td data-h="目印">水菜の変種。丸い葉</td>
+</tr><tr>
+<td data-h="野菜">伏見とうがらし</td>
+<td data-h="目印">細長く辛くない</td>
+</tr><tr>
+<td data-h="野菜">万願寺とうがらし</td>
+<td data-h="目印">舞鶴が発祥。大正末ごろから。「伝統野菜に準じるもの」</td>
+</tr><tr>
+<td data-h="野菜">くわい</td>
+<td data-h="目印">芽が出る縁起物。正月料理</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p7-3" aria-labelledby="t7-3"><h3>京菓子</h3><div class="tw"><table><thead>
+<tr>
+<th>菓子</th>
+<th>時期・場所</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="菓子"><strong>花びら餅</strong></td>
+<td data-h="時期・場所">正月。ごぼうと白味噌餡。裏千家の初釜</td>
+</tr><tr>
+<td data-h="菓子">うぐいす餅、椿餅</td>
+<td data-h="時期・場所">早春</td>
+</tr><tr>
+<td data-h="菓子">ちまき、柏餅</td>
+<td data-h="時期・場所">端午。川端道喜の粽</td>
+</tr><tr>
+<td data-h="菓子"><strong>水無月</strong></td>
+<td data-h="時期・場所">6月30日。外郎に小豆。氷に見立てた三角形</td>
+</tr><tr>
+<td data-h="菓子"><strong>亥の子餅</strong></td>
+<td data-h="時期・場所">11月の亥の日。炉開き</td>
+</tr><tr>
+<td data-h="菓子"><strong>あぶり餅</strong></td>
+<td data-h="時期・場所">今宮神社。きな粉と白味噌だれ</td>
+</tr><tr>
+<td data-h="菓子">長五郎餅</td>
+<td data-h="時期・場所">北野天満宮。秀吉が名づけたと伝わる</td>
+</tr><tr>
+<td data-h="菓子">みたらし団子</td>
+<td data-h="時期・場所">下鴨神社の御手洗池の泡が由来</td>
+</tr><tr>
+<td data-h="菓子">粟餅</td>
+<td data-h="時期・場所">北野天満宮前</td>
+</tr><tr>
+<td data-h="菓子">八ツ橋</td>
+<td data-h="時期・場所">八橋検校、または伊勢物語の八橋が由来とされる</td>
+</tr><tr>
+<td data-h="菓子">走井餅</td>
+<td data-h="時期・場所">石清水八幡宮の門前</td>
+</tr><tr>
+<td data-h="菓子">やきもち</td>
+<td data-h="時期・場所">上賀茂神社の門前</td>
+</tr><tr>
+<td data-h="菓子">すはま</td>
+<td data-h="時期・場所">きな粉と水飴。州浜の形</td>
+</tr><tr>
+<td data-h="菓子">幽霊子育飴</td>
+<td data-h="時期・場所">六道の辻の近く</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p7-4" aria-labelledby="t7-4"><h3>年中のならわし</h3><div class="tw"><table><thead>
+<tr>
+<th>時期</th>
+<th>ならわし</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="時期">元日</td>
+<td data-h="ならわし">大福茶。六波羅蜜寺の空也の故事</td>
+</tr><tr>
+<td data-h="時期">4月</td>
+<td data-h="ならわし"><strong>十三まいり</strong>。帰りに渡月橋を渡りきるまで振り返らない</td>
+</tr><tr>
+<td data-h="時期">6月30日</td>
+<td data-h="ならわし">茅の輪をくぐり、水無月を食べる</td>
+</tr><tr>
+<td data-h="時期">7月31日夜</td>
+<td data-h="ならわし">愛宕神社の千日詣。「火迺要慎」の札</td>
+</tr><tr>
+<td data-h="時期">8月下旬</td>
+<td data-h="ならわし"><strong>地蔵盆</strong>。町内の子どもの行事。数珠回し</td>
+</tr><tr>
+<td data-h="時期">12月13日</td>
+<td data-h="ならわし">事始め</td>
+</tr><tr>
+<td data-h="時期">冬至</td>
+<td data-h="ならわし">「ん」が2つ付くものを7品食べる（なんきん、にんじん、れんこん、ぎんなん、きんかん、かんてん、うんどん）</td>
+</tr><tr>
+<td data-h="時期">毎月</td>
+<td data-h="ならわし">1日は小豆ご飯とにしん昆布、8の付く日はあらめ、月末はおから</td>
+</tr></tbody></table></div><p><strong>五節句</strong>は人日（1月7日）、上巳（3月3日）、端午（5月5日）、七夕（7月7日）、重陽（9月9日）です。</p></section><section role="tabpanel" id="p7-5" aria-labelledby="t7-5"><h3>京ことば</h3><details class="grp" open><summary>はんなり 〜 おぶ<small>8項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>ことば</th>
+<th>意味</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="ことば">はんなり</td>
+<td data-h="意味">上品で明るく華やか</td>
+</tr><tr>
+<td data-h="ことば">まったり</td>
+<td data-h="意味">味がまろやかでこくがある</td>
+</tr><tr>
+<td data-h="ことば">いけず</td>
+<td data-h="意味">意地悪</td>
+</tr><tr>
+<td data-h="ことば">いちびり</td>
+<td data-h="意味">調子に乗る人</td>
+</tr><tr>
+<td data-h="ことば">おきばりやす</td>
+<td data-h="意味">がんばってください</td>
+</tr><tr>
+<td data-h="ことば">かんにん</td>
+<td data-h="意味">ごめんなさい</td>
+</tr><tr>
+<td data-h="ことば">ほっこり</td>
+<td data-h="意味">本来は、ほどよく疲れた様子やほっとした様子</td>
+</tr><tr>
+<td data-h="ことば">おぶ／おぶう</td>
+<td data-h="意味">お茶</td>
+</tr></tbody></table></div></details><details class="grp"><summary>ぶぶ漬け 〜 よろしおすなあ<small>7項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>ことば</th>
+<th>意味</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="ことば">ぶぶ漬け</td>
+<td data-h="意味">お茶漬け</td>
+</tr><tr>
+<td data-h="ことば">おくどさん</td>
+<td data-h="意味">かまど</td>
+</tr><tr>
+<td data-h="ことば">おせんどさん</td>
+<td data-h="意味">長々とお世話さま、お疲れさま</td>
+</tr><tr>
+<td data-h="ことば">しまつ</td>
+<td data-h="意味">無駄なく使い切ること</td>
+</tr><tr>
+<td data-h="ことば">はばかりさん</td>
+<td data-h="意味">ご苦労さま</td>
+</tr><tr>
+<td data-h="ことば">むしやしない</td>
+<td data-h="意味">軽い食事</td>
+</tr><tr>
+<td data-h="ことば">よろしおすなあ</td>
+<td data-h="意味">よいですね</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p7-6" aria-labelledby="t7-6"><h3>伝説</h3><div class="tw"><table><thead>
+<tr>
+<th>伝説</th>
+<th>場所</th>
+<th>人物</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="伝説">牛若丸と天狗</td>
+<td data-h="場所">鞍馬山の僧正ガ谷</td>
+<td data-h="人物">源義経</td>
+</tr><tr>
+<td data-h="伝説">牛若丸と弁慶</td>
+<td data-h="場所">五条大橋。当時の五条は今の松原通</td>
+<td data-h="人物">弁慶</td>
+</tr><tr>
+<td data-h="伝説">酒呑童子</td>
+<td data-h="場所">大江山</td>
+<td data-h="人物"><strong>源頼光</strong>と四天王</td>
+</tr><tr>
+<td data-h="伝説">土蜘蛛</td>
+<td data-h="場所">北野、船岡山など</td>
+<td data-h="人物">源頼光</td>
+</tr><tr>
+<td data-h="伝説">鵺退治</td>
+<td data-h="場所">二条公園の鵺池</td>
+<td data-h="人物"><strong>源頼政</strong></td>
+</tr><tr>
+<td data-h="伝説">鬼の腕を切る</td>
+<td data-h="場所">一条戻橋、羅城門</td>
+<td data-h="人物"><strong>渡辺綱</strong></td>
+</tr><tr>
+<td data-h="伝説">冥土通い</td>
+<td data-h="場所">六道珍皇寺</td>
+<td data-h="人物">小野篁</td>
+</tr><tr>
+<td data-h="伝説">百夜通い</td>
+<td data-h="場所">随心院、欣浄寺</td>
+<td data-h="人物">小野小町と深草少将</td>
+</tr><tr>
+<td data-h="伝説">丑の刻参り</td>
+<td data-h="場所">貴船神社</td>
+<td data-h="人物">橋姫</td>
+</tr><tr>
+<td data-h="伝説">浦島伝説</td>
+<td data-h="場所">伊根町の浦嶋神社</td>
+<td data-h="人物">浦島子</td>
+</tr><tr>
+<td data-h="伝説">羽衣伝説</td>
+<td data-h="場所">京丹後市峰山</td>
+<td data-h="人物">天女</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p7-7" aria-labelledby="t7-7"><h3>地名と通り</h3><ul>
+<li>住所は交差点を起点に、北へ行くと<strong>上ル</strong>、南へ行くと<strong>下ル</strong>、東は<strong>東入ル</strong>、西は<strong>西入ル</strong>と書きます。</li>
+<li>東西の通りは北から、丸太町、竹屋町、夷川、二条、押小路、御池、姉小路、三条、六角、蛸薬師、錦小路、四条、綾小路、仏光寺、高辻、松原、万寿寺、五条と並びます。</li>
+<li>南北の通りは東から、寺町、御幸町、麩屋町、富小路、柳馬場、堺町、高倉、間之町、東洞院、車屋町、烏丸、両替町、室町、衣棚、新町、釜座、西洞院、小川、油小路、醒ヶ井、堀川と並びます。</li>
+</ul><div class="tw"><table><thead>
+<tr>
+<th>地名</th>
+<th>読み</th>
+<th>地名</th>
+<th>読み</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="地名">太秦</td>
+<td data-h="読み">うずまさ</td>
+<td data-h="地名">帷子ノ辻</td>
+<td data-h="読み">かたびらのつじ</td>
+</tr><tr>
+<td data-h="地名">先斗町</td>
+<td data-h="読み">ぽんとちょう</td>
+<td data-h="地名">御陵</td>
+<td data-h="読み">みささぎ</td>
+</tr><tr>
+<td data-h="地名">化野</td>
+<td data-h="読み">あだしの</td>
+<td data-h="地名">天使突抜</td>
+<td data-h="読み">てんしつきぬけ</td>
+</tr><tr>
+<td data-h="地名">蹴上</td>
+<td data-h="読み">けあげ</td>
+<td data-h="地名">椥辻</td>
+<td data-h="読み">なぎつじ</td>
+</tr><tr>
+<td data-h="地名">車折</td>
+<td data-h="読み">くるまざき</td>
+<td data-h="地名">鹿ケ谷</td>
+<td data-h="読み">ししがたに</td>
+</tr><tr>
+<td data-h="地名">雲母坂</td>
+<td data-h="読み">きららざか</td>
+<td data-h="地名">壬生</td>
+<td data-h="読み">みぶ</td>
+</tr><tr>
+<td data-h="地名">西院</td>
+<td data-h="読み">さいいん</td>
+<td data-h="地名">烏丸</td>
+<td data-h="読み">からすま</td>
+</tr><tr>
+<td data-h="地名">一口（久御山町）</td>
+<td data-h="読み">いもあらい</td>
+<td data-h="地名">間人（京丹後市）</td>
+<td data-h="読み">たいざ</td>
+</tr><tr>
+<td data-h="地名">物集女（向日市）</td>
+<td data-h="読み">もずめ</td>
+<td data-h="地名">祝園（精華町）</td>
+<td data-h="読み">ほうその</td>
+</tr></tbody></table></div></section></article><article role="tabpanel" id="p8" aria-labelledby="t8"><h2>第6章 公園・文化施設</h2><div class="lead"><p>公園は「開設の経緯」、文化施設は「前身の建物と所蔵品」を結びつけて覚えます。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t8-0" aria-controls="p8-0" data-j="0">自然と公園</button><button role="tab" id="t8-1" aria-controls="p8-1" data-j="1">博物館・美術館</button><button role="tab" id="t8-2" aria-controls="p8-2" data-j="2">公共施設</button><button role="tab" id="t8-3" aria-controls="p8-3" data-j="3">景観政策</button></div><section role="tabpanel" id="p8-0" aria-labelledby="t8-0"><h3>自然と公園</h3><div class="tw"><table><thead>
+<tr>
+<th>名称</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="名称"><strong>京都御苑</strong></td>
+<td data-h="押さえる点">環境省が管理する国民公園。約65ha。公家屋敷の跡地を整備</td>
+</tr><tr>
+<td data-h="名称"><strong>円山公園</strong></td>
+<td data-h="押さえる点">1886年（明治19年）指定。<strong>京都市で最も古い公園</strong>。祇園枝垂桜。小川治兵衛が作庭（<a href="https://www.city.kyoto.lg.jp/kensetu/cmsfiles/contents/0000021/21773/higashiyama04.pdf">京都市</a>）</td>
+</tr><tr>
+<td data-h="名称">岡崎公園</td>
+<td data-h="押さえる点">第4回内国勧業博覧会の跡地。美術館・図書館・動物園が集まる</td>
+</tr><tr>
+<td data-h="名称">梅小路公園</td>
+<td data-h="押さえる点">1995年、平安建都1200年を記念して開園。朱雀の庭、水族館、鉄道博物館</td>
+</tr><tr>
+<td data-h="名称">宝が池公園</td>
+<td data-h="押さえる点">農業用のため池が起源。国際会館に隣接</td>
+</tr><tr>
+<td data-h="名称">嵐山公園</td>
+<td data-h="押さえる点">亀山・中之島・臨川寺の各地区。渡月橋</td>
+</tr><tr>
+<td data-h="名称"><strong>京都府立植物園</strong></td>
+<td data-h="押さえる点">1924年開園。日本最古の公立植物園</td>
+</tr><tr>
+<td data-h="名称">船岡山公園</td>
+<td data-h="押さえる点">玄武にあたる丘。応仁の乱の西軍の陣</td>
+</tr><tr>
+<td data-h="名称">淀川河川公園背割堤（八幡市）</td>
+<td data-h="押さえる点">桜並木。桂川・宇治川・木津川の三川合流の地</td>
+</tr><tr>
+<td data-h="名称">天橋立公園（宮津市）</td>
+<td data-h="押さえる点">日本三景。股のぞき。丹後天橋立大江山国定公園</td>
+</tr><tr>
+<td data-h="名称">京都丹波高原国定公園</td>
+<td data-h="押さえる点">2016年指定。芦生の森、美山</td>
+</tr><tr>
+<td data-h="名称">深泥池</td>
+<td data-h="押さえる点">氷河期からの生物群集が国の天然記念物</td>
+</tr></tbody></table></div><ul>
+<li>三山は東山・北山・西山です。「<strong>東山三十六峰</strong>」は比叡山から稲荷山までを指します。</li>
+<li><strong>愛宕山</strong>は標高924mで、火伏せの神の愛宕神社があります。京都市と府の最高峰は<strong>皆子山</strong>（約971m）です。</li>
+<li>桂川は上流から上桂川・大堰川・保津川と呼び名が変わります。</li>
+</ul></section><section role="tabpanel" id="p8-1" aria-labelledby="t8-1"><h3>博物館・美術館</h3><details class="grp" open><summary>京都国立博物館 〜 嵯峨嵐山文華館<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>施設</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="施設"><strong>京都国立博物館</strong></td>
+<td data-h="押さえる点">1897年、帝国京都博物館として開館。明治古都館と平成知新館</td>
+</tr><tr>
+<td data-h="施設">京都国立近代美術館</td>
+<td data-h="押さえる点">岡崎。近代の京都画壇と工芸</td>
+</tr><tr>
+<td data-h="施設"><strong>京都市京セラ美術館</strong></td>
+<td data-h="押さえる点">1933年、大礼記念京都美術館として開館。現存する日本最古の公立美術館建築</td>
+</tr><tr>
+<td data-h="施設">京都文化博物館</td>
+<td data-h="押さえる点">三条高倉。別館は旧日本銀行京都支店</td>
+</tr><tr>
+<td data-h="施設"><strong>京都国際マンガミュージアム</strong></td>
+<td data-h="押さえる点">旧龍池小学校の校舎を活用。2006年開館</td>
+</tr><tr>
+<td data-h="施設"><strong>京都鉄道博物館</strong></td>
+<td data-h="押さえる点">2016年開館。梅小路機関車庫（扇形車庫）は重要文化財</td>
+</tr><tr>
+<td data-h="施設">細見美術館</td>
+<td data-h="押さえる点">岡崎。琳派と若冲</td>
+</tr><tr>
+<td data-h="施設">福田美術館</td>
+<td data-h="押さえる点">嵐山。2019年開館</td>
+</tr><tr>
+<td data-h="施設">嵯峨嵐山文華館</td>
+<td data-h="押さえる点">嵐山。百人一首</td>
+</tr></tbody></table></div></details><details class="grp"><summary>泉屋博古館 〜 アサヒグループ大山崎山荘美術館<small>9項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>施設</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="施設">泉屋博古館</td>
+<td data-h="押さえる点">鹿ケ谷。住友家の中国青銅器</td>
+</tr><tr>
+<td data-h="施設">樂美術館</td>
+<td data-h="押さえる点">樂焼</td>
+</tr><tr>
+<td data-h="施設">河井寬次郎記念館</td>
+<td data-h="押さえる点">五条坂。民藝の陶工の自邸と窯</td>
+</tr><tr>
+<td data-h="施設">京都市学校歴史博物館</td>
+<td data-h="押さえる点">旧開智小学校。番組小学校の資料</td>
+</tr><tr>
+<td data-h="施設">京都府立京都学・歴彩館</td>
+<td data-h="押さえる点"><strong>東寺百合文書</strong>（国宝、ユネスコ「世界の記憶」）</td>
+</tr><tr>
+<td data-h="施設">龍谷ミュージアム</td>
+<td data-h="押さえる点">西本願寺前。仏教総合博物館</td>
+</tr><tr>
+<td data-h="施設">幕末維新ミュージアム 霊山歴史館</td>
+<td data-h="押さえる点">幕末維新の専門館</td>
+</tr><tr>
+<td data-h="施設">宇治市源氏物語ミュージアム</td>
+<td data-h="押さえる点">宇治十帖</td>
+</tr><tr>
+<td data-h="施設">アサヒグループ大山崎山荘美術館</td>
+<td data-h="押さえる点">加賀正太郎の山荘。安藤忠雄の新館</td>
+</tr></tbody></table></div></details></section><section role="tabpanel" id="p8-2" aria-labelledby="t8-2"><h3>公共施設</h3><div class="tw"><table><thead>
+<tr>
+<th>施設</th>
+<th>押さえる点</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="施設">ロームシアター京都</td>
+<td data-h="押さえる点">前川國男の京都会館を改修し、2016年に開館</td>
+</tr><tr>
+<td data-h="施設">京都コンサートホール</td>
+<td data-h="押さえる点">京都市交響楽団の拠点。北山</td>
+</tr><tr>
+<td data-h="施設">国立京都国際会館</td>
+<td data-h="押さえる点">1966年開館。日本初の国立の国際会議場。COP3の会場</td>
+</tr><tr>
+<td data-h="施設">京都市動物園</td>
+<td data-h="押さえる点">1903年開園。上野に次いで日本で2番目</td>
+</tr><tr>
+<td data-h="施設">京都伝統産業ミュージアム</td>
+<td data-h="押さえる点">みやこめっせ地下1階。74品目を紹介</td>
+</tr><tr>
+<td data-h="施設">京都迎賓館</td>
+<td data-h="押さえる点">京都御苑内。2005年開館。伝統技能の活用</td>
+</tr><tr>
+<td data-h="施設">関西日仏学館</td>
+<td data-h="押さえる点">1927年創設。2012年から一時アンスティチュ・フランセ関西と称した</td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p8-3" aria-labelledby="t8-3"><h3>景観政策</h3><ul>
+<li><strong>古都保存法</strong>（1966年）は歴史的風土を守る法律です。双ヶ岡の開発問題などがきっかけになりました。</li>
+<li>京都市は1972年に市街地景観条例を定めました。</li>
+<li><strong>新景観政策</strong>（2007年）は、建物の高さ規制の強化、眺望景観の保全、屋上広告物の禁止などを含みます。</li>
+</ul></section></article><article role="tabpanel" id="p9" aria-labelledby="t9"><h2>混同しやすい組み合わせ</h2><div class="lead"><p>四者択一の誤答は、よく似た相手から作られます。違いを一言で言えるようにします。</p><details class="grp" open><summary>現存最古の神社建築 〜 三船祭<small>12項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>まぎらわしい組</th>
+<th>見分け方</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="まぎらわしい組">現存最古の神社建築／府内最古の木造建築／洛中最古の木造建築</td>
+<td data-h="見分け方">宇治上神社本殿／醍醐寺五重塔／大報恩寺本堂</td>
+</tr><tr>
+<td data-h="まぎらわしい組">現存最古の禅寺三門／最古の法堂</td>
+<td data-h="見分け方">東福寺／相国寺</td>
+</tr><tr>
+<td data-h="まぎらわしい組">三門の「金毛閣」／五右衛門の「絶景」</td>
+<td data-h="見分け方">大徳寺／南禅寺</td>
+</tr><tr>
+<td data-h="まぎらわしい組">流造／祇園造／八幡造</td>
+<td data-h="見分け方">上賀茂・下鴨／八坂／石清水</td>
+</tr><tr>
+<td data-h="まぎらわしい組">風神雷神図の宗達／楓図の等伯／雲龍図の探幽</td>
+<td data-h="見分け方">建仁寺／智積院／妙心寺</td>
+</tr><tr>
+<td data-h="まぎらわしい組">瓢鮎図／鳥獣人物戯画</td>
+<td data-h="見分け方">退蔵院／高山寺</td>
+</tr><tr>
+<td data-h="まぎらわしい組">三尊の国宝阿弥陀／九体阿弥陀／みかえり阿弥陀</td>
+<td data-h="見分け方">三千院／浄瑠璃寺／永観堂</td>
+</tr><tr>
+<td data-h="まぎらわしい組">建礼門院／小野小町／北政所</td>
+<td data-h="見分け方">寂光院／随心院／高台寺</td>
+</tr><tr>
+<td data-h="まぎらわしい組">小野篁／小野小町</td>
+<td data-h="見分け方">六道珍皇寺／随心院</td>
+</tr><tr>
+<td data-h="まぎらわしい組">7月の「水まつり」／「御手洗祭」</td>
+<td data-h="見分け方">貴船神社／下鴨神社</td>
+</tr><tr>
+<td data-h="まぎらわしい組">梅花祭／桜花祭／萩まつり</td>
+<td data-h="見分け方">北野天満宮／平野神社／梨木神社</td>
+</tr><tr>
+<td data-h="まぎらわしい組">三船祭／曲水の宴／斎宮行列</td>
+<td data-h="見分け方">車折神社／城南宮／野宮神社</td>
+</tr></tbody></table></div></details><details class="grp"><summary>5月5日の競馬 〜 右京<small>11項目</small></summary><div class="tw"><table><thead>
+<tr>
+<th>まぎらわしい組</th>
+<th>見分け方</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="まぎらわしい組">5月5日の競馬／駈馬、5月3日の流鏑馬</td>
+<td data-h="見分け方">上賀茂神社／藤森神社、下鴨神社</td>
+</tr><tr>
+<td data-h="まぎらわしい組">10月22日の昼／夜</td>
+<td data-h="見分け方">時代祭／鞍馬の火祭</td>
+</tr><tr>
+<td data-h="まぎらわしい組">前祭の最後尾／後祭の最後尾</td>
+<td data-h="見分け方">船鉾（出陣）／大船鉾（凱旋）</td>
+</tr><tr>
+<td data-h="まぎらわしい組">不審菴／今日庵／官休庵</td>
+<td data-h="見分け方">表／裏／武者小路</td>
+</tr><tr>
+<td data-h="まぎらわしい組">都をどり／京おどり／鴨川をどり</td>
+<td data-h="見分け方">祇園甲部／宮川町／先斗町</td>
+</tr><tr>
+<td data-h="まぎらわしい組">蜘蛛と酒呑童子の頼光／鵺の頼政</td>
+<td data-h="見分け方">名の一字違いに注意</td>
+</tr><tr>
+<td data-h="まぎらわしい組">明治古都館／平成知新館</td>
+<td data-h="見分け方">片山東熊／谷口吉生</td>
+</tr><tr>
+<td data-h="まぎらわしい組">京都府庁旧本館／京都文化博物館別館</td>
+<td data-h="見分け方">松室重光／辰野金吾・長野宇平治</td>
+</tr><tr>
+<td data-h="まぎらわしい組">植治／三玲</td>
+<td data-h="見分け方">無鄰菴・平安神宮／東福寺・松尾大社</td>
+</tr><tr>
+<td data-h="まぎらわしい組">第一疏水の技師／三大事業の市長</td>
+<td data-h="見分け方">田辺朔郎／西郷菊次郎</td>
+</tr><tr>
+<td data-h="まぎらわしい組">右京／左京</td>
+<td data-h="見分け方">天皇から見た左右。地図では東が左京</td>
+</tr></tbody></table></div></details></div></article><article role="tabpanel" id="p10" aria-labelledby="t10"><h2>確認問題</h2><div class="lead"><p>本テキストから作った40問です（過去問ではありません）。問いを開くと答えが出ます。28問以上で合格基準の70%にあたります。</p></div><div class="score"><span id="score"></span><div class="bar"><i id="bar"></i><em></em></div><button id="qopen">答えをすべて開く</button><button id="qreset">記録を消す</button></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t10-0" aria-controls="p10-0" data-j="0">歴史・史跡</button><button role="tab" id="t10-1" aria-controls="p10-1" data-j="1">神社・寺院</button><button role="tab" id="t10-2" aria-controls="p10-2" data-j="2">建築・庭園・美術</button><button role="tab" id="t10-3" aria-controls="p10-3" data-j="3">芸術・文化</button><button role="tab" id="t10-4" aria-controls="p10-4" data-j="4">生活・行事</button><button role="tab" id="t10-5" aria-controls="p10-5" data-j="5">公園・文化施設</button></div><section role="tabpanel" id="p10-0" aria-labelledby="t10-0"><h3>歴史・史跡</h3><div class="q"><details><summary><b>問1</b><span>平安京の四神で、北の玄武にあてられる山は？</span></summary><p class="a">船岡山</p></details><label><input type="checkbox" data-q="1">言えた</label></div><div class="q"><details><summary><b>問2</b><span>長岡京の造営責任者で、785年に暗殺されたのは？</span></summary><p class="a">藤原種継</p></details><label><input type="checkbox" data-q="2">言えた</label></div><div class="q"><details><summary><b>問3</b><span>応仁の乱で西軍を率いたのは？</span></summary><p class="a">山名宗全</p></details><label><input type="checkbox" data-q="3">言えた</label></div><div class="q"><details><summary><b>問4</b><span>秀吉が1591年に洛中を囲んで築いた土塁は？</span></summary><p class="a">御土居</p></details><label><input type="checkbox" data-q="4">言えた</label></div><div class="q"><details><summary><b>問5</b><span>高瀬川を開いた豪商は？</span></summary><p class="a">角倉了以（子の素庵とともに）</p></details><label><input type="checkbox" data-q="5">言えた</label></div><div class="q"><details><summary><b>問6</b><span>京都守護職の松平容保が本陣を置いた寺は？</span></summary><p class="a">金戒光明寺</p></details><label><input type="checkbox" data-q="6">言えた</label></div><div class="q"><details><summary><b>問7</b><span>琵琶湖疏水を計画した知事と、設計した技師は？</span></summary><p class="a">北垣国道と田辺朔郎</p></details><label><input type="checkbox" data-q="7">言えた</label></div><div class="q"><details><summary><b>問8</b><span>修学院離宮を造営した上皇は？</span></summary><p class="a">後水尾上皇</p></details><label><input type="checkbox" data-q="8">言えた</label></div></section><section role="tabpanel" id="p10-1" aria-labelledby="t10-1"><h3>神社・寺院</h3><div class="q"><details><summary><b>問9</b><span>現存最古の神社建築は？</span></summary><p class="a">宇治上神社本殿</p></details><label><input type="checkbox" data-q="9">言えた</label></div><div class="q"><details><summary><b>問10</b><span>八坂神社本殿の建築様式は？</span></summary><p class="a">祇園造</p></details><label><input type="checkbox" data-q="10">言えた</label></div><div class="q"><details><summary><b>問11</b><span>絵馬発祥の地とされる、水の神の神社は？</span></summary><p class="a">貴船神社</p></details><label><input type="checkbox" data-q="11">言えた</label></div><div class="q"><details><summary><b>問12</b><span>狛犬の代わりに狛猪がある神社と、その祭神は？</span></summary><p class="a">護王神社、和気清麻呂</p></details><label><input type="checkbox" data-q="12">言えた</label></div><div class="q"><details><summary><b>問13</b><span>京都五山の第一位と、別格の寺は？</span></summary><p class="a">天龍寺、別格は南禅寺</p></details><label><input type="checkbox" data-q="13">言えた</label></div><div class="q"><details><summary><b>問14</b><span>世界遺産「古都京都の文化財」のうち滋賀県にあるものは？</span></summary><p class="a">延暦寺（大津市）</p></details><label><input type="checkbox" data-q="14">言えた</label></div><div class="q"><details><summary><b>問15</b><span>鳥獣人物戯画を伝え、明恵が再興した寺は？</span></summary><p class="a">高山寺</p></details><label><input type="checkbox" data-q="15">言えた</label></div><div class="q"><details><summary><b>問16</b><span>千利休の木像が置かれた大徳寺の三門の名は？</span></summary><p class="a">金毛閣</p></details><label><input type="checkbox" data-q="16">言えた</label></div><div class="q"><details><summary><b>問17</b><span>「御寺」と呼ばれる皇室の菩提所は？</span></summary><p class="a">泉涌寺</p></details><label><input type="checkbox" data-q="17">言えた</label></div><div class="q"><details><summary><b>問18</b><span>三十三間堂の中尊、千手観音坐像の作者は？</span></summary><p class="a">湛慶</p></details><label><input type="checkbox" data-q="18">言えた</label></div></section><section role="tabpanel" id="p10-2" aria-labelledby="t10-2"><h3>建築・庭園・美術</h3><div class="q"><details><summary><b>問19</b><span>京町家の中二階にある、塗り込めの格子窓は？</span></summary><p class="a">虫籠窓</p></details><label><input type="checkbox" data-q="19">言えた</label></div><div class="q"><details><summary><b>問20</b><span>利休作と伝わる国宝の茶室と、所在する寺は？</span></summary><p class="a">待庵、妙喜庵（大山崎町）</p></details><label><input type="checkbox" data-q="20">言えた</label></div><div class="q"><details><summary><b>問21</b><span>東福寺本坊庭園を昭和につくった作庭家は？</span></summary><p class="a">重森三玲</p></details><label><input type="checkbox" data-q="21">言えた</label></div><div class="q"><details><summary><b>問22</b><span>無鄰菴の庭をつくった庭師と、施主は？</span></summary><p class="a">七代目小川治兵衛（植治）、山縣有朋</p></details><label><input type="checkbox" data-q="22">言えた</label></div><div class="q"><details><summary><b>問23</b><span>京都国立博物館の明治古都館を設計したのは？</span></summary><p class="a">片山東熊</p></details><label><input type="checkbox" data-q="23">言えた</label></div><div class="q"><details><summary><b>問24</b><span>錦小路の青物問屋に生まれ、動植綵絵を描いた絵師は？</span></summary><p class="a">伊藤若冲</p></details><label><input type="checkbox" data-q="24">言えた</label></div></section><section role="tabpanel" id="p10-3" aria-labelledby="t10-3"><h3>芸術・文化</h3><div class="q"><details><summary><b>問25</b><span>今日庵を代表的な茶室とする千家は？</span></summary><p class="a">裏千家</p></details><label><input type="checkbox" data-q="25">言えた</label></div><div class="q"><details><summary><b>問26</b><span>千家十職で釜師を務める家は？</span></summary><p class="a">大西清右衛門</p></details><label><input type="checkbox" data-q="26">言えた</label></div><div class="q"><details><summary><b>問27</b><span>京都に宗家がある能のシテ方の流派は？</span></summary><p class="a">金剛流</p></details><label><input type="checkbox" data-q="27">言えた</label></div><div class="q"><details><summary><b>問28</b><span>五花街で唯一、秋に「をどり」を開くのは？</span></summary><p class="a">祇園東（祇園をどり）</p></details><label><input type="checkbox" data-q="28">言えた</label></div><div class="q"><details><summary><b>問29</b><span>千鳥を紋章とする花街は？</span></summary><p class="a">先斗町</p></details><label><input type="checkbox" data-q="29">言えた</label></div><div class="q"><details><summary><b>問30</b><span>西陣織の「西陣」の由来は？</span></summary><p class="a">応仁の乱で西軍が陣を置いたこと</p></details><label><input type="checkbox" data-q="30">言えた</label></div></section><section role="tabpanel" id="p10-4" aria-labelledby="t10-4"><h3>生活・行事</h3><div class="q"><details><summary><b>問31</b><span>葵祭の行列の主役で、一般女性から選ばれるのは？</span></summary><p class="a">斎王代</p></details><label><input type="checkbox" data-q="31">言えた</label></div><div class="q"><details><summary><b>問32</b><span>祇園祭の後祭で先頭を行く山は？</span></summary><p class="a">橋弁慶山</p></details><label><input type="checkbox" data-q="32">言えた</label></div><div class="q"><details><summary><b>問33</b><span>五山送り火で3番目に点火されるのは？</span></summary><p class="a">船形（20時10分）</p></details><label><input type="checkbox" data-q="33">言えた</label></div><div class="q"><details><summary><b>問34</b><span>時代祭の行列の先頭は？</span></summary><p class="a">維新勤王隊列</p></details><label><input type="checkbox" data-q="34">言えた</label></div><div class="q"><details><summary><b>問35</b><span>6月30日に食べる、小豆をのせた三角の菓子は？</span></summary><p class="a">水無月</p></details><label><input type="checkbox" data-q="35">言えた</label></div><div class="q"><details><summary><b>問36</b><span>千枚漬の材料になる京野菜は？</span></summary><p class="a">聖護院かぶ</p></details><label><input type="checkbox" data-q="36">言えた</label></div><div class="q"><details><summary><b>問37</b><span>「天使突抜」「一口」「化野」の読みは？</span></summary><p class="a">てんしつきぬけ、いもあらい、あだしの</p></details><label><input type="checkbox" data-q="37">言えた</label></div></section><section role="tabpanel" id="p10-5" aria-labelledby="t10-5"><h3>公園・文化施設</h3><div class="q"><details><summary><b>問38</b><span>京都市で最も古い公園は？</span></summary><p class="a">円山公園</p></details><label><input type="checkbox" data-q="38">言えた</label></div><div class="q"><details><summary><b>問39</b><span>京都国際マンガミュージアムは、もと何の建物？</span></summary><p class="a">龍池小学校</p></details><label><input type="checkbox" data-q="39">言えた</label></div><div class="q"><details><summary><b>問40</b><span>東寺百合文書を所蔵する府の施設は？</span></summary><p class="a">京都府立京都学・歴彩館</p></details><label><input type="checkbox" data-q="40">言えた</label></div></section></article><article role="tabpanel" id="p11" aria-labelledby="t11"><h2>学習計画</h2><div class="lead"><p><strong>2027年7月に3級、12月に2級</strong>を受けます。前半は本テキストで全範囲を一巡し、後半は公式テキストで細部を足します。試験日は7月11日と12月12日を見込んでいます（第2日曜の原則による。正式発表で確認）。</p></div><div class="sub" role="tablist" aria-label="節"><button role="tab" id="t11-0" aria-controls="p11-0" data-j="0">3級まで（1月〜7月）</button><button role="tab" id="t11-1" aria-controls="p11-1" data-j="1">2級まで（7月〜12月）</button><button role="tab" id="t11-2" aria-controls="p11-2" data-j="2">やることリスト</button></div><section role="tabpanel" id="p11-0" aria-labelledby="t11-0"><h3>3級まで（1月〜7月）</h3><div class="tw"><table><thead>
+<tr>
+<th>期間</th>
+<th>範囲</th>
+<th>次へ進む目安</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="期間">1/4〜1/24</td>
+<td data-h="範囲">第1章 歴史・史跡</td>
+<td data-h="次へ進む目安">年表の太字を年順に言える</td>
+</tr><tr>
+<td data-h="期間">1/25〜2/7</td>
+<td data-h="範囲">第2章 神社</td>
+<td data-h="次へ進む目安">最重要の10社の祭神と祭を言える</td>
+</tr><tr>
+<td data-h="期間">2/8〜2/28</td>
+<td data-h="範囲">第2章 寺院</td>
+<td data-h="次へ進む目安">世界遺産17か所と五山を順に言える</td>
+</tr><tr>
+<td data-h="期間">3/1〜3/21</td>
+<td data-h="範囲">第3章 建築・庭園・美術</td>
+<td data-h="次へ進む目安">作者から所蔵先を言える</td>
+</tr><tr>
+<td data-h="期間">3/22〜4/11</td>
+<td data-h="範囲">第4章 芸術・文化</td>
+<td data-h="次へ進む目安">三千家、千家十職、五花街を表なしで書ける</td>
+</tr><tr>
+<td data-h="期間">4/12〜5/9</td>
+<td data-h="範囲">第5章 生活・行事</td>
+<td data-h="次へ進む目安">三大祭と送り火の日付・順番を言える</td>
+</tr><tr>
+<td data-h="期間">5/10〜5/16</td>
+<td data-h="範囲">第6章と混同表</td>
+<td data-h="次へ進む目安">確認問題で32問（80%）以上</td>
+</tr><tr>
+<td data-h="期間">5/17〜6/13</td>
+<td data-h="範囲">3級の過去問を3回分</td>
+<td data-h="次へ進む目安">3回目で80%以上</td>
+</tr><tr>
+<td data-h="期間">6/14〜7/10</td>
+<td data-h="範囲">間違えた問題と公開テーマ</td>
+<td data-h="次へ進む目安">間違いをすべて解き直した</td>
+</tr><tr>
+<td data-h="期間"><strong>7/11</strong></td>
+<td data-h="範囲"><strong>3級 受験</strong></td>
+<td data-h="次へ進む目安"></td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p11-1" aria-labelledby="t11-1"><h3>2級まで（7月〜12月）</h3><p>2級は公式テキスト以外からも最大30%出ます。公式テキストを確実に取り、残りは過去問の解説で補います。</p><div class="tw"><table><thead>
+<tr>
+<th>期間</th>
+<th>範囲</th>
+<th>次へ進む目安</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="期間">7/12〜7/25</td>
+<td data-h="範囲">3級の振り返り</td>
+<td data-h="次へ進む目安">弱い章を2つに絞った</td>
+</tr><tr>
+<td data-h="期間">7/26〜8/29</td>
+<td data-h="範囲">公式テキストの歴史・神社・寺院、本テキスト第1・2章の「深掘り」</td>
+<td data-h="次へ進む目安">「続けて覚える神社」「その他の主要寺院」まで言える</td>
+</tr><tr>
+<td data-h="期間">8/30〜9/26</td>
+<td data-h="範囲">公式テキストの建築・庭園・美術・芸術・文化、第3章の「深掘り」</td>
+<td data-h="次へ進む目安">近代建築の設計者と絵師の所蔵先を言える</td>
+</tr><tr>
+<td data-h="期間">9/27〜10/17</td>
+<td data-h="範囲">公式テキストの生活・行事・公園・施設</td>
+<td data-h="次へ進む目安">年中行事を月ごとに言える</td>
+</tr><tr>
+<td data-h="期間">10/18〜11/21</td>
+<td data-h="範囲">2級の過去問を4回分</td>
+<td data-h="次へ進む目安">4回目で80%以上</td>
+</tr><tr>
+<td data-h="期間">11/22〜12/11</td>
+<td data-h="範囲">間違えた問題、混同表、公開テーマ</td>
+<td data-h="次へ進む目安">間違いをすべて解き直した</td>
+</tr><tr>
+<td data-h="期間"><strong>12/12</strong></td>
+<td data-h="範囲"><strong>2級 受験</strong></td>
+<td data-h="次へ進む目安"></td>
+</tr></tbody></table></div></section><section role="tabpanel" id="p11-2" aria-labelledby="t11-2"><h3>やることリスト</h3><p>申込期間は2026年度の例です。2027年度の期間は、発表後に確かめてください。</p><ul class="todo"><li><label><input type="checkbox" data-t="0">1月：公式テキスト（新版増補、淡交社）を用意する</label></li><li><label><input type="checkbox" data-t="1">4月：3級の要項と公開テーマを確認する</label></li><li><label><input type="checkbox" data-t="2">5月：3級に申し込む（2026年度は5月1日〜6月1日）</label></li><li><label><input type="checkbox" data-t="3">5月：『京都検定 問題と解説』（京都新聞出版センター）の最新版を用意する</label></li><li><label><input type="checkbox" data-t="4">8月：2級の要項と公開テーマを確認し、申し込む（2026年度は8月17日〜10月19日）</label></li><li><label><input type="checkbox" data-t="5">10月：2級の過去問を4回分そろえる</label></li></ul></section></article><article role="tabpanel" id="p12" aria-labelledby="t12"><h2>出典と確からしさ</h2><div class="lead"><p>次の項目は、2026年12月30日に公的機関などの公開情報で確かめました。</p><ul>
+<li>試験の形式・日程・受験料</li>
+<li>世界遺産17か所、琵琶湖疏水の国宝指定、醍醐寺と東寺の五重塔</li>
+<li>重要伝統的建造物群保存地区、伝統産業の品目数</li>
+<li>祇園祭の巡行、五山送り火、時代祭、五花街の公演</li>
+<li>京野菜の定義、京料理の登録、円山公園と京都御苑</li>
+</ul><p><strong>そのほかの年代、人物、作品、行事日は一般的な知識に基づき、個別の照合はしていません。</strong> 公式テキストと食い違うときは、公式テキストの記述を優先してください。</p><div class="tw"><table><thead>
+<tr>
+<th>主題</th>
+<th>出典</th>
+</tr>
+</thead><tbody><tr>
+<td data-h="主題">試験</td>
+<td data-h="出典"><a href="https://kyodonewsprwire.jp/prwfile/release/M102219/202408084767/_prw_PA2fl_w23xQQ83.pdf">第25回実施要項</a>、<a href="https://ja.kyoto.travel/event/single.php?event_id=10772">第29回案内</a></td>
+</tr><tr>
+<td data-h="主題">世界遺産</td>
+<td data-h="出典"><a href="https://online.bunka.go.jp/special_content/hlink3">文化庁</a></td>
+</tr><tr>
+<td data-h="主題">琵琶湖疏水</td>
+<td data-h="出典"><a href="https://www.city.kyoto.lg.jp/suido/cmsfiles/contents/0000344/344878/biwaososui_seishikishitei_20250827.pdf">京都市</a></td>
+</tr><tr>
+<td data-h="主題">五重塔</td>
+<td data-h="出典"><a href="https://www.mlit.go.jp/tagengo-db/R1-00324.html">醍醐寺</a>、<a href="https://www.mlit.go.jp/tagengo-db/common/001553332.pdf">東寺</a></td>
+</tr><tr>
+<td data-h="主題">祇園祭・送り火・時代祭</td>
+<td data-h="出典"><a href="https://ja.kyoto.travel/event/major/gion/">祇園祭</a>、<a href="https://ja.kyoto.travel/event/major/okuribi/">送り火</a>、<a href="https://ja.kyoto.travel/event/major/jidai/understand.php">時代祭</a></td>
+</tr><tr>
+<td data-h="主題">花街</td>
+<td data-h="出典"><a href="https://ja.kyoto.travel/event/season/april/">春のをどり</a>、<a href="https://ja.kyoto.travel/event/single.php?event_id=2223">祇園をどり</a></td>
+</tr><tr>
+<td data-h="主題">伝統産業</td>
+<td data-h="出典"><a href="https://www.city.kyoto.lg.jp/sankan/cmsfiles/contents/0000359/359626/itiran.pdf">京都市一覧</a></td>
+</tr><tr>
+<td data-h="主題">食</td>
+<td data-h="出典"><a href="https://www.pref.kyoto.jp/brand/brand1.html">京の伝統野菜</a>、<a href="https://www.pref.kyoto.jp/bunsei/news/kyouryouri_20221031.html">京料理</a></td>
+</tr></tbody></table></div></div></article></main><script>
+const $=(s,r=document)=>r.querySelector(s),A=(s,r=document)=>[...r.querySelectorAll(s)],R=document.documentElement;
+let mem={};try{mem=JSON.parse(localStorage.kyoto||'{}')}catch(e){}
+const save=()=>{try{localStorage.kyoto=JSON.stringify(mem)}catch(e){}};
+R.classList.add('js');
+const sel=(bs,ps,b)=>{bs.forEach(x=>{const y=x===b;x.setAttribute('aria-selected',y);x.tabIndex=y?0:-1});ps.forEach(p=>p.classList.toggle('on',p.id===b.getAttribute('aria-controls')))};
+const M=A('.main button'),P=A('article');
+function go(i,j,top){const y0=scrollY;sel(M,P,M[i]);const nv=$('.main .wrap');nv.scrollLeft=M[i].offsetLeft-nv.offsetLeft-60;
+ const s=A('.sub button',P[i]);if(s.length){if(j==null)j=+(P[i].dataset.j||0);P[i].dataset.j=j;sel(s,A('section',P[i]),s[j])}
+ mem.i=i;mem.j=j;save();if(top){const n=$('.sitenav'),y=$('main').offsetTop-n.offsetHeight-(parseFloat(getComputedStyle(n).top)||0);if(y0>y)scrollTo(0,y)}}
+M.forEach((b,i)=>b.onclick=()=>go(i,null,1));
+P.forEach((p,i)=>A('.sub button',p).forEach((b,j)=>b.onclick=()=>go(i,j)));
+A('[role=tablist]').forEach(l=>l.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;const b=A('button',l),n=b[(b.indexOf(document.activeElement)+d+b.length)%b.length];n.click();n.focus();e.preventDefault()});
+go(P[mem.i]?mem.i:0,mem.j);
+$('#mask').onclick=e=>{const on=R.classList.toggle('masked');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'暗記モード：入':'暗記モード';A('td.show').forEach(t=>t.classList.remove('show'))};
+document.addEventListener('click',e=>{const t=e.target.closest('td');if(t&&R.classList.contains('masked')&&t.cellIndex)t.classList.toggle('show');if(!e.target.closest('.tools'))$('#hits').innerHTML=''});
+let all=0;$('#all').onclick=e=>{all=!all;const a=$('article.on'),s=$('section.on',a)||a;A('details',s).forEach(d=>d.open=all)};
+mem.q=mem.q||{};mem.t=mem.t||{};
+const sc=()=>{const n=A('[data-q]:checked').length;$('#score').textContent=`言えた ${n} / 40問`+(n>=32?'（80%の目標に到達）':n>=28?'（合格基準の70%に到達）':'');$('#bar').style.width=n/.4+'%'};
+A('[data-q]').forEach(c=>{c.checked=!!mem.q[c.dataset.q];c.onchange=()=>{mem.q[c.dataset.q]=c.checked;save();sc()}});
+A('[data-t]').forEach(c=>{c.checked=!!mem.t[c.dataset.t];c.onchange=()=>{mem.t[c.dataset.t]=c.checked;save()}});sc();
+let qo=0;$('#qopen').onclick=e=>{qo=!qo;A('.q details').forEach(d=>d.open=qo);e.target.textContent=qo?'答えをすべて閉じる':'答えをすべて開く'};
+$('#qreset').onclick=()=>{mem.q={};save();A('[data-q]').forEach(c=>c.checked=false);sc()};
+const idx=[];P.forEach((p,i)=>A('tbody tr,li,.q details,.deep,p',p).forEach(el=>{if(el.closest('.deep')&&!el.matches('.deep')||el.matches('.a'))return;const s=el.closest('section');idx.push({el,i,j:s?+s.id.split('-')[1]:null,t:(el.matches('tr')?A('td',el).map(x=>x.textContent).join('　'):el.textContent).trim()})}));
+$('#s').oninput=e=>{const v=e.target.value.trim(),h=$('#hits');h.innerHTML='';if(!v)return;const r=idx.filter(x=>x.t.includes(v));
+ if(!r.length){h.innerHTML='<p>見つかりません</p>';return}
+ r.slice(0,40).forEach(x=>{const b=document.createElement('button'),k=document.createElement('small');k.textContent=M[x.i].textContent+(x.j!=null?' › '+A('.sub button',P[x.i])[x.j].textContent:'');b.textContent=x.t.slice(0,70);b.append(k);b.onclick=()=>{h.innerHTML='';go(x.i,x.j);const d=x.el.closest('details');if(d&&!d.closest('.q'))d.open=true;x.el.scrollIntoView({block:'center'});x.el.animate([{background:'#e8b84d88'},{background:'transparent'}],1800)};h.append(b)})};
+addEventListener('beforeprint',()=>A('details').forEach(d=>d.open=true));
+</script><script id="t5kyoto-js">
+(()=>{const nav=document.querySelector('.sitenav'),c=[...document.querySelectorAll('#chips a')],t=[...document.querySelectorAll('.main button')];
+const go=()=>c.forEach((a,i)=>{const on=t[i].getAttribute('aria-selected')==='true';if(on!==a.hasAttribute('aria-current'))a.toggleAttribute('aria-current',on)});
+nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p"]');if(!a)return;e.preventDefault();t[+a.hash.slice(2)].click()});
+new MutationObserver(go).observe(t[0].parentNode,{subtree:true,attributes:true,attributeFilter:['aria-selected']});go();
+const m=/^#p(\d+)(?:-(\d+))?$/.exec(location.hash);if(m&&t[m[1]]){t[m[1]].click();if(m[2])document.getElementById('t'+m[1]+'-'+m[2])?.click()}})();
+</script>
+<script id="t5sub-js">
+(()=>{
+const nav=document.querySelector('nav .chips')?.closest('nav');if(!nav)return;
+const chips=nav.querySelector('.chips');
+const bar=document.createElement('div');bar.className='t5bar';
+chips.before(bar);
+const btn=document.createElement('button');btn.type='button';btn.className='t5list';btn.setAttribute('aria-expanded','false');
+btn.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>目次';
+const ml=document.createElement('span');ml.className='t5more l';ml.textContent='‹';ml.hidden=true;
+const mr=document.createElement('span');mr.className='t5more';mr.textContent='›';mr.hidden=true;
+bar.append(btn,ml,chips,mr);
+const panel=document.createElement('div');panel.className='t5panel';panel.hidden=true;panel.id='t5panel';btn.setAttribute('aria-controls','t5panel');
+nav.style.position=nav.style.position||'';nav.append(panel);
+const cur=nav.querySelector('.mode a[aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.offsetLeft-(cur.parentNode.clientWidth-cur.offsetWidth)/2;
+const book=cur?cur.firstChild.textContent+(cur.querySelector('small')&&/深く読む/.test(cur.firstChild.textContent)?'（'+cur.querySelector('small').textContent+'）':''):'この本';
+function fill(){
+  const items=[...chips.querySelectorAll('a')].map(a=>{const c=a.cloneNode(true);const b=c.querySelector('b');c.removeAttribute('style');if(!b){const s=document.createElement('b');s.textContent='・';c.prepend(s)}return c.outerHTML}).join('');
+  const books=[...nav.querySelectorAll('.mode a')].filter(a=>!a.hasAttribute('aria-current')).map(a=>a.outerHTML).join('');
+  panel.innerHTML='<h2>'+book+' の目次</h2>'+(nav.t5items?nav.t5items():items)+'<h2>ほかの本へ</h2><div class="t5books">'+books+'</div>';
+}
+function setOpen(o){panel.hidden=!o;btn.setAttribute('aria-expanded',String(o));if(o){fill();panel.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}}
+btn.addEventListener('click',()=>setOpen(panel.hidden));
+panel.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){setOpen(false);btn.focus()}});
+document.addEventListener('click',e=>{if(!panel.hidden&&!nav.contains(e.target))setOpen(false)});
+function hint(){const m=chips.scrollWidth-chips.clientWidth;bar.style.setProperty('--t5l',(btn.offsetWidth+6)+'px');ml.hidden=chips.scrollLeft<4;mr.hidden=chips.scrollLeft>=m-4}
+function center(){const a=chips.querySelector('[aria-current]');if(a){const r=a.getBoundingClientRect(),c=chips.getBoundingClientRect();chips.scrollLeft+=r.left-c.left-(c.width-r.width)/2}hint()}
+chips.addEventListener('scroll',hint,{passive:true});addEventListener('resize',hint);addEventListener('hashchange',()=>{setOpen(false);setTimeout(center,60)});setTimeout(center,60);new MutationObserver(()=>setTimeout(center,30)).observe(chips,{subtree:true,attributes:true,attributeFilter:['aria-current']});hint();
+const up=document.createElement('button');up.type='button';up.className='t5top';up.hidden=true;up.innerHTML='<span aria-hidden="true">↑</span>本と目次へ';
+up.addEventListener('click',()=>{scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});btn.focus({preventScroll:true})});
+document.body.append(up);
+addEventListener('scroll',()=>{up.hidden=scrollY<700},{passive:true});
+})();
+</script>
+</body></html>
