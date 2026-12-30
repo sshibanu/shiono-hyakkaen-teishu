@@ -13,6 +13,8 @@
 
 **▶ 『四季の花と茶の湯の美学』：https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/**（椿・梅・桜・菊。A4で印刷可。元のHTMLに共通のタブと目次を足したもの）
 
+**▶ 『花と季節の歳時記』：https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/**（二十四節気・七十二候と塩野の花ごよみ。元のHTMLに共通のタブと目次を足したもの）
+
 スマホではこのURLを開き、共有メニューの「ホーム画面に追加」でアプリのように使えます。
 
 | 章 | 内容 |

@@ -149,8 +149,9 @@ window.ANIM=(function(){
 .mode a.t5g{margin-left:9px}
 .mode a[aria-current]{background:#efe9da;color:#1f3a2c;font-weight:700}
 .mode a:focus-visible{outline:2px solid #e7a874;outline-offset:-2px}
-@media(max-width:480px){.mode{gap:2px;padding-inline:6px}.mode a{flex:1 1 0;padding:9px 1px;font-size:13px}.mode a small{font-size:9.5px}.mode a.t5g{margin-left:4px}.mode a{flex:1 0 auto;font-size:12.5px}}
-@media(max-width:380px){.mode a{font-size:12px}.mode a small{font-size:9px}}
+@media(max-width:480px){.mode{gap:2px;padding-inline:6px}.mode a{flex:1 1 0;padding:9px 1px;font-size:13px}.mode a small{font-size:9.5px}.mode{gap:1px;padding-inline:4px}.mode a.t5g{margin-left:3px}.mode a{flex:1 0 auto;font-size:12.5px}}
+@media(max-width:400px){.mode a{font-size:12px}}
+@media(max-width:380px){.mode a{font-size:11.5px}.mode a small{font-size:9px}}
 </style>
 <style id="t5sub">
 nav .t5bar{display:flex;align-items:stretch;background:#efe9da;color:#24342b;border-bottom:1px solid #cfc5ad;position:relative}
@@ -185,7 +186,7 @@ nav .t5bar .chips a:focus-visible{outline:2px solid #a35a2a;outline-offset:-2px}
 </style>
 </head>
 <body id="top">
-<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
+<nav class="top"><div class="mode" role="navigation" aria-label="本の切り替え"><a href="https://sshibanu.github.io/shiono-hyakkaen-teishu/">亭主の語り<small>庭の来歴</small></a><a class="t5d" href="#home" aria-current="page">深く読む<small>亭主の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/">茶華の語り<small>茶と花の歴史</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/chaka/yomu/">深く読む<small>茶華の語り</small></a><a class="t5g" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/kiso/">基礎資料<small>思想と実務</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/shiki/">四季の花<small>椿梅桜菊</small></a><a class="t5d" href="https://sshibanu.github.io/shiono-hyakkaen-teishu/saijiki/">歳時記<small>花と季節</small></a></div><div class="chips"><a href="#home">ホーム</a><a href="#ch0"><b>序</b>この教本の歩き方</a><a href="#ch1"><b>一</b>星と火山</a><a href="#ch2"><b>二</b>黒い土と、振れ幅の空</a><a href="#ch3"><b>三</b>斜面を使ってきた人々</a><a href="#ch4"><b>四</b>植物を、育ちたい場所に</a><a href="#ch5"><b>五</b>四億年の一株</a><a href="#ch6"><b>六</b>遷移と百年</a></div></nav>
 <div id="home">
 <header class="hero"><div class="w">
 <div class="k">塩野百花園 ── 亭主の語り 副読本</div>
@@ -4745,7 +4746,7 @@ const mr=document.createElement('span');mr.className='t5more';mr.textContent='�
 bar.append(btn,ml,chips,mr);
 const panel=document.createElement('div');panel.className='t5panel';panel.hidden=true;panel.id='t5panel';btn.setAttribute('aria-controls','t5panel');
 nav.style.position=nav.style.position||'';nav.append(panel);
-const cur=nav.querySelector('.mode a[aria-current]');
+const cur=nav.querySelector('.mode a[aria-current]');if(cur)cur.parentNode.scrollLeft=cur.offsetLeft-cur.parentNode.offsetLeft-(cur.parentNode.clientWidth-cur.offsetWidth)/2;
 const book=cur?cur.firstChild.textContent+(cur.querySelector('small')&&/深く読む/.test(cur.firstChild.textContent)?'（'+cur.querySelector('small').textContent+'）':''):'この本';
 function fill(){
   const items=[...chips.querySelectorAll('a')].map(a=>{const c=a.cloneNode(true);const b=c.querySelector('b');c.removeAttribute('style');if(!b){const s=document.createElement('b');s.textContent='・';c.prepend(s)}return c.outerHTML}).join('');
